@@ -12,6 +12,13 @@ from urllib.parse import urljoin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (research dashboard collector; monthly)"
+MONTHS = {m: i+1 for i, m in enumerate(["january","february","march","april","may","june","july","august","september","october","november","december"])}
+EN_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s*(20\d{2})", re.I)
+LEAD_JUNK = [
+    re.compile(r"^\s*UPDATE:\s*", re.I),
+    re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}日?\s*"),
+    EN_DATE and re.compile(r"^\s*" + EN_DATE.pattern + r"\s*", re.I),
+]
 DATE_RES = [
     re.compile(r"(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})"),
     re.compile(r"/(20\d{2})/(\d{2})/(\d{2})"),          # /2026/12/09
@@ -39,6 +46,11 @@ class LinkParser(HTMLParser):
 
 def find_date(*texts):
     for t in texts:
+        m = EN_DATE.search(t or "")
+        if m:
+            mo = MONTHS.get(m.group(1).lower()) or next(v for k, v in MONTHS.items() if k.startswith(m.group(1).lower()[:3]))
+            try: return date(int(m.group(3)), mo, int(m.group(2))).isoformat()
+            except ValueError: pass
         for r in DATE_RES:
             m = r.search(t or "")
             if m:
@@ -66,8 +78,18 @@ def fetch(url, render=None):
     return r.text
 
 
+def clean_title(text, strips):
+    t = text
+    for _ in range(3):  # 日付・UPDATE・社名・分類が重なっていることがある
+        before = t
+        for r in LEAD_JUNK + strips: t = r.sub("", t, count=1)
+        if t == before: break
+    return t.strip()
+
+
 def collect_org(org):
     pat = re.compile(org["link_pattern"]); skips = [re.compile(s) for s in org.get("skip_url", [])]
+    strips = [re.compile(s) for s in org.get("strip_title", [])]; minlen = org.get("min_title_len", 8)
     seen, rows = set(), []
     for lu in org["list_urls"]:
         print(f"  {org['id']}: {lu}")
@@ -77,8 +99,10 @@ def collect_org(org):
             if not href or not text: continue
             url = urljoin(lu, href)
             if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
+            title = clean_title(text, strips)
+            if len(title) < minlen: continue
             seen.add(url)
-            rows.append({"org": org["id"], "date": find_date(text, url, before), "title": text[:300], "url": url})
+            rows.append({"org": org["id"], "date": find_date(text, url, before), "title": title[:300], "url": url})
         time.sleep(1.5)  # 相手サイトへの負荷を抑える
     return rows
 

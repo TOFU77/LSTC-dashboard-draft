@@ -5,7 +5,15 @@
 - 小テーマは同義語辞書（data/master/theme_synonyms.csv）の見出し語が見出しに含まれるかで付ける（複数可）。
 - 当たらなかったものは status=未分類 で残す。辞書を育てれば自然に減る。
 """
-import argparse, csv, os, tomllib
+import argparse, csv, os, re, tomllib
+
+
+def hit(keyword, title):
+    """英数字だけの語は単語境界で（"AI" が "maintain" に当たらないように）、日本語を含む語は部分一致で探す。"""
+    k = keyword.strip()
+    if re.fullmatch(r"[A-Za-z0-9 ./+-]+", k):
+        return re.search(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])", title, re.I) is not None
+    return k.lower() in title.lower()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,14 +37,14 @@ def main():
     syn = load_synonyms()
     out, stat = [], {"除外": 0, "採用": 0, "未分類": 0}
     for r in csv.DictReader(open(a.raw, encoding="utf-8-sig")):
-        t = r["title"]; tl = t.lower()
+        t = r["title"]
         org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
-        if any(k.lower() in tl for k in org_ex) or (any(k.lower() in tl for k in sift["exclude"]) and not any(k.lower() in tl for k in sift["include"])):
+        if any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"])):
             r["status"] = "除外"; r["subtags"] = ""; r["themes"] = ""
         else:
             subs, themes = [], []
             for k, ids in syn.items():
-                if k.lower() in tl and not any(k in s for s in subs):
+                if hit(k, t) and not any(k.lower() in s.lower() for s in subs):
                     subs.append(k); themes += [i for i in ids if i not in themes]
             r["subtags"] = "|".join(subs); r["themes"] = "|".join(themes)
             r["status"] = "採用" if themes else "未分類"

@@ -2,6 +2,8 @@
 # link_pattern: 記事へのリンクURLに当てはまる正規表現（一覧ページ内のリンクから拾う）
 # exclude_title: 見出しに当たれば除外（ふるい落とし①）
 # render: "js" ならブラウザ描画（Playwright）が必要
+# strip_title: 見出しの頭に付く社名・分類などを消す正規表現（日付・UPDATE: は共通処理で消す）
+# min_title_len: これより短いリンク文字は記事ではないとみなす（既定 8）
 
 [[org]]
 id = "産総研"
@@ -19,13 +21,16 @@ skip_url = ["-2/$"]   # 英語版の重複（末尾 -2）を除く
 [[org]]
 id = "ミライズ"
 list_urls = ["https://www.mirise-techs.com/topics/"]
-link_pattern = "^https?://(?!www\\.mirise-techs\\.com/(topics|$))"   # 外部の論文・記事へのリンク
-exclude_title = []
+link_pattern = "^https?://"   # 論文・記事は外部リンク。サイト内メニューとデンソー採用サイトは skip_url で除く
+skip_url = ["^https?://(www\\.)?mirise-techs\\.com/(?!\\.assets/)", "denso"]
+exclude_title = ["VIEW MORE", "RECRUIT", "プライバシー"]
+min_title_len = 12
 
 [[org]]
 id = "ソニーセミコン"
 list_urls = ["https://www.sony-semicon.com/en/news/index.html", "https://www.sony-semicon.com/en/news/2025/index.html"]
 link_pattern = "/en/news/20\\d{2}/20\\d{8}\\.html"
+strip_title = ["^Sony Semiconductor (Solutions|Manufacturing) Corporation\\s*"]
 exclude_title = ["Executive", "Officer", "Personnel", "Management Changes", "Retirement"]
 
 [[org]]
@@ -45,4 +50,5 @@ exclude_title = ["新発売", "instax", "チェキ", "年賀状", "役員", "化
 id = "Menlo"
 list_urls = ["https://menlo.ai/blog"]
 link_pattern = "^https://menlo\\.ai/blog/[a-z0-9-]+$"
+strip_title = ["^[·・]?\\s*(Research|Engineering|Company|News|Robotics|Product)\\s*"]
 exclude_title = []
