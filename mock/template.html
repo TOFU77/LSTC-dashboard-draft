@@ -99,6 +99,7 @@ tr.member .rowcell .nm{font-weight:500}
 .flag.gap{background:var(--gap-bg)}
 .flag.nojp{background:var(--warn-bg)}
 .flag.nosrc{border:1px dashed var(--text-secondary)}
+.flag.quiet{background:#f2bb4e;color:#1e1610}
 .cmp{display:flex;gap:2px;align-items:flex-end;height:16px;margin-top:2px}
 .cmp i{display:block;width:10px;border-radius:2px 2px 0 0;box-shadow:0 0 0 1px var(--surface-2)}
 .cmp b{font-size:10px;font-weight:600;background:var(--surface-2);border-radius:3px;padding:0 3px;color:var(--text-primary)}
@@ -197,6 +198,7 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
     ・白地の小札は記事の小テーマ（件数の多い順に3つまで）。枠付きのチップは資料の事例：<span class="chip c">接続済み</span> <span class="chip s">兆し</span> <span class="chip u">未接続</span><br>
     ・<span class="flag gap">未接続候補</span> 研究発表・論文だけで、共同研究・実証・製品発表などが無い大テーマ。<br>
     ・<span class="flag nojp">国内の担い手なし</span> この時点で日本のプレイヤーの記事が無い。<span class="flag nosrc">情報源なし</span> 選択中のプレイヤーが一度もこのテーマを扱っていない（空白とは限らない）。<br>
+    ・<span class="flag quiet">期間内に記事なし</span> 過去に扱った機関はあるのに、選んだ期間には記事が出ていない。見落とされている領域の候補。<br>
     ・列・記事の種類・テーマの振り分けは手作業の仮付け。蓄積は資料での初出からの年数。
   </p>
 </main>
@@ -300,17 +302,19 @@ function render(){
     const seedsNow = new Set(members.flatMap(t=>t.seeds.filter(u=>ALLDEC.indexOf(u.decade)<=ti.idx).map(u=>u.id)));
     const barriers = [...new Set(members.flatMap(t=>t.barriers))];
     // flags per member theme, then summarize
-    let gap=0, nojp=0, nosrc=0;
+    let gap=0, nojp=0, nosrc=0, quiet=0;
     members.forEach(t=>{
       const m = sigs.filter(s=>s.themes.includes(t.id)), mc = D.cases.filter(c=>c.theme===t.id && decOverlap(c.decade,ti));
       if (m.some(s=>RES_TYPES.has(s.type)) && !(m.some(s=>LINK_TYPES.has(s.type)) || mc.some(c=>c.status==="接続済み"))) gap++;
       if (ti.year && m.length && !m.some(s=>country[s.org]==="JP")) nojp++;
       if (ti.year && !everByTheme[t.id] && t.id!=="UNC") nosrc++;
+      else if (ti.year && t.id!=="UNC" && !m.length) quiet++;  // 扱う機関はあるのに、期間内に記事が無い
     });
     const many = members.length>1, cnt = n => many ? ` ${n}/${members.length}` : "";
     const flags = [];
     if (gap && !CONN) flags.push(`<span class="flag gap">未接続候補${cnt(gap)}</span>`);
     if (nojp) flags.push(`<span class="flag nojp">国内の担い手なし${cnt(nojp)}</span>`);
+    if (quiet) flags.push(`<span class="flag quiet">期間内に記事なし${cnt(quiet)}</span>`);
     if (nosrc) flags.push(`<span class="flag nosrc">情報源なし${cnt(nosrc)}</span>`);
     const allNosrc = nosrc && nosrc===members.length;
     const open = kind==="group" && S.open[gid];
@@ -382,11 +386,29 @@ function showPanel(html, anchor){
 function openSummary(ids, label, anchor){
   showPanel(`<div class="ph"><h2>今月の動き：${esc(label)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}${sumHtml(ids)}`, anchor);
 }
+function quietHtml(){  // 期間内に記事が無かった大テーマ（機械的に集計。AIは使わない）
+  if (!SUMM.period) return "";
+  const f=SUMM.period.from, to=SUMM.period.to, today=new Date(to);
+  const rows = D.themes.filter(t=>t.id!=="UNC").map(t=>{
+    const all = D.signals.filter(s=>s.themes.includes(t.id) && s.date<=to);
+    if (all.some(s=>s.date>=f)) return null;
+    const last = all.sort((a,b)=>b.date.localeCompare(a.date))[0];
+    const orgs = new Set(all.map(s=>s.org));
+    const days = last ? Math.round((today-new Date(last.date))/864e5) : null;
+    return {t, last, orgs:orgs.size, days};
+  }).filter(Boolean).sort((a,b)=>(b.days??1e9)-(a.days??1e9));
+  if (!rows.length) return "";
+  return `<h3 style="font-size:13px">記事がなかった大テーマ ${rows.length}件（見落とされている領域の候補）</h3>
+    <div class="note" style="margin-top:0">長く途絶えている順。日付と機関は、最後に記事が出たもの。</div>` +
+    rows.map(r=>`<div class="it"><b>${esc(r.t.id)} ${esc(r.t.name)}</b> <span class="flag quiet">${r.last?`${r.days>=365?Math.floor(r.days/365)+"年以上":r.days+"日"}途絶`:"記事なし"}</span>
+      <div class="mt">${r.last?`最後：${esc(r.last.date)} ${esc(r.last.org)}「<a href="${esc(r.last.url)}" target="_blank" rel="noopener">${esc(r.last.title.length>40?r.last.title.slice(0,40)+"…":r.last.title)}</a>」｜これまでに扱った機関 ${r.orgs}`:"2024年以降、どの機関も扱っていない"}</div></div>`).join("");
+}
 function openSummaryAll(anchor){
   const ids = Object.keys(SUMM.themes||{}).sort();
   const tags = (SUMM.new_tags||[]).map(t=>`<div class="it"><b>${esc(t.tag)}</b> → ${esc(t.themes)}${t.status?`<span class="flag">${esc(t.status)}</span>`:""}<div class="mt">${esc(t.reason)}<br>例：${esc(t.example)}</div></div>`).join("");
   showPanel(`<div class="ph"><h2>今月の動き</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}
     <div class="sum">${esc(SUMM.overall||"")}</div>${sumHtml(ids)}
+    ${quietHtml()}
     ${tags?`<h3 style="font-size:13px">辞書に足す語の候補</h3>${tags}`:""}`, anchor);
 }
 function openPanel(ids, label, c, sigs, ti, anchor){
