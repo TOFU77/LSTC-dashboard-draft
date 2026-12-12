@@ -50,6 +50,7 @@ header h1{font-size:16px;margin:0;font-weight:600}
 header select,header button{color:var(--text-primary)}
 header .sub{opacity:.75;font-size:12px}
 #menuBtn{display:none}
+#sideClose,#scrim{display:none}
 button,select{font:inherit;color:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
 .wrap{display:flex;flex:1;min-height:0}
 aside{width:270px;flex:none;border-right:2px solid var(--line);overflow:auto;padding:8px 10px;background:var(--surface-2)}
@@ -115,6 +116,9 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
   #menuBtn{display:inline-block}
   aside{position:fixed;left:0;top:0;bottom:0;width:85vw;max-width:300px;z-index:25;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 12px rgba(0,0,0,.15)}
   aside.open{transform:none}
+  #sideClose{display:flex;position:sticky;top:-8px;z-index:2;margin:-8px -10px 6px;padding:8px 10px;background:var(--surface-2);border-bottom:1px solid var(--line);justify-content:space-between;align-items:center;font-weight:bold}
+  #sideClose button{font-size:15px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
+  #scrim.open{display:block;position:fixed;inset:0;z-index:24;background:rgba(30,22,16,.35)}
   .coltabs{display:flex}
   .grid th.rowh{width:52%}
   .grid .hidecol{display:none}
@@ -140,7 +144,9 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
   <div class="tb-ticks" id="tbTicks"></div>
 </div>
 <div class="wrap">
+<div id="scrim"></div>
 <aside id="side">
+  <div id="sideClose"><span>絞り込み</span><button id="sideCloseBtn" aria-label="絞り込みを閉じる">✕ 閉じる</button></div>
   <details open><summary>2者比較</summary>
     <div class="row-btns" style="flex-direction:column">
       <label>A <select id="cmpA"></select></label>
@@ -355,7 +361,11 @@ function closePanel(){ panel.classList.remove("open"); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target)) closePanel(); });
 document.querySelector("main").addEventListener("scroll", closePanel);
-document.getElementById("menuBtn").onclick = () => document.getElementById("side").classList.toggle("open");
+function setSide(on){ document.getElementById("side").classList.toggle("open", on); document.getElementById("scrim").classList.toggle("open", on); }
+document.getElementById("menuBtn").onclick = () => setSide(!document.getElementById("side").classList.contains("open"));
+document.getElementById("sideCloseBtn").onclick = () => setSide(false);
+document.getElementById("scrim").onclick = () => setSide(false);
+document.addEventListener("keydown", e => { if (e.key === "Escape") setSide(false); });
 const bc=document.getElementById("bundleChk"); bc.checked=S.bundle; bc.onchange=()=>{S.bundle=bc.checked; save(); render();};
 document.getElementById("openAll").onclick=()=>{D.groups.forEach(g=>S.open[g.id]=true); S.bundle=true; bc.checked=true; save(); render();};
 document.getElementById("closeAll").onclick=()=>{S.open={}; save(); render();};
