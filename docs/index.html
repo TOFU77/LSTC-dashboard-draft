@@ -148,6 +148,8 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 @media (max-width:760px){ #l2fut .cols{grid-template-columns:1fr} }
 .dmgo{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:4px;background:var(--surface-1);cursor:pointer;padding:0 5px}
 body.inl2 .timebar{display:none}
+.l2tlink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px} .l2tlink:hover{color:var(--seq-5)}
+.grid.l2 tr.unreached td{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(--seq-0) 4px 8px)}
 .note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
 @media (max-width:760px){
   header h1{font-size:13px;flex:1 1 140px;min-width:120px}
@@ -238,7 +240,7 @@ const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, b
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const SLOTS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020","2021","2022","2023","2024","2025","2026"].map(l=>l.endsWith("s")?{l, y0:+l.slice(0,4), y1:+l.slice(0,4)+9, name:l.replace("s","年代")}:{l, y0:+l, y1:+l, name:l+"年"});
 const slotIdx = l => SLOTS.findIndex(x=>x.l===l);
-new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; if(k==="d"){ S.l2=v; } });
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; if(k==="d"){ S.l2=v; S.l2t=null; } if(k==="tech"){ const ids=v.split(","); S.l2t={ids, label: ids.map(i=>{ const t=D.themes.find(x=>x.id===i); return t?`${i} ${t.name}`:i; }).join("・")}; S.l2=""; } });
 const DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s"];
 const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
 const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","投資・拠点","標準化"]);
@@ -296,6 +298,7 @@ function sigPass(s, ti){
   const y=+s.date.slice(0,4); return y>=ti.Y0 && y<=ti.Y1;
 }
 function render(){
+  if (S.l2t && S.l2t.ids) { renderL2T(); return; }
   if (S.l2) { renderL2(); return; }
   document.body.classList.remove("inl2"); document.getElementById("dataNote").textContent = document.getElementById("dataNote").textContent.replace("第2階層","第1階層"); document.getElementById("grid").classList.remove("l2"); document.getElementById("legend").style.display="";
   const ti = timeInfo();
@@ -348,8 +351,8 @@ function render(){
     const allNosrc = nosrc && nosrc===members.length;
     const open = kind==="group" && S.open[gid];
     const head = kind==="group"
-      ? `<button class="tog" data-g="${gid}" aria-expanded="${!!open}">${open?"▼":"▶"}</button> ${esc(label)} <span class="cnt">${members.length}テーマ</span>`
-      : `${kind==="member"?'<span class="indent"></span>':""}${esc(label)}`;
+      ? `<button class="tog" data-g="${gid}" aria-expanded="${!!open}">${open?"▼":"▶"}</button> <a href="#" class="l2tlink" data-tids="${ids.join(",")}" data-tl="${esc(label)}" title="この技術がどの応用に、いつ届いたか（第2階層）">${esc(label)}</a> <span class="cnt">${members.length}テーマ</span>`
+      : `${kind==="member"?'<span class="indent"></span>':""}${ids[0]==="UNC"?esc(label):`<a href="#" class="l2tlink" data-tids="${ids.join(",")}" data-tl="${esc(label)}" title="この技術がどの応用に、いつ届いたか（第2階層）">${esc(label)}</a>`}`;
     const mt = many ? members.map(t=>esc(t.id)).join("・") + (acc!=null?`｜最長蓄積 ${acc}年`:"") + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"")
       : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
     const isUnc = ids.length===1 && ids[0]==="UNC";
@@ -472,7 +475,7 @@ function drawTargetLines(g, ids, sg){
   });
 }
 function clearTargetLines(){ const s=document.getElementById("l2lines"); if(s) s.innerHTML=""; const f=document.getElementById("l2fut"); if(f) f.hidden=true; }
-window.addEventListener("resize", () => { if (S.l2) render(); });
+window.addEventListener("resize", () => { if (S.l2 || (S.l2t && S.l2t.ids)) render(); });
 function domFutureHtml(d, sg, cs){
   const TH = Object.fromEntries(D.themes.map(t=>[t.id,t]));
   const ti = timeInfo();
@@ -492,8 +495,89 @@ function domFutureHtml(d, sg, cs){
      <h3>資料の事例のうち、未接続・兆し</h3>${unconn.length ? unconn.map(c=>`<div class="it"><b>${esc(c.event)}</b> <span class="chip ${stc(c.status)}">${esc(c.status)}</span><div class="mt">${esc(c.decade.replace("s","年代"))}｜${esc(c.theme)}｜${esc(c.app)}</div></div>`).join("") : `<div class="mt">該当なし</div>`}</div>
    <div><h3>上流（材料・製造・デバイス）だけで、応用側がまだ無いテーマ</h3>${li(upOnly, t=>`上流 ${byT[t].length}件：${[...new Set(byT[t].map(s=>s.org))].map(esc).join("、")}`)}</div></div>`;
 }
-function setL2(d){ S.l2=d; save(); if(!d) clearTargetLines(); const sel=document.getElementById("l2Sel"); sel.value=d; const b=document.getElementById("l2bar"); if(b&&!d) b.style.display="none"; closePanel&&closePanel(); render(); }
+// ===== シーズ側の第2階層：大テーマ（または束ね）から開き、行＝応用領域、列＝時間 =====
+const OTHER_DOM = "その他・領域なし";
+function domOf(s){ const ds = s.domains.filter(d=>D.domains.includes(d)); return ds.length ? ds : [OTHER_DOM]; }
+function caseDom(c){ const ds = (c.domain||"").split("/").filter(d=>D.domains.includes(d)); return ds.length ? ds : [OTHER_DOM]; }
+function setL2T(ids, label){ S.l2t = ids ? {ids, label} : null; if (ids) S.l2 = ""; save(); clearTargetLines(); const sel=document.getElementById("l2Sel"); if (sel) sel.value=""; const b=document.getElementById("l2bar"); if(b&&!ids) b.style.display="none"; closePanel&&closePanel(); render(); document.querySelector("main").scrollTop=0; }
+function renderL2T(){
+  const {ids, label} = S.l2t; document.body.classList.add("inl2");
+  document.getElementById("dataNote").textContent = document.getElementById("dataNote").textContent.replace("第1階層","第2階層");
+  document.querySelector("header h1").textContent = "シーズ×アプリ 技術：" + label;
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on", false));
+  const sg = D.signals.filter(s => on(S.pl,s.org) && on(S.st,s.sub) && s.themes.some(t=>ids.includes(t)));
+  const cs = on(S.pl,"資料") ? D.cases.filter(c => ids.includes(c.theme)) : [];
+  const rows = D.domains.concat([OTHER_DOM]);
+  L2COLS = l2Cols(sg);
+  const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
+  const items = (dom, k) => k==="past" ? cs.filter(c=>caseDom(c).includes(dom))
+    : k.startsWith("t") ? sg.filter(s=>domOf(s).includes(dom) && s.target && Math.min(s.target,2031)===+k.slice(1))
+    : sg.filter(s=>domOf(s).includes(dom) && s.date.startsWith(k));
+  const st2 = Math.max(0, Math.min(S.l2tab??3, L2COLS.length-2)), hc = i => (i===st2||i===st2+1) ? "" : "hidecol";
+  document.getElementById("colTabs").innerHTML = L2COLS.map((c,i)=>`<button class="${hc(i)?"":"on"}" data-tab2="${i}">${c.k==="past"?"事例":c.k.startsWith("t")?c.name.replace("（目標）","目標"):c.name}</button>`).join("");
+  document.querySelectorAll("[data-tab2]").forEach(b=>b.onclick=()=>{ S.l2tab=+b.dataset.tab2; save(); render(); });
+  let h = `<thead><tr><th class="rowh">応用領域</th>${L2COLS.map((c,i)=>`<th class="${hc(i)}">${c.name}</th>`).join("")}</tr></thead><tbody>`;
+  const reached = {};
+  rows.forEach(dom => {
+    const n = sg.filter(s=>domOf(s).includes(dom)).length, nc = cs.filter(c=>caseDom(c).includes(dom)).length; reached[dom] = n + nc;
+    h += `<tr class="${n+nc?"":"unreached"}"><td class="rowcell"><div class="nm">${esc(dom)}${n+nc?"":` <span class="flag gap" title="この技術の記事も資料の事例もまだ無い応用＝未接続の候補">未接続の候補</span>`}</div><div class="mt">記事 ${n}件・事例 ${nc}件</div></td>`;
+    L2COLS.forEach((c,ci) => {
+      const it = items(dom, c.k), hcls = hc(ci);
+      if (c.k==="past") { h += `<td class="${hcls}" data-l2r="${esc(dom)}" data-l2k="past">${it.length?`<div class="cs">${[...new Map(it.map(x=>[x.event,x])).values()].slice(0,4).map(x=>`<span class="chip ${x.status.startsWith("接続")?"c":x.status.startsWith("兆し")?"s":"u"}" title="${esc(x.decade+" "+x.event)}">${esc(x.decade.replace("s","年代"))} ${esc(x.app.slice(0,8))}</span>`).join("")}</div>`:""}</td>`; return; }
+      if (c.k.startsWith("t")) { h += `<td class="tgt ${hcls}" data-l2r="${esc(dom)}" data-l2k="${c.k}">${it.length?`<span class="tdot">◎ ${it.length}</span>${it.slice(0,2).map(x=>`<div class="fi">${esc(x.org)}：${esc(x.title.length>24?x.title.slice(0,24)+"…":x.title)}${x.targetSrc==="推定"?"（推定）":""}</div>`).join("")}`:""}</td>`; return; }
+      const cnt={}; it.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      h += `<td class="${hcls}" data-l2r="${esc(dom)}" data-l2k="${c.k}" style="${it.length?`background:var(--${level(it.length)});${it.length>=5?"color:#f3ede3":""}`:""}">${it.length?`<span class="n">${it.length}</span><div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}</div>`:""}</td>`;
+    });
+    h += `</tr>`;
+  });
+  const g = document.getElementById("grid"); g.classList.add("l2"); g.innerHTML = h + "</tbody>";
+  const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
+  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${esc(label)}：どの応用に、いつ届いたか</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜${ids.map(esc).join("・")}｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
+  document.getElementById("l2Back").onclick = () => setL2T(null);
+  document.getElementById("legend").style.display="none";
+  drawLinesRows(g, rows.map(dom => ({key: dom, list: sg.filter(s=>domOf(s).includes(dom))})));
+  g.querySelectorAll("td[data-l2r]").forEach(td => td.onclick = e => { e.stopPropagation();
+    const dom=td.dataset.l2r, k=td.dataset.l2k, it=items(dom,k), col=L2COLS.find(c=>c.k===k).name;
+    if (!it.length) return;
+    const body = k==="past" ? it.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.decade)}｜${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join("")
+      : it.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="it"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="mt">${esc(x.date)}｜${esc(x.org)}｜${esc(x.type)}｜${esc(x.themes.join("・"))}｜${esc(x.col)}${x.target?`｜目標 ${x.target}年（${esc(x.targetSrc)}${x.targetBasis?"："+esc(x.targetBasis):""}）`:""}</div></div>`).join("");
+    showPanel(`<div class="ph"><h2>${esc(label)}｜${esc(dom)} × ${esc(col)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${body}`, td);
+  });
+  // 未来：まだ届いていない応用、研究だけの応用、Claude の見立て（この技術を含む組）
+  const ti = timeInfo();
+  const unreached = rows.filter(d => d!==OTHER_DOM && !reached[d]);
+  const resOnly = rows.filter(d => { const l=sg.filter(s=>domOf(s).includes(d)); return l.length && l.some(s=>RES_TYPES.has(s.type)) && !l.some(s=>LINK_TYPES.has(s.type)); });
+  const hyp = sumInPeriod(ti) ? Object.entries(SUMM.hypotheses||{}).flatMap(([d,l]) => l.filter(x => ids.some(i => x.pair.includes(i))).map(x=>({...x, d}))) : [];
+  const fut = document.getElementById("l2fut") || (()=>{ const d=document.createElement("section"); d.id="l2fut"; g.insertAdjacentElement("afterend", d); return d; })();
+  fut.hidden = false;
+  fut.innerHTML = `<h2 style="font-size:15px;margin:0 0 4px">${esc(label)}：まだ届いていない応用（未接続の候補）</h2>
+   <div class="note" style="margin-top:0">赤い矢印は「発表の年 → 実装・量産の目標年」（点線は推定）。応用領域は見出しのキーワードで付けたもので、付かない記事は「${OTHER_DOM}」に入る。</div>
+   <div class="cols"><div><h3>記事も事例もまだ無い応用</h3>${unreached.length ? unreached.map(d=>`<div class="it"><b>${esc(d)}</b><div class="mt">この技術（${ids.map(esc).join("・")}）の記事・資料の事例が、収集した範囲に無い</div></div>`).join("") : `<div class="mt">該当なし（すべての応用領域に何らかの記事・事例がある）</div>`}
+     <h3>研究だけで、つながりの記事がまだ無い応用</h3>${resOnly.length ? resOnly.map(d=>`<div class="it"><b>${esc(d)}</b><div class="mt">研究発表・論文はあるが、共同研究・実証・製品発表が無い</div></div>`).join("") : `<div class="mt">該当なし</div>`}</div>
+   <div><h3>つながりそうな組（Claude の見立て）</h3>${hyp.length ? hyp.map(x=>`<div class="sum"><b>${esc(x.d)}｜${esc(x.pair)}</b><br>${esc(x.reason)}${(x.evidence||[]).map(e=>`<div class="mt">・<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a></div>`).join("")}</div>`).join("") : `<div class="mt">この技術を含む見立ては、まだありません。</div>`}</div>
+   <div><h3>見落としの見立て</h3>${missHtml(ids) || `<div class="mt">該当なし</div>`}</div></div>`;
+}
+function drawLinesRows(g, rows){
+  const main = document.querySelector("main"); let svg = document.getElementById("l2lines");
+  if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.id="l2lines"; main.appendChild(svg); }
+  svg.innerHTML = `<defs><marker id="l2arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#f95142"/></marker></defs>`;
+  const mr = main.getBoundingClientRect(); svg.setAttribute("width", main.scrollWidth); svg.setAttribute("height", main.scrollHeight);
+  const pos = el => { const r=el.getBoundingClientRect(); return {x:r.left-mr.left+main.scrollLeft, y:r.top-mr.top+main.scrollTop, w:r.width, h:r.height, vis:r.width>0}; };
+  rows.forEach(({key, list}) => {
+    const pairs = {};
+    list.filter(s=>s.target && s.date>="2024").forEach(s => { const k=s.date.slice(0,4)+">"+Math.min(s.target,2031)+">"+(s.targetSrc==="推定"?"e":"h"); (pairs[k]=pairs[k]||[]).push(s); });
+    Object.entries(pairs).forEach(([k, l]) => { const [a,b,src]=k.split(">");
+      const from = g.querySelector(`td[data-l2r="${CSS.escape(key)}"][data-l2k="${a}"]`), to = g.querySelector(`td[data-l2r="${CSS.escape(key)}"][data-l2k="t${b}"]`);
+      if (!from || !to) return; const p=pos(from), q=pos(to); if (!p.vis || !q.vis) return;
+      const y = p.y + p.h - 8, ln = document.createElementNS("http://www.w3.org/2000/svg","line");
+      ln.setAttribute("x1", p.x+p.w-14); ln.setAttribute("y1", y); ln.setAttribute("x2", q.x+16); ln.setAttribute("y2", y);
+      ln.setAttribute("stroke-width", Math.min(6, 1.5+l.length)); ln.setAttribute("marker-end","url(#l2arr)"); if (src==="e") ln.classList.add("est");
+      svg.appendChild(ln); });
+  });
+}
+function setL2(d){ S.l2=d; S.l2t=null; save(); if(!d) clearTargetLines(); const sel=document.getElementById("l2Sel"); sel.value=d; const b=document.getElementById("l2bar"); if(b&&!d) b.style.display="none"; closePanel&&closePanel(); render(); }
 { const sel=document.getElementById("l2Sel"); sel.innerHTML = `<option value="">（俯瞰）</option>` + D.domains.map(d=>`<option>${esc(d)}</option>`).join(""); sel.value=S.l2||""; sel.onchange=()=>setL2(sel.value); }
+document.addEventListener("click", e => { const a=e.target.closest(".l2tlink"); if(!a) return; e.preventDefault(); e.stopPropagation(); setL2T(a.dataset.tids.split(","), a.dataset.tl); });
 document.addEventListener("click", e => { const b=e.target.closest("[data-l2]"); if(b){ e.preventDefault(); setL2(b.dataset.l2); document.getElementById("side").classList.remove("open"); const sc=document.getElementById("scrim"); if(sc) sc.classList.remove("open"); } });
 const tip = document.getElementById("tip"), panel = document.getElementById("panel");
 const SUMM = D.summary || {themes:{}};
