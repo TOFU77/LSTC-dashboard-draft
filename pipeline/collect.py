@@ -16,7 +16,7 @@ MONTHS = {m: i+1 for i, m in enumerate(["january","february","march","april","ma
 EN_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s*(20\d{2})", re.I)
 LEAD_JUNK = [
     re.compile(r"^\s*UPDATE:\s*", re.I),
-    re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}日?(?!\s*(から|まで|より|に|の|〜|～|-))\s*"),  # 「…日からの大雪」のような見出し本体の日付は残す
+    re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}(?!\d)日?(?!日)(?!\s*(から|まで|より|に|の|〜|～|-))\s*"),  # 「…日からの大雪」のような見出し本体の日付は残す
     EN_DATE and re.compile(r"^\s*" + EN_DATE.pattern + r"\s*", re.I),
 ]
 DATE_RES = [
