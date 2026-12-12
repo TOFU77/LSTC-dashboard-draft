@@ -54,7 +54,7 @@ def main():
     out = [f"# 段5 要約の入力（{a.since}〜{a.until}）", "",
            f"採用 {sum(r['status']=='採用' for r in cur)} 件・未分類 {sum(r['status']=='未分類' for r in cur)} 件（前の期間 {prev_from}〜：採用 {sum(r['status']=='採用' for r in prev)} 件）", "",
            "## 書いてほしいもの", "data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。",
-           "**記事の内容だけを書く。** 収集先の追加・辞書の修正・件数の増減の理由など、制作作業のメモは書かない（画面に出るため）。",
+           "**記事の内容だけを書く。** 収集先の追加・辞書の修正・件数の増減の理由など、制作作業のメモは書かない（画面に出るため）。特に「〇〇を足した（直した・調べた）が、〇〇だった」という、作業した側の行為を書いた文は書かない。",
            "辞書に足す語の候補は data/signals/new_tags.csv（tag,themes,reason,example,status）に別に書き、toru の承認を受ける。", "", "```json", SUMMARY_FORMAT, "```", "",
            "## 大テーマごとの採用記事"]
     for tid in sorted(by_t, key=lambda t: -len(by_t[t])):
