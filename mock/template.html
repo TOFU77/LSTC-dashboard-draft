@@ -148,6 +148,11 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 @media (max-width:760px){ #l2fut .cols{grid-template-columns:1fr} }
 .dmgo{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:4px;background:var(--surface-1);cursor:pointer;padding:0 5px}
 body.inl2 .timebar{display:none}
+.l2icon{display:inline-block;vertical-align:middle;line-height:0;margin-right:4px;border-radius:5px;outline:1px solid var(--line)}
+.l2icon img{width:28px;height:28px;border-radius:5px;image-rendering:auto}
+.l2icon:hover{outline:2px solid var(--seq-5)}
+.dmicon{border:none;background:none;padding:0;margin:0 4px 0 6px;cursor:pointer;line-height:0}
+.dmicon img{width:22px;height:22px;border-radius:4px;outline:1px solid var(--line)}
 .l2tlink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px} .l2tlink:hover{color:var(--seq-5)}
 .grid.l2 tr.unreached td{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(--seq-0) 4px 8px)}
 .note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
@@ -278,7 +283,7 @@ function chk(group, key, label, meta){
 }
 function buildSide(){
   document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + D.players.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("");
-  document.getElementById("dmList").innerHTML = D.domains.map(d => `<div style="display:flex;align-items:center">${chk("dm", d, d)}<button class="dmgo" data-l2="${esc(d)}" title="この分野の過去・現在・未来（第2階層）">開く ›</button></div>`).join("") + chk("dm","(その他)","その他・未設定");
+  document.getElementById("dmList").innerHTML = D.domains.map(d => `<div style="display:flex;align-items:center">${chk("dm", d, d)}${ICON("dom_"+d)?`<button class="dmicon" data-l2="${esc(d)}" title="${esc(d)}の過去・現在・未来（第2階層）"><img alt="${esc(d)}" src="${ICON("dom_"+d)}"></button>`:""}<button class="dmgo" data-l2="${esc(d)}" title="この分野の過去・現在・未来（第2階層）">開く ›</button></div>`).join("") + chk("dm","(その他)","その他・未設定");
   document.getElementById("stList").innerHTML = D.themes.filter(t=>subs[t.id]).map(t =>
     `<details class="sub"><summary>${esc(t.id+" "+t.name)}</summary>${[...subs[t.id]].map(s=>chk("st", s, s)).join("")}</details>`).join("");
   const opts = `<option value="">（なし）</option>` + D.players.map(p=>`<option>${esc(p.id)}</option>`).join("");
@@ -291,6 +296,7 @@ document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => {
   const g=b.dataset.all, v=b.dataset.v==="1";
   document.querySelectorAll(`input[data-g="${g}"]`).forEach(i=>{ i.checked=v; S[g][i.dataset.k]=v; }); save(); render(); });
 
+const ICON = k => (D.icons||{})[k] || "";
 function sigPass(s, ti){
   if (!on(S.pl, s.org) || !on(S.st, s.sub)) return false;
   const ds = s.domains.filter(d=>D.domains.includes(d));
@@ -351,7 +357,7 @@ function render(){
     const allNosrc = nosrc && nosrc===members.length;
     const open = kind==="group" && S.open[gid];
     const head = kind==="group"
-      ? `<button class="tog" data-g="${gid}" aria-expanded="${!!open}">${open?"▼":"▶"}</button> <a href="#" class="l2tlink" data-tids="${ids.join(",")}" data-tl="${esc(label)}" title="この技術がどの応用に、いつ届いたか（第2階層）">${esc(label)}</a> <span class="cnt">${members.length}テーマ</span>`
+      ? `<button class="tog" data-g="${gid}" aria-expanded="${!!open}">${open?"▼":"▶"}</button> ${ICON("grp_"+gid)?`<a href="#" class="l2tlink l2icon" data-tids="${ids.join(",")}" data-tl="${esc(label)}" title="${esc(label)}：どの応用に、いつ届いたか（第2階層）"><img alt="${esc(label)}" src="${ICON("grp_"+gid)}"></a>`:""}<a href="#" class="l2tlink" data-tids="${ids.join(",")}" data-tl="${esc(label)}" title="この技術がどの応用に、いつ届いたか（第2階層）">${esc(label)}</a> <span class="cnt">${members.length}テーマ</span>`
       : `${kind==="member"?'<span class="indent"></span>':""}${ids[0]==="UNC"?esc(label):`<a href="#" class="l2tlink" data-tids="${ids.join(",")}" data-tl="${esc(label)}" title="この技術がどの応用に、いつ届いたか（第2階層）">${esc(label)}</a>`}`;
     const mt = many ? members.map(t=>esc(t.id)).join("・") + (acc!=null?`｜最長蓄積 ${acc}年`:"") + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"")
       : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
@@ -438,7 +444,7 @@ function renderL2(){
   const g = document.getElementById("grid"); g.classList.add("l2");
   g.innerHTML = h + "</tbody>";
   const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
-  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${esc(dom)}：過去・現在・未来</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
+  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${ICON("dom_"+dom)?`<img alt="" src="${ICON("dom_"+dom)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""}${esc(dom)}：過去・現在・未来</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
   document.getElementById("l2Back").onclick = () => setL2("");
   document.getElementById("legend").style.display="none";
   // 発表の年 → 実装の目標年 に線を引く（同じ大テーマの行の中）
@@ -520,7 +526,7 @@ function renderL2T(){
   const reached = {};
   rows.forEach(dom => {
     const n = sg.filter(s=>domOf(s).includes(dom)).length, nc = cs.filter(c=>caseDom(c).includes(dom)).length; reached[dom] = n + nc;
-    h += `<tr class="${n+nc?"":"unreached"}"><td class="rowcell"><div class="nm">${esc(dom)}${n+nc?"":` <span class="flag gap" title="この技術の記事も資料の事例もまだ無い応用＝未接続の候補">未接続の候補</span>`}</div><div class="mt">記事 ${n}件・事例 ${nc}件</div></td>`;
+    h += `<tr class="${n+nc?"":"unreached"}"><td class="rowcell"><div class="nm">${ICON("dom_"+dom)?`<button class="dmicon" data-l2="${esc(dom)}" title="${esc(dom)}の第2階層へ"><img alt="" src="${ICON("dom_"+dom)}"></button>`:""}${esc(dom)}${n+nc?"":` <span class="flag gap" title="この技術の記事も資料の事例もまだ無い応用＝未接続の候補">未接続の候補</span>`}</div><div class="mt">記事 ${n}件・事例 ${nc}件</div></td>`;
     L2COLS.forEach((c,ci) => {
       const it = items(dom, c.k), hcls = hc(ci);
       if (c.k==="past") { h += `<td class="${hcls}" data-l2r="${esc(dom)}" data-l2k="past">${it.length?`<div class="cs">${[...new Map(it.map(x=>[x.event,x])).values()].slice(0,4).map(x=>`<span class="chip ${x.status.startsWith("接続")?"c":x.status.startsWith("兆し")?"s":"u"}" title="${esc(x.decade+" "+x.event)}">${esc(x.decade.replace("s","年代"))} ${esc(x.app.slice(0,8))}</span>`).join("")}</div>`:""}</td>`; return; }
@@ -532,7 +538,7 @@ function renderL2T(){
   });
   const g = document.getElementById("grid"); g.classList.add("l2"); g.innerHTML = h + "</tbody>";
   const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
-  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${esc(label)}：どの応用に、いつ届いたか</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜${ids.map(esc).join("・")}｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
+  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${(()=>{ const g=(D.groups||[]).find(g=>g.ids.join(",")===ids.join(",")); return g&&ICON("grp_"+g.id)?`<img alt="" src="${ICON("grp_"+g.id)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""; })()}${esc(label)}：どの応用に、いつ届いたか</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜${ids.map(esc).join("・")}｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
   document.getElementById("l2Back").onclick = () => setL2T(null);
   document.getElementById("legend").style.display="none";
   drawLinesRows(g, rows.map(dom => ({key: dom, list: sg.filter(s=>domOf(s).includes(dom))})));

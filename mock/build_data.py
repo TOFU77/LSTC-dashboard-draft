@@ -73,6 +73,11 @@ pl = [{"id": p["player"], "name": p["official_name"], "country": p["country"], "
 data = {"themes": out_themes + [{"id": "UNC", "name": "未分類", "cols": [], "first": None, "firstLabel": "", "barriers": [], "seeds": []}],
         "cols": COLS, "cases": out_cases, "signals": out_sig, "players": pl,
         "domains": ["自動車","医療","フィジカルAI","記憶産業","防衛防災","航空宇宙","エネルギー"]}
+# 第2階層へのアイコン（mock/assets/icons/dom_<領域>.png, grp_<グループID>.png）を埋め込む
+import base64 as _b64, glob as _glob
+_IC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icons")
+data["icons"] = {os.path.basename(f)[:-4]: "data:image/png;base64," + _b64.b64encode(open(f, "rb").read()).decode()
+                 for f in sorted(_glob.glob(os.path.join(_IC, "*.png")))}
 data["groups"] = [{"id": g["group_id"], "name": g["group_name"], "ids": g["theme_ids"].split("|")} for g in rd("master/theme_groups.csv")]
 # 段5：Claude が書いた「今月の動き」（pipeline/prep_summary.py → data/signals/summaries.json）
 SUM = os.path.join(base, "signals", "summaries.json")
