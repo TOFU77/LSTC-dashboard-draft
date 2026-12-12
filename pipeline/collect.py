@@ -4,8 +4,10 @@
 - 記事本文は取得しない。見出し・日付・URLのみ。
 - 既に取得済みのURLは追記しない（差分のみ追加）。
 - render="js" の機関は Playwright があれば使い、無ければ飛ばして警告する。
+- 続きのページ（page_url / year_url / more_button）も読む。初回は backfill_since まで遡り、
+  2回目以降は前回取れた最新の日付に届いたところで打ち切る（機関ごとの状態は data/signals/collect_state.json）。
 """
-import argparse, csv, os, re, sys, time, tomllib
+import argparse, csv, json, os, re, sys, time, tomllib
 from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import urljoin
@@ -69,7 +71,18 @@ def find_date(*texts):
     return ""
 
 
-def fetch(url, render=None):
+def find_date_last(text):
+    """直前のテキストからは、いちばん後ろ（＝リンクに最も近い）日付を取る。前の記事の日付を拾わないため。"""
+    best = None
+    for r in [EN_DATE] + DATE_RES:
+        for m in r.finditer(text or ""):
+            if best is None or m.start() > best.start(): best = m
+    return find_date(best.group(0)) if best else ""
+
+
+def fetch(url, render=None, more=None):
+    """一覧ページの HTML を返す。render="js" はブラウザ描画。
+    more: JavaScript の「もっとみる」ボタン用。more(html) が True を返す間、最大 max_clicks 回押す。"""
     if render == "js":
         try:
             from playwright.sync_api import sync_playwright
@@ -77,9 +90,14 @@ def fetch(url, render=None):
             print(f"  [skip] {url}: Playwright が無いため JavaScript 描画のページを取れません", file=sys.stderr); return ""
         with sync_playwright() as p:
             b = p.chromium.launch(); pg = b.new_page(user_agent=UA); pg.goto(url, wait_until="networkidle")
-            for _ in range(2):  # 「もっとみる」を押して件数を増やす
-                btn = pg.get_by_text("もっとみる", exact=True)
-                if btn.count(): btn.first.click(); pg.wait_for_timeout(2000)
+            if more:
+                more["capped"] = True; size = -1
+                for _ in range(more["max_clicks"]):
+                    html = pg.content(); btn = pg.get_by_text(more["label"], exact=True)
+                    # ボタンが無い／floor に届いた／押しても増えない（＝一覧の終わり）なら止める
+                    n = more["count"](html)
+                    if not btn.count() or not more["want"](html) or n == size: more["capped"] = False; break
+                    size = n; btn.first.click(); pg.wait_for_timeout(2000)
             html = pg.content(); b.close(); return html
     import requests
     r = requests.get(url, headers={"User-Agent": UA}, timeout=30); r.raise_for_status()
@@ -98,46 +116,111 @@ def clean_title(text, strips):
     return t.strip()
 
 
-def collect_org(org):
+def parse_page(org, lu, html, seen):
     pat = re.compile(org["link_pattern"]); skips = [re.compile(s) for s in org.get("skip_url", [])]
     strips = [re.compile(s) for s in org.get("strip_title", [])]; minlen = org.get("min_title_len", 8)
+    rows = []
+    p = LinkParser(); p.feed(html)
+    for href, text, full, before in p.links:
+        if not href or not text: continue
+        url = urljoin(lu, href)
+        if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
+        title = clean_title(text, strips)
+        if len(title) < minlen: continue
+        seen.add(url)
+        rows.append({"org": org["id"], "date": find_date(full, url) or find_date_last(before), "title": title[:300], "url": url})
+    return rows
+
+
+def page_urls(org, floor):
+    """続きのページの URL を順に出す。
+    page_url = "…/p{n}"   … 2ページ目から max_pages まで
+    year_url = "…/{year}/" … 今年の前の年から、floor の年まで
+    month_url = "…/{ym}…" … 今月から、floor の月まで"""
+    if org.get("page_url"):
+        for n in range(2, org.get("max_pages", 30) + 1): yield org["page_url"].format(n=n)
+    if org.get("year_url"):
+        for y in range(date.today().year - 1, int(floor[:4]) - 1, -1): yield org["year_url"].format(year=y)
+    if org.get("month_url"):  # month_url = "…/archive.{ym}.html" … 今月から floor の月まで（{ym} は 202612 の形）
+        y, m = date.today().year, date.today().month
+        while (y, m) >= (int(floor[:4]), int(floor[5:7])):
+            yield org["month_url"].format(ym=f"{y}{m:02d}")
+            y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+
+
+def collect_org(org, floor):
+    """一覧の先頭ページ → 続きのページ の順に読み、floor（この日付より古い記事）に届いたら打ち切る。"""
     seen, rows = set(), []
+    more = None
+    if org.get("more_button"):
+        pat = re.compile(org["link_pattern"])
+        def want(html):  # まだ floor まで届いていなければ、もっと押す
+            ds = [find_date(u) for u in re.findall(r'href="([^"]+)"', html) if pat.search(u)]
+            ds = [d for d in ds if d]
+            return not ds or min(ds) >= floor
+        count = lambda html: len({u for u in re.findall(r'href="([^"]+)"', html) if pat.search(u)})  # 記事リンクの数
+        more = {"label": org["more_button"], "max_clicks": org.get("max_clicks", 30), "want": want, "count": count}
     for lu in org["list_urls"]:
         print(f"  {org['id']}: {lu}")
-        html = fetch(lu, org.get("render"))
-        p = LinkParser(); p.feed(html)
-        for href, text, full, before in p.links:
-            if not href or not text: continue
-            url = urljoin(lu, href)
-            if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
-            title = clean_title(text, strips)
-            if len(title) < minlen: continue
-            seen.add(url)
-            rows.append({"org": org["id"], "date": find_date(full, url, before), "title": title[:300], "url": url})
+        rows += parse_page(org, lu, fetch(lu, org.get("render"), more), seen)
         time.sleep(1.5)  # 相手サイトへの負荷を抑える
-    return rows
+    oldest = lambda: min((r["date"] for r in rows if r["date"]), default="9999")
+    # reached：floor まで届いた／最後のページまで読んだ（＝遡りは済み）。上限回数で止まったときは False で、次回また遡る
+    reached = not (org.get("page_url") or org.get("year_url") or org.get("month_url") or more) or oldest() < floor
+    if more and not reached:
+        reached = not more.get("capped")
+    for lu in page_urls(org, floor):
+        if oldest() < floor: reached = True; break  # 前回の続きまで届いた
+        try:
+            got = parse_page(org, lu, fetch(lu, org.get("render")), seen)
+        except Exception as e:
+            print(f"  {org['id']}: {lu} … 読めないため打ち切り（{e}）"); break
+        time.sleep(1.5)
+        print(f"  {org['id']}: {lu} … {len(got)} 件")
+        if not got and not org.get("month_url"): reached = True; break  # 新しいリンクが無い＝最後のページ
+        rows += got
+    else:
+        if org.get("year_url") or org.get("month_url"): reached = True  # 年・月を floor まで読み切った
+    return rows, reached
+
+
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--org"); ap.add_argument("--out", default=os.path.join(ROOT, "data", "signals", "raw.csv"))
     a = ap.parse_args()
-    orgs = tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "orgs.toml"), "rb"))["org"]
+    cfg = tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "orgs.toml"), "rb"))
+    global BACKFILL_SINCE
+    BACKFILL_SINCE = cfg.get("backfill_since", "2024-01-01")
+    orgs = cfg["org"]
     if a.org: orgs = [o for o in orgs if o["id"] == a.org]
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     old = {}
     if os.path.exists(a.out):
         for r in csv.DictReader(open(a.out, encoding="utf-8-sig")): old[r["url"]] = r
+    STATE = os.path.join(os.path.dirname(os.path.abspath(a.out)), "collect_state.json")  # 出力先と同じフォルダ
+    state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
     added = 0
     for o in orgs:
+        st = state.get(o["id"], {})
+        # 初回（遡りが済んでいない機関）は backfill_since まで、2回目以降は前回取れた最新の日付まで読む
+        floor = st["latest"] if st.get("backfilled_to", "9999") <= BACKFILL_SINCE and st.get("latest") else BACKFILL_SINCE
         try:
-            for r in collect_org(o):
+            rows, reached = collect_org(o, floor)
+            for r in rows:
                 if r["url"] not in old:
                     r["collected"] = date.today().isoformat(); old[r["url"]] = r; added += 1
+            ds = [r["date"] for r in old.values() if r["org"] == o["id"] and r["date"]]
+            state[o["id"]] = {"latest": max(ds, default=st.get("latest", "")),
+                              "backfilled_to": min(st.get("backfilled_to", "9999"), BACKFILL_SINCE if floor == BACKFILL_SINCE and reached else "9999"),
+                              "last_run": date.today().isoformat()}
+            print(f"  {o['id']}: 打ち切り日 {floor}、今回 {len(rows)} 件読んだ" + ("" if reached else "（上限で停止。次回も続きを遡る）"))
         except Exception as e:
             print(f"  [error] {o['id']}: {e}", file=sys.stderr)
     with open(a.out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["org", "date", "title", "url", "collected"]); w.writeheader()
         for r in sorted(old.values(), key=lambda r: (r["date"], r["org"]), reverse=True): w.writerow(r)
+    json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"追加 {added} 件 / 合計 {len(old)} 件 → {a.out}")
 
 

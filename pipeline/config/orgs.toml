@@ -5,6 +5,11 @@
 # strip_title: 見出しの頭に付く社名・分類などを消す正規表現（日付・UPDATE: は共通処理で消す）
 # min_title_len: これより短いリンク文字は記事ではないとみなす（既定 8）
 
+# page_url: 続きのページ。{n} にページ番号（2〜max_pages）。year_url: 年ごとの一覧。{year} に年。
+# more_button: JavaScript の「もっとみる」ボタンの文字（render="js" のとき）
+# 初回は backfill_since まで遡る。2回目以降は前回取れた最新の日付で打ち切る。
+backfill_since = "2024-01-01"
+
 [[org]]
 id = "産総研"
 list_urls = ["https://www.aist.go.jp/aist_j/list/l_research_research.html"]
@@ -13,7 +18,8 @@ exclude_title = []
 
 [[org]]
 id = "Rapidus"
-list_urls = ["https://www.rapidus.inc/news_topics/", "https://www.rapidus.inc/news_topics/page/2/"]
+list_urls = ["https://www.rapidus.inc/news_topics/"]
+page_url = "https://www.rapidus.inc/news_topics/page/{n}/"
 link_pattern = "/news_topics/news-info/"
 exclude_title = ["役員", "一部報道", "客員教授", "出展", "自然共生"]
 skip_url = ["-2/$"]   # 英語版の重複（末尾 -2）を除く
@@ -28,7 +34,8 @@ min_title_len = 12
 
 [[org]]
 id = "ソニーセミコン"
-list_urls = ["https://www.sony-semicon.com/en/news/index.html", "https://www.sony-semicon.com/en/news/2025/index.html"]
+list_urls = ["https://www.sony-semicon.com/en/news/index.html"]
+year_url = "https://www.sony-semicon.com/en/news/{year}/index.html"
 link_pattern = "/en/news/20\\d{2}/20\\d{8}\\.html"
 strip_title = ["^\\s*/?\\s*[^/]{0,90}?(Corporation|Limited|Inc\\.|Co\\., Ltd\\.)\\s*"]   # 「相手社名 / Sony ... Corporation」を消す
 exclude_title = ["Executive", "Officer", "Personnel", "Management Changes", "Retirement"]
@@ -36,6 +43,8 @@ exclude_title = ["Executive", "Officer", "Personnel", "Management Changes", "Ret
 [[org]]
 id = "富士通"
 list_urls = ["https://global.fujitsu/ja-jp/pr"]
+more_button = "もっとみる"
+max_clicks = 80
 link_pattern = "/ja-jp/pr/news/20\\d{2}/\\d{2}/\\d{2}-\\d{2}"
 render = "js"
 exclude_title = ["自己株式", "CDP", "役員", "人事"]
@@ -43,6 +52,7 @@ exclude_title = ["自己株式", "CDP", "役員", "人事"]
 [[org]]
 id = "富士フイルム"
 list_urls = ["https://www.fujifilm.com/jp/ja/news/list"]
+page_url = "https://www.fujifilm.com/jp/ja/news/list/all/all/all/all/p{n}"
 link_pattern = "/jp/ja/news/list/\\d+$"
 exclude_title = ["新発売", "instax", "チェキ", "年賀状", "役員", "化粧品", "アスタリフト", "ASTALIFT", "プロモーション", "フジノンレンズ", "ファームウェア", "ファームウエア", "修理"]
 
@@ -56,6 +66,7 @@ exclude_title = []
 [[org]]
 id = "NIMS"
 list_urls = ["https://www.nims.go.jp/press/"]
+year_url = "https://www.nims.go.jp/press/{year}/index.html"
 link_pattern = "/press/20\\d{2}/\\d{2}/\\d{9}\\.html"
 strip_title = ["\\s*20\\d{2}年\\d{1,2}月\\d{1,2}日\\s*$"]   # 末尾の日付を消す（副題は残す）
 exclude_title = ["人事", "役員", "受賞", "表彰"]
@@ -63,18 +74,30 @@ exclude_title = ["人事", "役員", "受賞", "表彰"]
 [[org]]
 id = "理研"
 list_urls = ["https://www.riken.jp/press/"]
+year_url = "https://www.riken.jp/press/{year}/"
 link_pattern = "/press/20\\d{2}/20\\d{6}_\\d+/index\\.html"
 exclude_title = ["人事", "役員"]
 
 [[org]]
 id = "NTTドコモビジネス"
 list_urls = ["https://www.ntt.com/about-us/press-releases.html"]
+month_url = "https://www.ntt.com/about-us/press-releases/archive.{ym}.html"   # 月ごとの一覧
 link_pattern = "/about-us/press-releases/news/article/20\\d{2}/\\d{4}(_\\d+)?\\.html"
 exclude_title = ["人事", "役員", "キャンペーン", "料金", "提供開始のお知らせ"]
 
 [[org]]
 id = "ソフトバンク"
 list_urls = ["https://www.softbank.jp/corp/news/press/sbkk/"]
+year_url = "https://www.softbank.jp/corp/news/press/sbkk/{year}/"
 link_pattern = "/corp/news/press/sbkk/20\\d{2}/20\\d{6}_\\d+/?$"
 render = "js"
 exclude_title = ["人事", "役員", "キャンペーン", "料金", "スマートフォン", "iPhone", "PayPay", "Y!mobile", "ワイモバイル", "LINEMO", "発売"]
+
+[[org]]
+id = "LSTC"
+list_urls = ["https://www.lstc.jp/news/"]
+link_pattern = "^https?://"   # 記事は PDF や外部ページ。サイト内メニューは skip_url で除く
+skip_url = ["^https?://(www\\.)?lstc\\.jp/(?!assets/pdf/)", "twitter|facebook|youtube|linkedin"]
+min_title_len = 12
+strip_title = ["\\s*\\(pdf,[^)]*\\)\\s*$"]
+exclude_title = ["参加者募集", "募集", "アイディアソン", "シンポジウム"]
