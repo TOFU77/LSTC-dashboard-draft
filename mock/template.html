@@ -16,7 +16,7 @@ aside>*{flex-shrink:0}
   /* toru指定パレット：#1e1610 #d3ad8b #fcce8d #f3ede3 #f95142 #ff8f46 #f2bb4e #84a3a5 #4d7c71 #405987 #1f2f49 */
   --surface-1:#f3ede3; --surface-2:#fbf8f3; --line:#d3ad8b;
   --text-primary:#1e1610; --text-secondary:#7e776f;
-  --seq-0:#ebe4d8; --seq-1:#dedbd8; --seq-2:#bdc1c7; --seq-3:#9aa3b5; --seq-4:#6d7e9e; --seq-5:#405987;
+  --ph-1:#84a3a5; --ph-2:#4d7c71; --ph-3:#405987; --ph-4:#1f2f49; --seq-0:#ebe4d8; --seq-1:#dedbd8; --seq-2:#bdc1c7; --seq-3:#9aa3b5; --seq-4:#6d7e9e; --seq-5:#405987;
   --a:#ff8f46; --b:#4d7c71; --accent:#1f2f49; --head:#1f2f49; --head-text:#f3ede3;
   --ok:#4d7c71; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#d3ad8b; --gap-bg:#fcce8d;
 }
@@ -116,8 +116,15 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 .grid tr.uncrow .nm{font-weight:normal}
 .grid td.grpopen{background:transparent;color:var(--text-secondary);padding-top:4px;padding-bottom:4px}
 .grid td.grpopen .n{font-size:12px}
+.viewsw{margin-left:auto;display:flex;gap:0;flex:none}
+.viewsw button{font-size:12px;padding:4px 10px;border:1px solid #d3ad8b;background:transparent;color:#f3ede3;cursor:pointer}
+.viewsw button:first-child{border-radius:6px 0 0 6px}.viewsw button:last-child{border-radius:0 6px 6px 0;border-left:none}
+.viewsw button.on{background:#fcce8d;color:#1e1610;font-weight:bold}
+.grid td .phs{font-size:10px;margin-top:2px;opacity:.95;letter-spacing:.02em}
 .note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
 @media (max-width:760px){
+  header h1{font-size:13px}
+  .viewsw button{padding:4px 7px;font-size:11px}
   #menuBtn{display:inline-block}
   aside{position:fixed;left:0;top:0;bottom:0;width:85vw;max-width:300px;z-index:25;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 12px rgba(0,0,0,.15)}
   aside.open{transform:none}
@@ -137,7 +144,7 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
   <button id="menuBtn" aria-label="絞り込みを開く">☰ 絞り込み</button>
   <h1>シーズ×アプリ 俯瞰ダッシュボード</h1>
   <span class="sub" id="dataNote">第1階層｜データ：資料の事例＋収集した実記事</span>
-  <span style="margin-left:auto"></span>
+  <span class="viewsw" role="tablist" aria-label="表示の切り替え"><button data-view="all">俯瞰</button><button data-view="conn">接続済み</button></span>
 </header>
 <div class="timebar" id="timeBar">
   <div class="tb-label" id="tbLabel"></div>
@@ -196,7 +203,7 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 <script>
 const D = __DATA__;
 const KEY = "rnd-dash-mock-v3";
-const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, bundle:true, open:{}}, JSON.parse(localStorage.getItem(KEY)||"{}"));
+const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, bundle:true, open:{}, view:"all"}, JSON.parse(localStorage.getItem(KEY)||"{}"));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const SLOTS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020","2021","2022","2023","2024","2025","2026"].map(l=>l.endsWith("s")?{l, y0:+l.slice(0,4), y1:+l.slice(0,4)+9, name:l.replace("s","年代")}:{l, y0:+l, y1:+l, name:l+"年"});
 const slotIdx = l => SLOTS.findIndex(x=>x.l===l);
@@ -205,6 +212,7 @@ const DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s"];
 const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
 const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","投資・拠点","標準化"]);
 const RES_TYPES = new Set(["研究発表","論文"]);
+const PH = {"共同研究":1,"国プロ":1,"標準化":1,"実証":2,"製品発表":3,"投資・拠点":4}, PHN = ["","共同研究","実証","製品発表","量産・拠点"];  // 接続済みダッシュボードのフェーズ
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const country = Object.fromEntries(D.players.map(p=>[p.id,p.country]));
 // subtags
@@ -258,10 +266,14 @@ function sigPass(s, ti){
 function render(){
   const ti = timeInfo();
   const cols = D.cols;
-  const sigs = D.signals.filter(s=>sigPass(s,ti));
+  const CONN = S.view==="conn";
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===S.view));
+  document.querySelector("header h1").textContent = CONN ? "シーズ×アプリ 接続済みダッシュボード" : "シーズ×アプリ 俯瞰ダッシュボード";
+  const sigs = D.signals.filter(s=>sigPass(s,ti) && (!CONN || PH[s.type]));
   const everByTheme = {}; D.signals.forEach(s => { if(on(S.pl,s.org)) s.themes.forEach(t=>everByTheme[t]=true); });
   // legend
-  document.getElementById("legend").innerHTML =
+  document.getElementById("legend").innerHTML = CONN ?
+    `<span>到達フェーズ（つながりの記事のうち最も進んだもの）</span>` + [1,2,3,4].map(k=>`<span><span class="sw" style="background:var(--ph-${k})"></span>${PHN[k]}</span>`).join("") + `<span>数字はつながりの記事の件数（共=共同研究・国プロ・標準化、実=実証、製=製品発表、量=量産・拠点）</span>` :
     `<span>記事件数</span>` + ["seq-1","seq-2","seq-3","seq-4","seq-5"].map((c,i)=>`<span><span class="sw" style="background:var(--${c})"></span>${["1","2","3–4","5–7","8+"][i]}</span>`).join("") +
     (S.a||S.b ? `<span><span class="sw" style="background:var(--a)"></span>A: ${esc(S.a||"-")}</span><span><span class="sw" style="background:var(--b)"></span>B: ${esc(S.b||"-")}</span>` : "") +
     (ti.Y0 < 2024 ? `<span>※実記事は主に2024年以降（ミライズの論文のみ2020年から）。それより前は主に資料の事例</span>` : "");
@@ -293,7 +305,7 @@ function render(){
     });
     const many = members.length>1, cnt = n => many ? ` ${n}/${members.length}` : "";
     const flags = [];
-    if (gap) flags.push(`<span class="flag gap">未接続候補${cnt(gap)}</span>`);
+    if (gap && !CONN) flags.push(`<span class="flag gap">未接続候補${cnt(gap)}</span>`);
     if (nojp) flags.push(`<span class="flag nojp">国内の担い手なし${cnt(nojp)}</span>`);
     if (nosrc) flags.push(`<span class="flag nosrc">情報源なし${cnt(nosrc)}</span>`);
     const allNosrc = nosrc && nosrc===members.length;
@@ -308,10 +320,11 @@ function render(){
     let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}</div><div class="mt">${mt}</div></td>`;
     cols.forEach((c,i) => {
       if (open) { const n = ts_.filter(s=>s.col===c).length; r += `<td class="grpopen ${!vis(i)?"hidecol":""}">${n?`<span class="n">${n}</span>`:""}</td>`; return; }  // 展開中は見出しを下の行にだけ出す
-      const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c);
+      const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c && (!CONN || x.status.startsWith("接続")));
+      const phc = [0,0,0,0,0]; cell.forEach(x=>phc[PH[x.type]||0]++); const mx = CONN ? Math.max(0, ...cell.map(x=>PH[x.type]||0)) : 0;
       const na = S.a ? cell.filter(s=>s.org===S.a).length : 0, nb = S.b ? cell.filter(s=>s.org===S.b).length : 0;
-      r += `<td class="${!vis(i)?"hidecol":""} ${allNosrc?"nosrc":""}" style="${cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:""}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
-        ${cell.length?`<span class="n">${cell.length}</span>`:""}
+      r += `<td class="${!vis(i)?"hidecol":""} ${allNosrc?"nosrc":""}" style="${CONN ? (mx?`background:var(--ph-${mx});${mx>=2?"color:#f3ede3":""}`:"") : (cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:"")}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
+        ${cell.length?`<span class="n">${cell.length}</span>`:""}${CONN&&cell.length?`<div class="phs">${["","共","実","製","量"].map((k,j)=>j&&phc[j]?`${k}${phc[j]}`:"").filter(Boolean).join(" ")}</div>`:""}
         ${cell.length?(()=>{ const cnt={}; cell.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const k=Object.entries(cnt).sort((p,q)=>q[1]-p[1]); const top=k.slice(0,3);
           return `<div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}${k.length>3?`<span class="tag more">他${k.length-3}</span>`:""}</div>`; })():""}
         ${(S.a||S.b)&&(na||nb)?`<div class="cmp"><i class="a" style="height:${Math.min(16,4+na*4)}px;opacity:${na?1:.15}"></i><i class="b" style="height:${Math.min(16,4+nb*4)}px;opacity:${nb?1:.15}"></i><b>A${na}・B${nb}</b>${na&&nb?`<span class="chip">両者・共同なし</span>`:""}</div>`:""}
@@ -371,6 +384,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel()
 document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target)) closePanel(); });
 document.querySelector("main").addEventListener("scroll", closePanel);
 function setSide(on){ document.getElementById("side").classList.toggle("open", on); document.getElementById("scrim").classList.toggle("open", on); }
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ S.view=b.dataset.view; save(); render(); });
 document.getElementById("menuBtn").onclick = () => setSide(!document.getElementById("side").classList.contains("open"));
 document.getElementById("sideCloseBtn").onclick = () => setSide(false);
 document.getElementById("scrim").onclick = () => setSide(false);
