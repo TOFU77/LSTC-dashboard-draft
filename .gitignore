@@ -2,3 +2,8 @@
 *.pdf
 sources/
 __pycache__/
+
+# 手元だけの控え・一時ファイル
+data/signals/raw_old.csv
+data/signals/_dashboard_data.json
+*.log
