@@ -448,7 +448,7 @@ function renderL2(){
     if (!it.length) return;
     const body = k==="past" ? it.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.decade)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join("")
       : it.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="it"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="mt">${esc(x.date)}｜${esc(x.org)}｜${esc(x.type)}｜${esc(x.col)}${x.target?`｜目標 ${x.target}年（${esc(x.targetSrc)}${x.targetBasis?"："+esc(x.targetBasis):""}）`:""}</div></div>`).join("");
-    showPanel(`<div class="ph"><h2>${esc(dom)}｜${esc(tid)} ${esc(TNAME[tid]||"")} × ${esc(col)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${k.startsWith("t")?`<div class="note" style="margin-top:0">この年を実装・量産の目標とする記事。「見出し」は見出しに書かれた年、「推定」は data/master/targets.csv のルールによる推定（例：Rapidusの2nmは2027年量産の公表目標）。</div>`:""}${body}`, td);
+    showPanel(`<div class="ph"><h2>${esc(dom)}｜${esc(tid)} ${esc(TNAME[tid]||"")} × ${esc(col)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${k.startsWith("t")?`<div class="note" style="margin-top:0">この年を実装・量産の目標とする記事。「見出し」は見出しに書かれた年、「本文」は記事本文の一文から拾った年（下に抜粋）、「推定」は data/master/targets.csv のルールによる推定（例：Rapidusの2nmは2027年量産の公表目標）。</div>`:""}${body}`, td);
   });
 }
 function drawTargetLines(g, ids, sg){

@@ -26,6 +26,7 @@ def main():
     if not a.skip_collect: run(os.path.join(ROOT, "pipeline", "collect.py"))
     run(os.path.join(ROOT, "pipeline", "sift_and_tag.py"))
     run(os.path.join(ROOT, "pipeline", "build_signals.py"))
+    if not a.skip_collect: run(os.path.join(ROOT, "pipeline", "extract_targets.py"))  # 新しい採用記事の本文から目標年（1件1.5秒）
     run(os.path.join(ROOT, "pipeline", "prep_summary.py"))  # 段5の入力。Claude が読んで data/signals/summaries.json を書く
     tmp = os.path.join(SIG, "_dashboard_data.json")
     run("build_data.py", os.path.join(ROOT, "data"), tmp, cwd=os.path.join(ROOT, "mock"))

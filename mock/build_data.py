@@ -35,12 +35,16 @@ for c in cases:
 # 実装の目標年：見出しに書かれた将来の年（例「2027年の量産」）。無ければ data/master/targets.csv の推定ルール
 TGT_RE = re.compile(r"(?<!\d)(20[2-4]\d)\s*(?:年度|年)(?!\d*月期)(?!\s*\d+月\d+日)|(?:FY|by|in|toward|until)\s?(20[2-4]\d)", re.I)
 TGT_RULES = rd("master/targets.csv") if os.path.exists(os.path.join(base, "master", "targets.csv")) else []
-def target_of(org, date, *titles):
+# 本文から拾った目標年（pipeline/extract_targets.py）。本文そのものは持たず、年と短い一文だけ
+TGT_FOUND = {r["url"]: r for r in rd("signals/targets_found.csv") if r["status"] == "あり"} if os.path.exists(os.path.join(base, "signals", "targets_found.csv")) else {}
+def target_of(org, date, *titles, url=""):
     y0 = int(date[:4]) if date else 0
     for t in titles:
         ys = [int(m.group(1) or m.group(2)) for m in TGT_RE.finditer(t or "")]
         ys = [y for y in ys if y > y0]
         if ys: return max(ys), "見出し", ""
+    f = TGT_FOUND.get(url)
+    if f and f["target_year"] and int(f["target_year"]) > y0: return int(f["target_year"]), "本文", f["snippet"]
     for r in TGT_RULES:
         if r["org"] == org and any(re.search(r["pattern"], t or "") for t in titles):
             y = int(r["target_year"])
@@ -49,7 +53,7 @@ def target_of(org, date, *titles):
 out_sig = []
 for s in sig:
     if "themes" in s:  # 実記事の形式
-        ty, tsrc, tbasis = target_of(s["org"], s["date"], s["title"], s["headline"])
+        ty, tsrc, tbasis = target_of(s["org"], s["date"], s["title"], s["headline"], url=s["url"])
         out_sig.append({"org": s["org"], "date": s["date"], "title": s["headline"], "url": s["url"], "target": ty, "targetSrc": tsrc, "targetBasis": tbasis,
             "col": s["column"], "type": s["article_type"], "domains": [d for d in s["domain"].split("/") if d],
             "themes": [t for t in s["themes"].split("|") if t] or ["UNC"], "sub": s["sub"]})
