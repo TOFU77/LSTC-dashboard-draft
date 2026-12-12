@@ -1,0 +1,110 @@
+"""一覧ページから記事の見出し・日付・URLを集める（段1）。
+
+使い方: python pipeline/collect.py [--org 産総研] [--out data/signals/raw.csv]
+- 記事本文は取得しない。見出し・日付・URLのみ。
+- 既に取得済みのURLは追記しない（差分のみ追加）。
+- render="js" の機関は Playwright があれば使い、無ければ飛ばして警告する。
+"""
+import argparse, csv, os, re, sys, time, tomllib
+from datetime import date
+from html.parser import HTMLParser
+from urllib.parse import urljoin
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = "Mozilla/5.0 (research dashboard collector; monthly)"
+DATE_RES = [
+    re.compile(r"(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})"),
+    re.compile(r"/(20\d{2})/(\d{2})/(\d{2})"),          # /2026/12/09
+    re.compile(r"(20\d{2})(\d{2})(\d{2})"),            # 20261209
+]
+
+
+class LinkParser(HTMLParser):
+    """<a href> と、そのリンク文字列、直前のテキスト（日付拾い用）を集める。"""
+    def __init__(self):
+        super().__init__(); self.links = []; self._a = None; self._buf = []; self._recent = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._a = dict(attrs).get("href"); self._buf = []
+    def handle_endtag(self, tag):
+        if tag == "a" and self._a is not None:
+            text = re.sub(r"\s+", " ", "".join(self._buf)).strip()
+            self.links.append((self._a, text, " ".join(self._recent[-6:])))
+            self._a = None
+    def handle_data(self, data):
+        if self._a is not None: self._buf.append(data)
+        d = data.strip()
+        if d: self._recent.append(d)
+
+
+def find_date(*texts):
+    for t in texts:
+        for r in DATE_RES:
+            m = r.search(t or "")
+            if m:
+                y, mo, d = map(int, m.groups())
+                try: return date(y, mo, d).isoformat()
+                except ValueError: pass
+    return ""
+
+
+def fetch(url, render=None):
+    if render == "js":
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            print(f"  [skip] {url}: Playwright が無いため JavaScript 描画のページを取れません", file=sys.stderr); return ""
+        with sync_playwright() as p:
+            b = p.chromium.launch(); pg = b.new_page(user_agent=UA); pg.goto(url, wait_until="networkidle")
+            for _ in range(2):  # 「もっとみる」を押して件数を増やす
+                btn = pg.get_by_text("もっとみる", exact=True)
+                if btn.count(): btn.first.click(); pg.wait_for_timeout(2000)
+            html = pg.content(); b.close(); return html
+    import requests
+    r = requests.get(url, headers={"User-Agent": UA}, timeout=30); r.raise_for_status()
+    r.encoding = r.apparent_encoding or r.encoding
+    return r.text
+
+
+def collect_org(org):
+    pat = re.compile(org["link_pattern"]); skips = [re.compile(s) for s in org.get("skip_url", [])]
+    seen, rows = set(), []
+    for lu in org["list_urls"]:
+        print(f"  {org['id']}: {lu}")
+        html = fetch(lu, org.get("render"))
+        p = LinkParser(); p.feed(html)
+        for href, text, before in p.links:
+            if not href or not text: continue
+            url = urljoin(lu, href)
+            if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
+            seen.add(url)
+            rows.append({"org": org["id"], "date": find_date(text, url, before), "title": text[:300], "url": url})
+        time.sleep(1.5)  # 相手サイトへの負荷を抑える
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--org"); ap.add_argument("--out", default=os.path.join(ROOT, "data", "signals", "raw.csv"))
+    a = ap.parse_args()
+    orgs = tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "orgs.toml"), "rb"))["org"]
+    if a.org: orgs = [o for o in orgs if o["id"] == a.org]
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    old = {}
+    if os.path.exists(a.out):
+        for r in csv.DictReader(open(a.out, encoding="utf-8-sig")): old[r["url"]] = r
+    added = 0
+    for o in orgs:
+        try:
+            for r in collect_org(o):
+                if r["url"] not in old:
+                    r["collected"] = date.today().isoformat(); old[r["url"]] = r; added += 1
+        except Exception as e:
+            print(f"  [error] {o['id']}: {e}", file=sys.stderr)
+    with open(a.out, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=["org", "date", "title", "url", "collected"]); w.writeheader()
+        for r in sorted(old.values(), key=lambda r: (r["date"], r["org"]), reverse=True): w.writerow(r)
+    print(f"追加 {added} 件 / 合計 {len(old)} 件 → {a.out}")
+
+
+if __name__ == "__main__":
+    main()

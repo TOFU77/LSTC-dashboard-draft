@@ -1,0 +1,50 @@
+"""ふるい落とし（段2）と振り分け（段3）。AIは使わない。
+
+使い方: python pipeline/sift_and_tag.py [--raw data/signals/raw.csv] [--out data/signals/tagged.csv]
+- 機関別の除外語（orgs.toml）→ 共通の除外・採用語（sift.toml）の順に判定。
+- 小テーマは同義語辞書（data/master/theme_synonyms.csv）の見出し語が見出しに含まれるかで付ける（複数可）。
+- 当たらなかったものは status=未分類 で残す。辞書を育てれば自然に減る。
+"""
+import argparse, csv, os, tomllib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load_synonyms():
+    syn = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, "data", "master", "theme_synonyms.csv"), encoding="utf-8-sig")):
+        k = r["subtag_or_alias"].strip()
+        if k: syn[k] = [t for t in r["big_theme_ids"].split("|") if t]
+    # 長い語から当てる（「パワー半導体(SiC/GaN)」より先に「SiC」単体だけが当たるのを避ける）
+    return dict(sorted(syn.items(), key=lambda kv: -len(kv[0])))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", default=os.path.join(ROOT, "data", "signals", "raw.csv"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "data", "signals", "tagged.csv"))
+    a = ap.parse_args()
+    orgs = {o["id"]: o for o in tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "orgs.toml"), "rb"))["org"]}
+    sift = tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "sift.toml"), "rb"))
+    syn = load_synonyms()
+    out, stat = [], {"除外": 0, "採用": 0, "未分類": 0}
+    for r in csv.DictReader(open(a.raw, encoding="utf-8-sig")):
+        t = r["title"]; tl = t.lower()
+        org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
+        if any(k.lower() in tl for k in org_ex) or (any(k.lower() in tl for k in sift["exclude"]) and not any(k.lower() in tl for k in sift["include"])):
+            r["status"] = "除外"; r["subtags"] = ""; r["themes"] = ""
+        else:
+            subs, themes = [], []
+            for k, ids in syn.items():
+                if k.lower() in tl and not any(k in s for s in subs):
+                    subs.append(k); themes += [i for i in ids if i not in themes]
+            r["subtags"] = "|".join(subs); r["themes"] = "|".join(themes)
+            r["status"] = "採用" if themes else "未分類"
+        stat[r["status"]] += 1; out.append(r)
+    with open(a.out, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=["org", "date", "title", "url", "collected", "status", "subtags", "themes"]); w.writeheader(); w.writerows(out)
+    print(f"採用 {stat['採用']} / 未分類 {stat['未分類']} / 除外 {stat['除外']} → {a.out}")
+
+
+if __name__ == "__main__":
+    main()

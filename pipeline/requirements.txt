@@ -1,0 +1,3 @@
+requests
+# 富士通など JavaScript で一覧を描くサイト用（任意）: pip install playwright && playwright install chromium
+playwright

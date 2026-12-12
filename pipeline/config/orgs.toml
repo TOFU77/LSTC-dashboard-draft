@@ -1,0 +1,48 @@
+# 機関ごとの収集設定。一時追加の機関もここに書き、players.csv の mode で区別する。
+# link_pattern: 記事へのリンクURLに当てはまる正規表現（一覧ページ内のリンクから拾う）
+# exclude_title: 見出しに当たれば除外（ふるい落とし①）
+# render: "js" ならブラウザ描画（Playwright）が必要
+
+[[org]]
+id = "産総研"
+list_urls = ["https://www.aist.go.jp/aist_j/list/l_research_research.html"]
+link_pattern = "/aist_j/press_release/pr20\\d{2}/pr\\d{8}"
+exclude_title = []
+
+[[org]]
+id = "Rapidus"
+list_urls = ["https://www.rapidus.inc/news_topics/", "https://www.rapidus.inc/news_topics/page/2/"]
+link_pattern = "/news_topics/news-info/"
+exclude_title = ["役員", "一部報道", "客員教授", "出展", "自然共生"]
+skip_url = ["-2/$"]   # 英語版の重複（末尾 -2）を除く
+
+[[org]]
+id = "ミライズ"
+list_urls = ["https://www.mirise-techs.com/topics/"]
+link_pattern = "^https?://(?!www\\.mirise-techs\\.com/(topics|$))"   # 外部の論文・記事へのリンク
+exclude_title = []
+
+[[org]]
+id = "ソニーセミコン"
+list_urls = ["https://www.sony-semicon.com/en/news/index.html", "https://www.sony-semicon.com/en/news/2025/index.html"]
+link_pattern = "/en/news/20\\d{2}/20\\d{8}\\.html"
+exclude_title = ["Executive", "Officer", "Personnel", "Management Changes", "Retirement"]
+
+[[org]]
+id = "富士通"
+list_urls = ["https://global.fujitsu/ja-jp/pr"]
+link_pattern = "/ja-jp/pr/news/20\\d{2}/\\d{2}/\\d{2}-\\d{2}"
+render = "js"
+exclude_title = ["自己株式", "CDP", "役員", "人事"]
+
+[[org]]
+id = "富士フイルム"
+list_urls = ["https://www.fujifilm.com/jp/ja/news/list"]
+link_pattern = "/jp/ja/news/list/\\d+$"
+exclude_title = ["新発売", "instax", "チェキ", "年賀状", "役員", "化粧品", "アスタリフト", "ASTALIFT", "プロモーション", "フジノンレンズ"]
+
+[[org]]
+id = "Menlo"
+list_urls = ["https://menlo.ai/blog"]
+link_pattern = "^https://menlo\\.ai/blog/[a-z0-9-]+$"
+exclude_title = []
