@@ -120,7 +120,7 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
   #sideClose button{font-size:15px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer}
   #scrim.open{display:block;position:fixed;inset:0;z-index:24;background:rgba(30,22,16,.35)}
   .coltabs{display:flex}
-  .grid th.rowh{width:52%}
+  .grid th.rowh{width:34%}
   .grid .hidecol{display:none}
   header .sub{display:none}
 }
@@ -261,10 +261,11 @@ function render(){
     (S.a||S.b ? `<span><span class="sw" style="background:var(--a)"></span>A: ${esc(S.a||"-")}</span><span><span class="sw" style="background:var(--b)"></span>B: ${esc(S.b||"-")}</span>` : "") +
     (ti.Y0 < 2024 ? `<span>※実記事は2024年以降のみ。それより前は資料の事例</span>` : "");
   // tabs (mobile)
-  document.getElementById("colTabs").innerHTML = cols.map((c,i)=>`<button class="${i===S.tab?"on":""}" data-tab="${i}">${c}</button>`).join("");
+  const st = Math.max(0, Math.min(S.tab, cols.length-2)), vis = i => i===st || i===st+1;  // スマホは隣り合う2列を表示
+  document.getElementById("colTabs").innerHTML = cols.map((c,i)=>`<button class="${vis(i)?"on":""}" data-tab="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab; save(); render();});
   const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
-  let h = `<thead><tr><th class="rowh">大テーマ</th>` + cols.map((c,i)=>`<th class="${i!==S.tab?"hidecol":""}">${c}</th>`).join("") + `</tr></thead><tbody>`;
+  let h = `<thead><tr><th class="rowh">大テーマ</th>` + cols.map((c,i)=>`<th class="${!vis(i)?"hidecol":""}">${c}</th>`).join("") + `</tr></thead><tbody>`;
   const TH = Object.fromEntries(D.themes.map(t=>[t.id,t]));
   const hit = (s, ids) => s.themes.some(t=>ids.includes(t));
   const ALLDEC = DEC.concat(["2020s"]);
@@ -301,7 +302,7 @@ function render(){
     cols.forEach((c,i) => {
       const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c);
       const na = S.a ? cell.filter(s=>s.org===S.a).length : 0, nb = S.b ? cell.filter(s=>s.org===S.b).length : 0;
-      r += `<td class="${i!==S.tab?"hidecol":""} ${allNosrc?"nosrc":""}" style="${cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:""}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
+      r += `<td class="${!vis(i)?"hidecol":""} ${allNosrc?"nosrc":""}" style="${cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:""}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
         ${cell.length?`<span class="n">${cell.length}</span>`:""}
         ${cell.length?(()=>{ const cnt={}; cell.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const k=Object.entries(cnt).sort((p,q)=>q[1]-p[1]); const top=k.slice(0,3);
           return `<div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}${k.length>3?`<span class="tag more">他${k.length-3}</span>`:""}</div>`; })():""}
