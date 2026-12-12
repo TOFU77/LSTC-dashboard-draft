@@ -44,7 +44,7 @@ exclude_title = ["自己株式", "CDP", "役員", "人事"]
 id = "富士フイルム"
 list_urls = ["https://www.fujifilm.com/jp/ja/news/list"]
 link_pattern = "/jp/ja/news/list/\\d+$"
-exclude_title = ["新発売", "instax", "チェキ", "年賀状", "役員", "化粧品", "アスタリフト", "ASTALIFT", "プロモーション", "フジノンレンズ"]
+exclude_title = ["新発売", "instax", "チェキ", "年賀状", "役員", "化粧品", "アスタリフト", "ASTALIFT", "プロモーション", "フジノンレンズ", "ファームウェア", "ファームウエア", "修理"]
 
 [[org]]
 id = "Menlo"

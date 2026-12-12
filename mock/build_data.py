@@ -7,7 +7,9 @@ syn = {r["subtag_or_alias"]: [t for t in r["big_theme_ids"].split("|") if t] for
 players = rd("master/players.csv")
 seeds = rd("initial/seed_units.csv")
 cases = rd("initial/cases.csv")
-sig = rd("initial/sample_signals.csv") + rd("initial/sample_signals_temp_menlo.csv")
+# 実記事（pipeline/build_signals.py の出力）。無ければ初期の試作データで描く
+SIG_REAL = os.path.join(base, "signals", "signals.csv")
+sig = rd("signals/signals.csv") if os.path.exists(SIG_REAL) else rd("initial/sample_signals.csv") + rd("initial/sample_signals_temp_menlo.csv")
 COLS = ["材料", "製造", "デバイス", "モジュール・システム", "サービス"]
 DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020s"]
 def dec_index(s):
@@ -32,6 +34,11 @@ for c in cases:
                 "domain": c["domain"], "req": c["requirement"], "event": c["event"], "status": c["status"], "src": c["source"]})
 out_sig = []
 for s in sig:
+    if "themes" in s:  # 実記事の形式
+        out_sig.append({"org": s["org"], "date": s["date"], "title": s["headline"], "url": s["url"],
+            "col": s["column"], "type": s["article_type"], "domains": [d for d in s["domain"].split("/") if d],
+            "themes": [t for t in s["themes"].split("|") if t] or ["UNC"], "sub": s["sub"]})
+        continue
     if s["column"] == "対象外": continue
     th = s["theme"]
     m = re.match(r"^((?:T\d\d\|?)+)\s*(.*)$", th)
@@ -48,5 +55,6 @@ data = {"themes": out_themes + [{"id": "UNC", "name": "未分類", "cols": [], "
         "cols": COLS, "cases": out_cases, "signals": out_sig, "players": pl,
         "domains": ["自動車","医療","フィジカルAI","記憶産業","防衛防災","航空宇宙","エネルギー"]}
 data["groups"] = [{"id": g["group_id"], "name": g["group_name"], "ids": g["theme_ids"].split("|")} for g in rd("master/theme_groups.csv")]
+data["updated"] = max([s["date"] for s in out_sig if s["date"]], default="")
 json.dump(data, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)
 print(len(out_sig), len(out_cases))

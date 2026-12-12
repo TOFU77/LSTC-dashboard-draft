@@ -121,7 +121,7 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 <header>
   <button id="menuBtn" aria-label="絞り込みを開く">☰ 絞り込み</button>
   <h1>シーズ×アプリ 俯瞰ダッシュボード</h1>
-  <span class="sub">第1階層モック｜データ：資料の事例＋実記事サンプル（2024〜2026）</span>
+  <span class="sub" id="dataNote">第1階層｜データ：資料の事例＋収集した実記事</span>
   <span style="margin-left:auto"></span>
 </header>
 <div class="timebar" id="timeBar">
@@ -353,6 +353,9 @@ const bc=document.getElementById("bundleChk"); bc.checked=S.bundle; bc.onchange=
 document.getElementById("openAll").onclick=()=>{D.groups.forEach(g=>S.open[g.id]=true); S.bundle=true; bc.checked=true; save(); render();};
 document.getElementById("closeAll").onclick=()=>{S.open={}; save(); render();};
 buildSide(); syncBar(); render();
+</script>
+<script>
+(function(){ const n=document.getElementById("dataNote"); if(n && D.updated){ n.textContent = `第1階層｜データ：資料の事例＋収集した実記事 ${D.signals.length}件（最新 ${D.updated}）`; } })();
 </script>
 </body>
 </html>

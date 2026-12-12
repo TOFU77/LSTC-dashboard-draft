@@ -1,0 +1,74 @@
+# 画面に載せる前の振り分け（段4の手前。AIは使わない）。
+# 優先順：①手で付けた表（data/master/signal_overrides.csv と data/initial/sample_signals*.csv、URLで照合）
+#         ②下のキーワード規則 ③機関の既定値・大テーマの先頭の列
+# 見出しに語が含まれるかで判定（英字は大文字小文字を区別しない）。上に書いた規則ほど優先。
+
+# 記事の性格（article_type）。画面では 共同研究・実証・製品発表・国プロ・投資・拠点・標準化 を「つながりあり」と数える。
+[[type]]
+name = "受賞"
+words = ["受賞", "Award", "選出", "表彰"]
+[[type]]
+name = "国プロ"
+words = ["NEDO", "国家プロジェクト", "委託事業", "採択"]
+[[type]]
+name = "標準化"
+words = ["標準化", "ISO", "IEC "]
+[[type]]
+name = "共同研究"
+words = ["共同研究", "共同開発", "協業", "共創", "提携", "研究組合", "Joint Venture", "MoU", "partnership", "合弁"]
+[[type]]
+name = "実証"
+words = ["実証", "PoC", "Trial", "試験運用", "搭載", "Deployment"]
+[[type]]
+name = "投資・拠点"
+words = ["工場", "竣工", "拠点", "開所", "投資", "設備を増強", "量産"]
+[[type]]
+name = "製品発表"
+words = ["発売", "提供開始", "to Release", "Releases", "launch", "サンプル出荷", "受注開始"]
+[[type]]
+name = "論文"
+words = ["論文", "Journal", "Letters", "Conference", "学会", "Proceedings", "IEEE", "SPIE"]
+[[type]]
+name = "研究発表"
+words = ["開発", "解明", "実現", "世界初", "research", "achieve"]
+
+# 用途の領域（domain、複数可）。画面の領域リストにない語は「その他」に入る。
+[domain]
+"自動車" = ["自動車", "車載", "車両", "車内", "Automotive", "vehicle", "In-Cabin", "自動運転", "ADAS"]
+"医療" = ["医療", "医薬", "創薬", "Medical", "内視鏡", "Endoscope", "iPS", "抗体", "健診"]
+"フィジカルAI" = ["ロボット", "Robot", "humanoid", "フィジカルAI", "Physical AI", "Asimov"]
+"記憶産業" = ["メモリ", "ストレージ", "磁気テープ", "HDD", "NAND"]
+"防衛防災" = ["防災", "防衛", "災害", "セキュリティ", "Security"]
+"航空宇宙" = ["宇宙", "衛星", "航空", "月面"]
+"エネルギー" = ["電池", "水素", "パワー", "GaN", "Ga2O3", "SiC", "ダイヤモンド", "脱炭素", "CO2", "GHG", "電力"]
+
+# 列（column）。規則に当たらなければ、機関の既定値 → 大テーマの先頭の列 の順。
+[[column]]
+name = "材料"
+words = ["材料", "薄膜", "thin film", "結晶", "基板", "レジスト", "ポリイミド", "dislocation", "growth", "doped", "conductivity"]
+[[column]]
+name = "製造"
+words = ["工場", "製造", "量産", "プロセス", "装置", "ファウンドリ", "recycling process"]
+[[column]]
+name = "サービス"
+words = ["サービス", "クラウド", "プラットフォームを提供", "設計基盤", "設計プラットフォーム", "先端システム技術研究組合"]
+[[column]]
+name = "モジュール・システム"
+words = ["システム", "カメラ", "camera", "ロボット", "Robot", "搭載", "SoC"]
+[[column]]
+name = "デバイス"
+words = ["センサ", "Sensor", "デバイス", "Device", "アンテナ", "antenna", "array"]
+
+# 機関の既定の列（規則に当たらないとき）
+[org_column]
+"産総研" = "材料"
+"NIMS" = "材料"
+"理研" = "材料"
+"Rapidus" = "製造"
+"ミライズ" = "デバイス"
+"ソニーセミコン" = "デバイス"
+"富士通" = "サービス"
+"富士フイルム" = "材料"
+"NTTドコモビジネス" = "サービス"
+"ソフトバンク" = "サービス"
+"Menlo" = "モジュール・システム"
