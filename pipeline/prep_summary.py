@@ -30,7 +30,7 @@ SUMMARY_FORMAT = """{
 
 def main():
     rows = list(csv.DictReader(open(os.path.join(SIG, "tagged.csv"), encoding="utf-8-sig")))
-    latest = max(r["date"] for r in rows if r["date"])
+    latest = min(max(r["date"] for r in rows if r["date"]), date.today().isoformat())  # 未来の日付が紛れても今日まで
     ap = argparse.ArgumentParser()
     ap.add_argument("--until", default=latest)
     ap.add_argument("--since", default=(date.fromisoformat(latest) - timedelta(days=30)).isoformat())

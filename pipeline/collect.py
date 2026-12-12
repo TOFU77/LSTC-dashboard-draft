@@ -60,13 +60,17 @@ def find_date(*texts):
         m = EN_DATE.search(t or "")
         if m:
             mo = MONTHS.get(m.group(1).lower()) or next(v for k, v in MONTHS.items() if k.startswith(m.group(1).lower()[:3]))
-            try: return date(int(m.group(3)), mo, int(m.group(2))).isoformat()
+            try:
+                d = date(int(m.group(3)), mo, int(m.group(2)))
+                if d <= date.today(): return d.isoformat()  # 未来の日付（「12月17日に発表予定」など）は記事の日付ではない
             except ValueError: pass
         for r in DATE_RES:
             m = r.search(t or "")
             if m:
                 y, mo, d = map(int, m.groups())
-                try: return date(y, mo, d).isoformat()
+                try:
+                    d = date(y, mo, d)
+                    if d <= date.today(): return d.isoformat()
                 except ValueError: pass
     return ""
 
@@ -134,11 +138,11 @@ def parse_page(org, lu, html, seen):
 
 def page_urls(org, floor):
     """続きのページの URL を順に出す。
-    page_url = "…/p{n}"   … 2ページ目から max_pages まで
+    page_url = "…/p{n}"   … 2ページ目から max_pages まで（0始まりのサイトは {m}）
     year_url = "…/{year}/" … 今年の前の年から、floor の年まで
     month_url = "…/{ym}…" … 今月から、floor の月まで"""
     if org.get("page_url"):
-        for n in range(2, org.get("max_pages", 30) + 1): yield org["page_url"].format(n=n)
+        for n in range(2, org.get("max_pages", 30) + 1): yield org["page_url"].format(n=n, m=n - 1)  # {m} は0始まりのページ番号用
     if org.get("year_url"):
         for y in range(date.today().year - 1, int(floor[:4]) - 1, -1): yield org["year_url"].format(year=y)
     if org.get("month_url"):  # month_url = "…/archive.{ym}.html" … 今月から floor の月まで（{ym} は 202612 の形）
@@ -161,6 +165,7 @@ def collect_org(org, floor):
         count = lambda html: len({u for u in re.findall(r'href="([^"]+)"', html) if pat.search(u)})  # 記事リンクの数
         more = {"label": org["more_button"], "max_clicks": org.get("max_clicks", 30), "want": want, "count": count}
     for lu in org["list_urls"]:
+        lu = lu.format(year=date.today().year) if "{year}" in lu else lu  # 年ごとの一覧は今年のページから
         print(f"  {org['id']}: {lu}")
         rows += parse_page(org, lu, fetch(lu, org.get("render"), more), seen)
         time.sleep(1.5)  # 相手サイトへの負荷を抑える
@@ -181,7 +186,8 @@ def collect_org(org, floor):
         rows += got
     else:
         if org.get("year_url") or org.get("month_url"): reached = True  # 年・月を floor まで読み切った
-    return rows, reached
+    # backfill_since より古い記事は入れない（年ごとの一覧に過去分がまとめて載っている機関があるため）
+    return [r for r in rows if not r["date"] or r["date"] >= BACKFILL_SINCE], reached
 
 
 

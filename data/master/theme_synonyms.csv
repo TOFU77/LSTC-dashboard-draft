@@ -211,3 +211,41 @@ CMPスラリー,T02
 物理AI計算,T11|T13
 ローカル5G,T22
 Private 5G,T22
+ファウンドリー,T07
+foundry,T07
+受託製造,T07
+IIM,T07|T06
+短TAT,T07|T06
+量産対応,T07
+パイロットライン,T07|T06
+テスタ,T05
+テストシステム,T05
+テストヘッド,T05
+テストセル,T05
+プローバ,T05
+バーンイン,T05
+Test System,T05
+DRAM,T12
+HBM,T12
+LPDDR,T12
+DDR5,T12
+MRDIMM,T12
+Memory Module,T12
+フラッシュメモリ,T13
+SSD,T13
+XL-FLASH,T13
+BiCS,T13
+マイコン,T10
+MPU,T10
+MCU,T10
+RZ/,T10
+DC-DCコンバータ,T15
+電源IC,T15
+ドライバIC,T15
+オペアンプ,T15
+コンバータIC,T15
+シリコンウエハ,T01
+シリコンウェーハ,T01
+ウェーハ,T01
+ウエハー,T01
+テラヘルツ,T16

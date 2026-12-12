@@ -101,3 +101,49 @@ skip_url = ["^https?://(www\\.)?lstc\\.jp/(?!assets/pdf/)", "twitter|facebook|yo
 min_title_len = 12
 strip_title = ["\\s*\\(pdf,[^)]*\\)\\s*$"]
 exclude_title = ["参加者募集", "募集", "アイディアソン", "シンポジウム"]
+
+[[org]]
+id = "信越化学"
+list_urls = ["https://www.shinetsu.co.jp/jp/news/"]
+# 続きのページ（?paged=2）は先頭と同じ内容が返るため使わない。毎月読めば漏れない
+link_pattern = "(/jp/news/[a-z]+/[^/]+/?$|/wp-content/uploads/20\\d{2}/\\d{2}/[^/]+\\.pdf$)"
+skip_url = ["/jp/news/schedule"]
+strip_title = ["^(IR|ニュースリリース|お知らせ|その他|製品情報|展示会)\\s*", "\\s*pdf\\s*$"]
+exclude_title = ["休日", "株主", "配当", "決算", "人事", "役員", "CNBC", "出演", "健康保険", "寄付", "自己株式", "コンプライアンス"]
+
+[[org]]
+id = "アドバンテスト"
+list_urls = ["https://www.advantest.com/ja/news/"]
+year_url = "https://www.advantest.com/ja/news/{year}/"
+link_pattern = "/ja/news/20\\d{2}/20\\d{6}(_\\d+)?\\.html"
+strip_title = ["^(イベント情報|製品情報|投資家の皆様へ|お知らせ|プレスリリース|サステナビリティ|企業情報|技術情報|IR情報|ニュースリリース)\\s*"]
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "自己株式", "業績", "IR", "説明会"]
+
+[[org]]
+id = "マイクロン"
+list_urls = ["https://investors.micron.com/news/default.aspx"]
+render = "js"
+link_pattern = "/news/press-release/20\\d{2}/[^/]+/default\\.aspx"
+exclude_title = ["Board", "Fiscal", "Results", "Investor", "Dividend", "Appoint", "Community", "Webinar", "Retirement", "Conference Call"]
+
+[[org]]
+id = "キオクシア"
+list_urls = ["https://www.kioxia.com/ja-jp/about/news/{year}.html"]
+year_url = "https://www.kioxia.com/ja-jp/about/news/{year}.html"
+link_pattern = "((/ja-jp/(about|business)/news/)|(kioxia-holdings\\.com/ja-jp/news/))20\\d{2}/20\\d{6}-\\d+\\.html"
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "業績", "説明会", "寄贈", "女性技術者", "CDP"]
+
+[[org]]
+id = "ルネサス"
+list_urls = ["https://www.renesas.com/ja/about/newsroom/news-search?news_type=press_release"]
+page_url = "https://www.renesas.com/ja/about/newsroom/news-search?news_type=press_release&page={m}"
+render = "js"
+link_pattern = "/ja/about/newsroom/[a-z0-9-]+$"
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "leadership", "訴訟", "counterclaim"]
+
+[[org]]
+id = "ローム"
+list_urls = ["https://www.rohm.co.jp/news-detail"]
+render = "js"
+link_pattern = "news-detail\\?news-title=20\\d{2}-\\d{2}-\\d{2}_"
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "業績", "出展"]
