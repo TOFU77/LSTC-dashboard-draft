@@ -555,7 +555,7 @@ function openPanel(ids, label, c, sigs, ti, anchor){
   const seeds = [...new Map(ids.flatMap(i=>(D.themes.find(t=>t.id===i)||{seeds:[]}).seeds).map(u=>[u.id,u])).values()];
   panel.innerHTML = `<div class="ph"><h2>${esc(label)} × ${esc(c)}</h2><button id="pClose" aria-label="閉じる">×</button></div>
    <div class="note" style="margin-top:0">${esc(document.getElementById("tbLabel").textContent.replace("表示期間：",""))}｜第3階層（記事リスト）のモック。記事本体は保持せず、元記事へリンク。</div>
-   ${sumInPeriod(ti)&&sumHtml(ids)?`<h3 style="font-size:13px">今月の動き（Claude）</h3>${sumHtml(ids)}`:""}
+   ${sumInPeriod(ti)&&sumHtml(ids)?`<h3 style="font-size:13px">今月の動き（byAI）</h3>${sumHtml(ids)}`:""}
    ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
    <h3 style="font-size:13px">記事 ${n.length}件</h3>
    ${n.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜<a href="#" class="jump" data-org="${esc(s.org)}" title="このプレイヤーを2者比較に入れる">${esc(s.org)}</a>｜${esc(s.type)}｜${esc(s.themes.join("・"))} ${esc(s.sub)}${s.domains.length?"｜"+s.domains.map(esc).join("・"):""}</div></div>`).join("")||`<div class="mt">該当なし</div>`}
