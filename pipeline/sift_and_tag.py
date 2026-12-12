@@ -5,7 +5,7 @@
 - 小テーマは同義語辞書（data/master/theme_synonyms.csv）の見出し語が見出しに含まれるかで付ける（複数可）。
 - 当たらなかったものは status=未分類 で残す。辞書を育てれば自然に減る。
 """
-import argparse, csv, os, re, tomllib
+import argparse, csv, os, re, tomllib, unicodedata
 
 
 def hit(keyword, title):
@@ -38,7 +38,9 @@ def main():
     syn = load_synonyms()
     out, stat = [], {"除外": 0, "採用": 0, "未分類": 0}
     for r in csv.DictReader(open(a.raw, encoding="utf-8-sig")):
-        t = r["title"]
+        t = unicodedata.normalize("NFKC", r["title"])  # 全角英数（ＳｏＣ）を半角に
+        t_nospace = re.sub(r"(?<=[A-Za-z]) (?=[A-Za-z])", "", t) if re.search(r"[ぁ-んァ-ン一-龥]", t) else t  # 日本語見出し中の「Ｓ ｏ Ｃ」の字間空白
+        t = t_nospace
         org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
         if any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"])):
             r["status"] = "除外"; r["subtags"] = ""; r["themes"] = ""
