@@ -94,6 +94,8 @@ tr.member .rowcell .nm{font-weight:500}
 .rowcell .mt{color:var(--text-secondary);font-size:11px;line-height:1.5}
 .sumbtn{font-size:10px;border:1px solid var(--seq-5);color:var(--seq-5);background:var(--surface-1);border-radius:3px;padding:0 4px;margin-left:4px;cursor:pointer;white-space:nowrap}
 #sumAll{font-size:12px;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:transparent;color:var(--head-text);cursor:pointer;white-space:nowrap}
+.sumbtn.q{border-color:var(--c-red,#f95142);color:var(--c-red,#f95142)}
+#panel .sum.q{border-left-color:#f95142}
 #panel .sum{background:var(--surface-2);border-left:3px solid var(--seq-5);padding:6px 8px;margin:6px 0;line-height:1.6}
 .flag{font-size:10px;border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
 .flag.gap{background:var(--gap-bg)}
@@ -326,7 +328,9 @@ function render(){
     const isUnc = ids.length===1 && ids[0]==="UNC";
     if (isUnc) { let r = `<tr class="uncrow"><td class="rowcell"><div class="nm">未分類</div><div class="mt">テーマ辞書に当たらない記事（色なし・押すと一覧）</div></td>`; cols.forEach((c,i)=>{ const n=ts_.filter(s=>s.col===c).length; r += `<td class="unc ${!vis(i)?"hidecol":""}" data-t="UNC" data-l="未分類" data-c="${esc(c)}">${n?`<span class="n">${n}</span>`:""}</td>`; }); return r + "</tr>"; }
     const sumIds = ids.filter(i=>SUMM.themes && SUMM.themes[i]);
-    const sumBtn = sumIds.length ? `<button class="sumbtn" data-sum="${sumIds.join(",")}" data-l="${esc(label)}" title="Claudeによる期間の要約">今月の動き</button>` : "";
+    const qIds = ids.filter(i=>SUMM.quiet && SUMM.quiet[i] && SUMM.quiet[i].level.startsWith("全期間"));
+    const sumBtn = (sumIds.length ? `<button class="sumbtn" data-sum="${sumIds.join(",")}" data-l="${esc(label)}" title="Claudeによる期間の要約">今月の動き</button>` : "")
+      + (qIds.length ? `<button class="sumbtn q" data-sum="${ids.join(",")}" data-l="${esc(label)}" title="記事がほとんど無い＝注目プレイヤーの見落としの可能性">見落とし候補${ids.length>1?" "+qIds.length+"/"+ids.length:""}</button>` : "");
     let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}${sumBtn}</div><div class="mt">${mt}</div></td>`;
     cols.forEach((c,i) => {
       if (open) { const n = ts_.filter(s=>s.col===c).length; r += `<td class="grpopen ${!vis(i)?"hidecol":""}">${n?`<span class="n">${n}</span>`:""}</td>`; return; }  // 展開中は見出しを下の行にだけ出す
@@ -373,6 +377,10 @@ function sumHtml(ids){
   return ids.filter(i=>SUMM.themes&&SUMM.themes[i]).map(i=>{ const t=SUMM.themes[i];
     return `<div class="sum"><b>${esc(i)} ${esc(TNAME[i]||"")}</b><br>${esc(t.summary)}${(t.points||[]).map(p=>`<div class="mt">・<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.text)}</a></div>`).join("")}</div>`; }).join("");
 }
+function missHtml(ids){  // Claude の見立て：記事がほとんど無い理由と、収集先に足す候補の機関
+  return ids.filter(i=>SUMM.quiet&&SUMM.quiet[i]).map(i=>{ const q=SUMM.quiet[i];
+    return `<div class="sum q"><b>${esc(i)} ${esc(TNAME[i]||"")}</b>｜${esc(q.level)}<br>${esc(q.note)}${q.candidates&&q.candidates.length?`<div class="mt">収集先の候補：${q.candidates.map(esc).join("、")}</div>`:""}</div>`; }).join("");
+}
 function sumNote(){ return SUMM.period ? `<div class="note" style="margin-top:0">${esc(SUMM.period.from)}〜${esc(SUMM.period.to)}｜${esc(SUMM.by||"Claude")}｜${esc(SUMM.generated||"")}作成</div>` : ""; }
 function showPanel(html, anchor){
   panel.innerHTML = html; panel.classList.add("open"); document.getElementById("pClose").onclick=closePanel;
@@ -384,7 +392,8 @@ function showPanel(html, anchor){
   panel.style.left = x + "px"; panel.style.top = y + "px"; panel.scrollTop = 0;
 }
 function openSummary(ids, label, anchor){
-  showPanel(`<div class="ph"><h2>今月の動き：${esc(label)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}${sumHtml(ids)}`, anchor);
+  const qh = missHtml(ids);
+  showPanel(`<div class="ph"><h2>今月の動き：${esc(label)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}${sumHtml(ids)}${qh?`<h3 style="font-size:13px">見落としの見立てと収集先の候補（Claude）</h3>${qh}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}`, anchor);
 }
 function quietHtml(){  // 期間内に記事が無かった大テーマ（機械的に集計。AIは使わない）
   if (!SUMM.period) return "";
@@ -409,6 +418,7 @@ function openSummaryAll(anchor){
   showPanel(`<div class="ph"><h2>今月の動き</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}
     <div class="sum">${esc(SUMM.overall||"")}</div>${sumHtml(ids)}
     ${quietHtml()}
+    ${missHtml(Object.keys(SUMM.quiet||{}))?`<h3 style="font-size:13px">見落としの見立てと収集先の候補（Claude）</h3>${missHtml(Object.keys(SUMM.quiet).sort((a,b)=>(SUMM.quiet[a].level.startsWith("全期間")?0:1)-(SUMM.quiet[b].level.startsWith("全期間")?0:1)||a.localeCompare(b)))}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}
     ${tags?`<h3 style="font-size:13px">辞書に足す語の候補</h3>${tags}`:""}`, anchor);
 }
 function openPanel(ids, label, c, sigs, ti, anchor){

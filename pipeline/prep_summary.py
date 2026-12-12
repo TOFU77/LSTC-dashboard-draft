@@ -21,7 +21,10 @@ SUMMARY_FORMAT = """{
   "themes": {
     "T06": {"summary": "この大テーマの期間内の動き（1〜3文）", "points": [{"text": "注目記事の一言", "url": "元記事URL"}]}
   },
-  "new_tags": [{"tag": "辞書に足す語", "themes": "T06|T04", "reason": "理由", "example": "見出しの例"}]
+  "new_tags": [{"tag": "辞書に足す語", "themes": "T06|T04", "reason": "理由", "example": "見出しの例"}],
+  "quiet": {
+    "T05": {"level": "全期間0件 | 期間0件", "note": "記事が無い理由の見立て（見落とし・辞書不足・発表が少ない分野など）", "candidates": ["収集先に足す候補の機関"]}
+  }
 }"""
 
 
@@ -55,6 +58,14 @@ def main():
         out += [f"- {r['date']}｜{r['org']}｜{r['title']}｜{r['url']}" for r in sorted(by_t[tid], key=lambda r: r["date"], reverse=True)]
     quiet = [t for t in themes if t not in by_t]
     out += ["", f"### 期間内の記事が無い大テーマ：{'・'.join(quiet) if quiet else 'なし'}"]
+    # 見落としの手がかり：収集した全期間での件数と、扱っている機関。0件のテーマは、注目プレイヤーの見落としか辞書の不足の可能性
+    tot, orgs = collections.Counter(), collections.defaultdict(collections.Counter)
+    for r in rows:
+        if r["status"] == "採用":
+            for t in r["themes"].split("|"): tot[t] += 1; orgs[t][r["org"]] += 1
+    first = min(r["date"] for r in rows if r["date"])
+    out += ["", f"## 大テーマ別の件数（収集した全期間 {first}〜）と主な機関", "全期間で0件のテーマは、見落としているプレイヤーがいる（または辞書の不足）可能性が高い。summaries.json の quiet に、0件の理由の見立てと、収集先に足す候補の機関を書く。", ""]
+    out += [f"- {t} {themes[t]}：期間 {len(by_t.get(t, []))}件／全期間 {tot[t]}件" + (f"（{'、'.join(f'{o}{n}' for o, n in orgs[t].most_common(3))}）" if tot[t] else "") for t in themes]
     unc = [r for r in cur if r["status"] == "未分類"]
     out += ["", f"## 未分類の見出し（{len(unc)}件。新しいタグ候補を探す）"]
     out += [f"- {r['date']}｜{r['org']}｜{r['title']}" for r in sorted(unc, key=lambda r: r["date"], reverse=True)]
