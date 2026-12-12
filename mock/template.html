@@ -111,6 +111,9 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 #panel .it a{color:var(--seq-5)}
 #panel .it .mt{color:var(--text-secondary);font-size:11px}
 #panel a.jump{color:var(--text-primary);text-decoration:underline dotted}
+.grid tr.uncrow td{background:transparent;border-top:2px dashed var(--line);padding-top:4px;padding-bottom:4px;color:var(--text-secondary)}
+.grid tr.uncrow td.unc .n{font-size:12px}
+.grid tr.uncrow .nm{font-weight:normal}
 .note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
 @media (max-width:760px){
   #menuBtn{display:inline-block}
@@ -298,6 +301,8 @@ function render(){
       : `${kind==="member"?'<span class="indent"></span>':""}${esc(label)}`;
     const mt = many ? members.map(t=>esc(t.id)).join("・") + (acc!=null?`｜最長蓄積 ${acc}年`:"") + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"")
       : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
+    const isUnc = ids.length===1 && ids[0]==="UNC";
+    if (isUnc) { let r = `<tr class="uncrow"><td class="rowcell"><div class="nm">未分類</div><div class="mt">テーマ辞書に当たらない記事（色なし・押すと一覧）</div></td>`; cols.forEach((c,i)=>{ const n=ts_.filter(s=>s.col===c).length; r += `<td class="unc ${!vis(i)?"hidecol":""}" data-t="UNC" data-l="未分類" data-c="${esc(c)}">${n?`<span class="n">${n}</span>`:""}</td>`; }); return r + "</tr>"; }
     let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}</div><div class="mt">${mt}</div></td>`;
     cols.forEach((c,i) => {
       const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c);
