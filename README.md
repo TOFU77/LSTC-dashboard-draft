@@ -1,8 +1,9 @@
-# LSTC-dashboard-draft
+# semi-tech-dashboard-draft
 
 半導体を中心に、シーズ（研究・要素技術）とアプリケーション（産業・応用領域）の動向を集め、**接続済み**と**未接続**を並べて見る俯瞰ダッシュボードです。見る人は産官学を結ぶコーディネーターで、最初の萌芽とその方向を見つけることが目的です。
 
-- 公開ページ：https://tofu77.github.io/LSTC-dashboard-draft/ （GitHub Pages、`main` の `docs/`）
+- 公開ページ：https://tofu77.github.io/semi-tech-dashboard-draft/ （GitHub Pages、`main` の `docs/`）
+- リポジトリ：https://github.com/TOFU77/semi-tech-dashboard-draft （2026-12-12 に LSTC-dashboard-draft から改名。データ中の機関「LSTC」はそのまま）
 - 版：v0.1.0（収集〜第2階層・目標年・要約まで）
 
 ## 画面
