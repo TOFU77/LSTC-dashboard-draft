@@ -28,18 +28,26 @@ DATE_RES = [
 
 class LinkParser(HTMLParser):
     """<a href> と、そのリンク文字列、直前のテキスト（日付拾い用）を集める。"""
+    HEADS = {"h1", "h2", "h3", "h4", "h5"}
     def __init__(self):
-        super().__init__(); self.links = []; self._a = None; self._buf = []; self._recent = []
+        super().__init__(); self.links = []; self._a = None; self._buf = []; self._head = []; self._inhead = 0; self._recent = []
     def handle_starttag(self, tag, attrs):
         if tag == "a":
-            self._a = dict(attrs).get("href"); self._buf = []
+            self._a = dict(attrs).get("href"); self._buf = []; self._head = []; self._inhead = 0
+        elif tag in self.HEADS and self._a is not None:
+            self._inhead += 1
     def handle_endtag(self, tag):
+        if tag in self.HEADS and self._inhead: self._inhead -= 1
         if tag == "a" and self._a is not None:
-            text = re.sub(r"\s+", " ", "".join(self._buf)).strip()
-            self.links.append((self._a, text, " ".join(self._recent[-6:])))
+            norm = lambda b: re.sub(r"\s+", " ", " ".join(b)).strip()
+            text, head = norm(self._buf), norm(self._head)
+            # リンクの中に見出し要素（h1〜h5）があれば、それを見出しとする（抜粋文の混入を防ぐ）
+            self.links.append((self._a, head or text, " ".join(self._recent[-6:]) + " " + text))
             self._a = None
     def handle_data(self, data):
-        if self._a is not None: self._buf.append(data)
+        if self._a is not None:
+            self._buf.append(data)
+            if self._inhead: self._head.append(data)
         d = data.strip()
         if d: self._recent.append(d)
 
@@ -80,9 +88,11 @@ def fetch(url, render=None):
 
 def clean_title(text, strips):
     t = text
-    for _ in range(3):  # 日付・UPDATE・社名・分類が重なっていることがある
+    for r in LEAD_JUNK:  # 頭の UPDATE: と日付は1回だけ消す（見出し自体が日付で始まる場合を守る）
+        t = r.sub("", t, count=1)
+    for _ in range(3):  # 社名・分類は重なっていることがある
         before = t
-        for r in LEAD_JUNK + strips: t = r.sub("", t, count=1)
+        for r in strips: t = r.sub("", t, count=1)
         if t == before: break
     return t.strip()
 

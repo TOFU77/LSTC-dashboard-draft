@@ -30,7 +30,7 @@ min_title_len = 12
 id = "ソニーセミコン"
 list_urls = ["https://www.sony-semicon.com/en/news/index.html", "https://www.sony-semicon.com/en/news/2025/index.html"]
 link_pattern = "/en/news/20\\d{2}/20\\d{8}\\.html"
-strip_title = ["^Sony Semiconductor (Solutions|Manufacturing) Corporation\\s*"]
+strip_title = ["^\\s*/?\\s*[^/]{0,90}?(Corporation|Limited|Inc\\.|Co\\., Ltd\\.)\\s*"]   # 「相手社名 / Sony ... Corporation」を消す
 exclude_title = ["Executive", "Officer", "Personnel", "Management Changes", "Retirement"]
 
 [[org]]
@@ -50,5 +50,5 @@ exclude_title = ["新発売", "instax", "チェキ", "年賀状", "役員", "化
 id = "Menlo"
 list_urls = ["https://menlo.ai/blog"]
 link_pattern = "^https://menlo\\.ai/blog/[a-z0-9-]+$"
-strip_title = ["^[·・]?\\s*(Research|Engineering|Company|News|Robotics|Product)\\s*"]
+strip_title = ["^[·・]?\\s*(Research|Engineering|Company|News|Robotics|Product|Announcement)\\s*"]
 exclude_title = []
