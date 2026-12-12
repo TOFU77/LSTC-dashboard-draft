@@ -39,7 +39,7 @@ def main():
     out, stat = [], {"除外": 0, "採用": 0, "未分類": 0}
     for r in csv.DictReader(open(a.raw, encoding="utf-8-sig")):
         t = unicodedata.normalize("NFKC", r["title"])  # 全角英数（ＳｏＣ）を半角に
-        t_nospace = re.sub(r"(?<=[A-Za-z]) (?=[A-Za-z])", "", t) if re.search(r"[ぁ-んァ-ン一-龥]", t) else t  # 日本語見出し中の「Ｓ ｏ Ｃ」の字間空白
+        t_nospace = re.sub(r"(?<=\b[A-Za-z]) (?=[A-Za-z]\b)", "", t) if re.search(r"[ぁ-んァ-ン一-龥]", t) else t  # 日本語見出し中の「Ｓ ｏ Ｃ」の字間空白
         t = t_nospace
         org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
         if any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"])):
