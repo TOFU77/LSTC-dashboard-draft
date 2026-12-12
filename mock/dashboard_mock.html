@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シーズ×アプリ 俯瞰ダッシュボード（モック）</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  /* toru指定パレット：#1e1610 #d3ad8b #fcce8d #f3ede3 #f95142 #ff8f46 #f2bb4e #84a3a5 #4d7c71 #405987 #1f2f49 */
+  --surface-1:#f3ede3; --surface-2:#fbf8f3; --line:#d3ad8b;
+  --text-primary:#1e1610; --text-secondary:#7e776f;
+  --seq-0:#ebe4d8; --seq-1:#dedbd8; --seq-2:#bdc1c7; --seq-3:#9aa3b5; --seq-4:#6d7e9e; --seq-5:#405987;
+  --a:#ff8f46; --b:#4d7c71; --accent:#1f2f49; --head:#1f2f49; --head-text:#f3ede3;
+  --ok:#4d7c71; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#d3ad8b; --gap-bg:#fcce8d;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --surface-1:#1e1610; --surface-2:#2a221b; --line:#4a3d31;
+    --text-primary:#f3ede3; --text-secondary:#b3a899;
+    --seq-0:#2a221b; --seq-1:#2b3346; --seq-2:#33425f; --seq-3:#405987; --seq-4:#5f7f99; --seq-5:#84a3a5;
+    --a:#ff8f46; --b:#84a3a5; --accent:#fcce8d; --head:#1f2f49; --head-text:#f3ede3;
+    --ok:#84a3a5; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#5a4532; --gap-bg:#5a3a1c;
+  }
+}
+*{box-sizing:border-box}
+.timebar{flex:none;position:relative;padding:8px 24px 18px;background:var(--surface-2);border-bottom:2px solid var(--line);display:grid;grid-template-columns:200px 1fr;column-gap:16px;align-items:center}
+.tb-label{font-weight:600;font-size:13px;grid-row:1/3}
+.tb-track{position:relative;height:22px}
+.tb-track::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--seq-2)}
+.tb-fill{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--seq-5)}
+.tb-track input[type=range]{position:absolute;left:-8px;width:calc(100% + 16px);top:0;height:22px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.tb-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:22px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tb-track input[type=range]::-moz-range-thumb{pointer-events:auto;width:14px;height:20px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize}
+.tb-track input[type=range]::-webkit-slider-runnable-track{background:none}
+.tb-ticks{position:relative;height:14px;grid-column:2}
+.tb-ticks span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--text-secondary);white-space:nowrap}
+@media (max-width:760px){.timebar{grid-template-columns:1fr;padding:6px 18px 16px}.tb-label{grid-row:auto;font-size:12px}.tb-ticks{grid-column:1}.tb-ticks span:nth-child(even){display:none}}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:13px}
+.viz-root{background:var(--surface-1);color:var(--text-primary);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--head);color:var(--head-text)}
+header h1{font-size:16px;margin:0;font-weight:600}
+header select,header button{color:var(--text-primary)}
+header .sub{opacity:.75;font-size:12px}
+#menuBtn{display:none}
+button,select{font:inherit;color:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+.wrap{display:flex;flex:1;min-height:0}
+aside{width:270px;flex:none;border-right:2px solid var(--line);overflow:auto;padding:8px 10px;background:var(--surface-2)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+.row-btns{display:flex;gap:6px;margin:4px 0}
+.row-btns button{font-size:11px;padding:2px 6px}
+label.chk{display:flex;align-items:center;gap:6px;padding:2px 0}
+label.chk .meta{color:var(--text-secondary);font-size:11px;margin-left:auto}
+details.sub{border:none;padding:0 0 0 6px}
+details.sub summary{font-weight:400}
+main{flex:1;min-width:0;overflow:auto;padding:0 14px 10px}
+.mainhead{position:sticky;top:0;z-index:6;background:var(--surface-1);padding-top:10px}
+.grid thead th{position:sticky;top:var(--mh,40px);z-index:5;background:var(--surface-1);border-bottom:2px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--text-secondary);font-size:11px;margin:4px 0 8px}
+.legend .sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.coltabs{display:none;gap:4px;margin-bottom:8px;overflow-x:auto}
+.coltabs button{white-space:nowrap;font-size:12px;padding:4px 6px}
+.coltabs button.on{background:var(--accent);color:var(--surface-1);border-color:var(--accent)}
+table.grid{border-collapse:separate;border-spacing:2px;width:100%;table-layout:fixed}
+.grid th{font-weight:600;font-size:12px;text-align:left;padding:4px 6px;color:var(--text-secondary)}
+.grid th.rowh{width:250px}
+.grid td{height:46px;border-radius:4px;vertical-align:top;padding:4px 6px;cursor:pointer;position:relative;background:var(--seq-0)}
+.grid td:hover{outline:2px solid var(--a)}
+.grid td .n{font-weight:600;font-size:14px}
+.grid td .cs{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.tag{font-size:10px;border-radius:3px;padding:0 4px;background:var(--surface-2);color:var(--text-primary);white-space:nowrap;opacity:.95}
+.tag.more{background:none;color:inherit;opacity:.8}
+.chip{font-size:10px;border-radius:3px;padding:0 4px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);white-space:nowrap}
+.chip.c{border-color:var(--ok)}
+.chip.s{border-style:dashed;border-color:var(--sign);border-width:2px}
+.chip.u{border-color:var(--gapc);border-width:2px}
+.rowcell{padding:4px 6px;vertical-align:top}
+.rowcell .nm{font-weight:600}
+tr.group .rowcell{background:var(--surface-2)}
+tr.group .rowcell .nm{font-size:13.5px}
+button.tog{padding:0 5px;font-size:11px;margin-right:2px}
+.cnt{font-weight:400;font-size:11px;color:var(--text-secondary)}
+tr.member .rowcell .nm{font-weight:500}
+.indent{display:inline-block;width:14px;border-left:2px solid var(--line);height:12px;margin-right:4px}
+.rowcell .mt{color:var(--text-secondary);font-size:11px;line-height:1.5}
+.flag{font-size:10px;border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.flag.gap{background:var(--gap-bg)}
+.flag.nojp{background:var(--warn-bg)}
+.flag.nosrc{border:1px dashed var(--text-secondary)}
+.cmp{display:flex;gap:2px;align-items:flex-end;height:16px;margin-top:2px}
+.cmp i{display:block;width:10px;border-radius:2px 2px 0 0;box-shadow:0 0 0 1px var(--surface-2)}
+.cmp b{font-size:10px;font-weight:600;background:var(--surface-2);border-radius:3px;padding:0 3px;color:var(--text-primary)}
+.cmp i.a{background:var(--a)} .cmp i.b{background:var(--b)}
+td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(--seq-0) 4px 8px)}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:280px;z-index:20}
+#panel{position:fixed;width:380px;max-width:92vw;max-height:min(420px,60vh);background:var(--surface-2);border:2px solid var(--accent);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);overflow:auto;padding:10px 12px;z-index:30;display:none}
+#panel.open{display:block}
+#panel .ph{position:sticky;top:-10px;background:var(--surface-2);margin:-10px -12px 6px;padding:8px 12px 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+#panel .ph h2{flex:1}
+#panel h2{font-size:15px;margin:0 0 6px}
+#panel .it{border-bottom:1px solid var(--line);padding:6px 0}
+#panel .it a{color:var(--seq-5)}
+#panel .it .mt{color:var(--text-secondary);font-size:11px}
+#panel a.jump{color:var(--text-primary);text-decoration:underline dotted}
+.note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
+@media (max-width:760px){
+  #menuBtn{display:inline-block}
+  aside{position:fixed;left:0;top:0;bottom:0;width:85vw;max-width:300px;z-index:25;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 12px rgba(0,0,0,.15)}
+  aside.open{transform:none}
+  .coltabs{display:flex}
+  .grid th.rowh{width:52%}
+  .grid .hidecol{display:none}
+  header .sub{display:none}
+}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <button id="menuBtn" aria-label="絞り込みを開く">☰ 絞り込み</button>
+  <h1>シーズ×アプリ 俯瞰ダッシュボード</h1>
+  <span class="sub">第1階層モック｜データ：資料の事例＋実記事サンプル（2024〜2026）</span>
+  <span style="margin-left:auto"></span>
+</header>
+<div class="timebar" id="timeBar">
+  <div class="tb-label" id="tbLabel"></div>
+  <div class="tb-track" id="tbTrack">
+    <div class="tb-fill" id="tbFill"></div>
+    <input type="range" id="tbLo" min="0" step="1" aria-label="表示期間の開始">
+    <input type="range" id="tbHi" min="0" step="1" aria-label="表示期間の終了">
+  </div>
+  <div class="tb-ticks" id="tbTicks"></div>
+</div>
+<div class="wrap">
+<aside id="side">
+  <details open><summary>2者比較</summary>
+    <div class="row-btns" style="flex-direction:column">
+      <label>A <select id="cmpA"></select></label>
+      <label>B <select id="cmpB"></select></label>
+    </div>
+  </details>
+  <details open><summary>行のまとめ方</summary>
+    <label class="chk"><input type="checkbox" id="bundleChk"> 大テーマを束ねる（10行）</label>
+    <div class="row-btns"><button id="openAll">すべて開く</button><button id="closeAll">すべて閉じる</button></div>
+  </details>
+  <details open><summary>プレイヤー</summary>
+    <div class="row-btns"><button data-all="pl" data-v="1">全ON</button><button data-all="pl" data-v="0">全OFF</button></div>
+    <div id="plList"></div>
+  </details>
+  <details><summary>領域</summary>
+    <div class="row-btns"><button data-all="dm" data-v="1">全ON</button><button data-all="dm" data-v="0">全OFF</button></div>
+    <div id="dmList"></div>
+  </details>
+  <details><summary>小テーマ</summary>
+    <div class="row-btns"><button data-all="st" data-v="1">全ON</button><button data-all="st" data-v="0">全OFF</button></div>
+    <div id="stList"></div>
+  </details>
+  <p class="note">選択は、このブラウザの中にだけ保存されます。</p>
+</aside>
+<main>
+  <div class="mainhead" id="mainHead"><div class="coltabs" id="colTabs"></div>
+  <div class="legend" id="legend"></div></div>
+  <table class="grid" id="grid"></table>
+  <p class="note">
+    ・数字は記事件数（選択中のプレイヤー・領域・小テーマで絞り込み）。濃いほど多い。<br>
+    ・白地の小札は記事の小テーマ（件数の多い順に3つまで）。枠付きのチップは資料の事例：<span class="chip c">接続済み</span> <span class="chip s">兆し</span> <span class="chip u">未接続</span><br>
+    ・<span class="flag gap">未接続候補</span> 研究発表・論文だけで、共同研究・実証・製品発表などが無い大テーマ。<br>
+    ・<span class="flag nojp">国内の担い手なし</span> この時点で日本のプレイヤーの記事が無い。<span class="flag nosrc">情報源なし</span> 選択中のプレイヤーが一度もこのテーマを扱っていない（空白とは限らない）。<br>
+    ・列・記事の種類・テーマの振り分けは手作業の仮付け。蓄積は資料での初出からの年数。
+  </p>
+</main>
+</div>
+<div id="tip"></div>
+<div id="panel" role="dialog" aria-label="記事リスト"></div>
+</div>
+<script>
+const D = {"themes": [{"id": "T01", "name": "結晶・ウェハ・基板材料", "cols": ["材料"], "first": 0, "firstLabel": "1950s", "barriers": ["設備依存"], "seeds": [{"id": "1-3", "unit": "冶金学と結晶成長", "decade": "1950s", "rnd": "信越化学工業／SUMCO／GlobalWafers", "lineage": "ゴードン・ティール（ベル研究所→テキサス・インスツルメンツ）／ウィリアム・ファン（ベル研究所、帯溶融精製）／ヤン・チョクラルスキー（結晶引上げ法、歴史的源流）"}]}, {"id": "T02", "name": "プロセス材料（レジスト・ガス・薬液・実装材料）", "cols": ["材料"], "first": 1, "firstLabel": "1960s", "barriers": ["エコシステム依存"], "seeds": [{"id": "2-1", "unit": "光化学・写真化学（リソグラフィの起源）", "decade": "1960s", "rnd": "東京応化工業／JSR／富士フイルム", "lineage": "ジェイ・ラスロップ（ダイヤモンド信管研究所→テキサス・インスツルメンツ→クレムソン大学）／ジャン・ヘルニ（フェアチャイルド、プレーナ・プロセス）"}, {"id": "5-3", "unit": "光学とレジスト化学（解像限界の工学）", "decade": "1990s", "rnd": "ASML／ニコン／JSR／東京応化工業", "lineage": "C・グラント・ウィルソン（IBM→テキサス大学オースティン校）／伊藤洋（IBM、化学増幅レジスト）／渋谷眞人（ニコン、位相シフトマスク）"}]}, {"id": "T03", "name": "リソグラフィ・EUV", "cols": ["製造"], "first": 1, "firstLabel": "1960s", "barriers": ["設備依存"], "seeds": [{"id": "2-1", "unit": "光化学・写真化学（リソグラフィの起源）", "decade": "1960s", "rnd": "東京応化工業／JSR／富士フイルム", "lineage": "ジェイ・ラスロップ（ダイヤモンド信管研究所→テキサス・インスツルメンツ→クレムソン大学）／ジャン・ヘルニ（フェアチャイルド、プレーナ・プロセス）"}, {"id": "5-3", "unit": "光学とレジスト化学（解像限界の工学）", "decade": "1990s", "rnd": "ASML／ニコン／JSR／東京応化工業", "lineage": "C・グラント・ウィルソン（IBM→テキサス大学オースティン校）／伊藤洋（IBM、化学増幅レジスト）／渋谷眞人（ニコン、位相シフトマスク）"}, {"id": "7-2", "unit": "プラズマ物理とEUV光源", "decade": "2010s", "rnd": "ASML(サイマー)／ツァイスSMT／ギガフォトン", "lineage": "ジェラード・オサリバン（アイルランド国立大学ダブリン校、錫プラズマ分光）／大阪大学レーザー科学研究所（EUV光源プラズマ研究の拠点）"}]}, {"id": "T04", "name": "成膜・エッチング・プロセス装置", "cols": ["製造"], "first": 1, "firstLabel": "1960s", "barriers": ["設備依存"], "seeds": [{"id": "2-2", "unit": "化学工学（酸化・拡散のプロセス科学）", "decade": "1960s", "rnd": "アプライド・マテリアルズ／東京エレクトロン／ラムリサーチ", "lineage": "アンドリュー・グローブ（カリフォルニア大学バークレー校化学工学→フェアチャイルド→インテル）／ブルース・ディール（フェアチャイルド研究所）"}]}, {"id": "T05", "name": "検査・計測・品質", "cols": ["製造"], "first": 3, "firstLabel": "1980s", "barriers": ["設備依存"], "seeds": [{"id": "4-4", "unit": "品質工学と統計的工程管理", "decade": "1980s", "rnd": "KLA／アドバンテスト／東京エレクトロン", "lineage": "ウォルター・シューハート（ベル研究所、管理図）／W・エドワーズ・デミング（日本への移植者）／田口玄一（電気通信研究所、品質工学）"}]}, {"id": "T06", "name": "先端ロジック・微細化", "cols": ["製造", "デバイス"], "first": 2, "firstLabel": "1970s", "barriers": ["設備依存", "人材依存"], "seeds": [{"id": "3-2", "unit": "MOSデバイス物理とスケーリング則", "decade": "1970s", "rnd": "サムスン電子／SKハイニックス／マイクロン／キオクシア", "lineage": "ロバート・デナード（IBMワトソン研究所。DRAMセルとスケーリング則）／カーバー・ミード（カリフォルニア工科大学。微細化限界の理論的検討とムーアの法則の命名）"}, {"id": "7-1", "unit": "デバイス物理の再発明（FinFETとHigh-k）", "decade": "2010s", "rnd": "TSMC／インテル／サムスン／AMAT", "lineage": "胡正明（カリフォルニア大学バークレー校、FinFET）／ツ゠ジェイ・キング・リウ（同、共同研究者）"}]}, {"id": "T07", "name": "ファウンドリ・受託生産", "cols": ["製造"], "first": 4, "firstLabel": "1990s", "barriers": ["設備依存", "エコシステム依存"], "seeds": []}, {"id": "T08", "name": "先端パッケージ・チップレット", "cols": ["製造"], "first": 6, "firstLabel": "2010s", "barriers": ["設備依存", "エコシステム依存"], "seeds": [{"id": "8-2", "unit": "実装・パッケージング工学", "decade": "2020s", "rnd": "TSMC／インテル／イビデン／新光電気／ASE", "lineage": "ラオ・トゥンマラ（ジョージア工科大学パッケージング研究センター）"}]}, {"id": "T09", "name": "EDA・設計手法", "cols": ["サービス"], "first": 1, "firstLabel": "1960s", "barriers": ["エコシステム依存", "人材依存"], "seeds": [{"id": "2-3", "unit": "ブール代数とスイッチング回路理論", "decade": "1960s", "rnd": "シノプシス／ケイデンス／AMD(旧ザイリンクス)", "lineage": "クロード・シャノン（MIT、修士論文でスイッチング理論を確立）／中嶋章（日本電気、継電器回路理論）"}, {"id": "4-1", "unit": "VLSI設計方法論", "decade": "1980s", "rnd": "ブロードコム／エヌビディア／メディアテック", "lineage": "カーバー・ミード（カリフォルニア工科大学）／リン・コンウェイ（ゼロックス・パロアルト研究所→ミシガン大学）"}, {"id": "4-3", "unit": "グラフ理論・組合せ最適化とEDA", "decade": "1980s", "rnd": "シノプシス／ケイデンス／シーメンスEDA", "lineage": "ロバート・ブレイトン、アルベルト・サンジョバンニ゠ヴィンセンテリ（カリフォルニア大学バークレー校）／ジョバンニ・デ・ミケリ（スタンフォード大学→スイス連邦工科大学ローザンヌ校）"}]}, {"id": "T10", "name": "プロセッサ・ISA・SoC", "cols": ["デバイス"], "first": 2, "firstLabel": "1970s", "barriers": ["エコシステム依存"], "seeds": [{"id": "3-1", "unit": "計算機アーキテクチャ（マイクロプログラミングからMPUへ）", "decade": "1970s", "rnd": "アップル／クアルコム／ルネサス", "lineage": "モーリス・ウィルクス（ケンブリッジ大学、マイクロプログラミング）／嶋正利（ビジコン→インテル→ザイログ、4004/Z80）／フェデリコ・ファジン（インテル、シリコンゲートMOS実装）"}, {"id": "4-2", "unit": "RISCと定量的アーキテクチャ設計", "decade": "1980s", "rnd": "アーム／アップル／SiFive", "lineage": "デイビッド・パターソン（カリフォルニア大学バークレー校）／ジョン・ヘネシー（スタンフォード大学）"}, {"id": "6-2", "unit": "低消費電力回路設計", "decade": "2000s", "rnd": "アップル／アーム／ソシオネクスト", "lineage": "アナンサ・チャンドラカサン（MIT）／桜井貴康（東京大学生産技術研究所）"}]}, {"id": "T11", "name": "AI演算・アクセラレータ", "cols": ["デバイス", "サービス"], "first": 6, "firstLabel": "2010s", "barriers": ["エコシステム依存"], "seeds": [{"id": "7-4", "unit": "深層学習（GPU需要の点火）", "decade": "2010s", "rnd": "エヌビディア／グーグル／PFN", "lineage": "ジェフリー・ヒントン（トロント大学）／ヤン・ルカン（ニューヨーク大学）／甘利俊一（東京大学・理化学研究所、学習の数理）"}, {"id": "8-1", "unit": "数値線形代数と並列計算", "decade": "2020s", "rnd": "エヌビディア／AMD／グーグル", "lineage": "ジャック・ドンガラ（テネシー大学、二〇二一年チューリング賞）／フー・ウェンメイ（イリノイ大学アーバナ・シャンペーン校、並列計算）"}]}, {"id": "T12", "name": "DRAM・HBM", "cols": ["デバイス"], "first": 2, "firstLabel": "1970s", "barriers": ["設備依存"], "seeds": [{"id": "3-2", "unit": "MOSデバイス物理とスケーリング則", "decade": "1970s", "rnd": "サムスン電子／SKハイニックス／マイクロン／キオクシア", "lineage": "ロバート・デナード（IBMワトソン研究所。DRAMセルとスケーリング則）／カーバー・ミード（カリフォルニア工科大学。微細化限界の理論的検討とムーアの法則の命名）"}]}, {"id": "T13", "name": "不揮発メモリ・記憶媒体", "cols": ["デバイス"], "first": 5, "firstLabel": "2000s", "barriers": ["設備依存"], "seeds": [{"id": "6-3", "unit": "不揮発メモリの物理", "decade": "2000s", "rnd": "キオクシア／サムスン電子／WD", "lineage": "舛岡富士雄（東芝→東北大学）／サイモン・スィー（ベル研究所→国立交通大学、浮遊ゲート）"}]}, {"id": "T14", "name": "IP・FPGA（設計資産・再構成可能論理）", "cols": ["デバイス", "サービス"], "first": 4, "firstLabel": "1990s（系譜 第五章・補章）", "barriers": ["エコシステム依存", "人材依存"], "seeds": [{"id": "2-3", "unit": "ブール代数とスイッチング回路理論", "decade": "1960s", "rnd": "シノプシス／ケイデンス／AMD(旧ザイリンクス)", "lineage": "クロード・シャノン（MIT、修士論文でスイッチング理論を確立）／中嶋章（日本電気、継電器回路理論）"}, {"id": "4-2", "unit": "RISCと定量的アーキテクチャ設計", "decade": "1980s", "rnd": "アーム／アップル／SiFive", "lineage": "デイビッド・パターソン（カリフォルニア大学バークレー校）／ジョン・ヘネシー（スタンフォード大学）"}]}, {"id": "T15", "name": "アナログ・ミックスドシグナル", "cols": ["デバイス"], "first": 2, "firstLabel": "1970s", "barriers": ["人材依存"], "seeds": [{"id": "3-3", "unit": "アナログ集積回路設計", "decade": "1970s", "rnd": "TI／ADI／ローム", "lineage": "ポール・グレイ（カリフォルニア大学バークレー校）／ロバート・ウィドラー（フェアチャイルド→ナショナル）／ウィリー・サンセン（ルーヴェン・カトリック大学）"}]}, {"id": "T16", "name": "高周波・無線デバイス", "cols": ["デバイス"], "first": 5, "firstLabel": "2000s", "barriers": ["人材依存"], "seeds": [{"id": "6-1", "unit": "情報理論と誤り訂正・無線通信", "decade": "2000s", "rnd": "クアルコム／メディアテック／村田製作所", "lineage": "アンドリュー・ビタビ（カリフォルニア大学ロサンゼルス校・サンディエゴ校、クアルコム共同創業）／アーウィン・ジェイコブス（MIT→カリフォルニア大学サンディエゴ校、同）／クロード・シャノン（歴史的源流）"}]}, {"id": "T17", "name": "パワー半導体", "cols": ["デバイス"], "first": 6, "firstLabel": "2010s", "barriers": ["設備依存", "規制・認証依存"], "seeds": [{"id": "8-3", "unit": "ワイドバンドギャップ半導体とパワーエレクトロニクス", "decade": "2020s", "rnd": "インフィニオン／ローム／Wolfspeed／デンソー", "lineage": "松波弘之（京都大学、SiC）／赤崎勇・天野浩（名古屋大学、GaN結晶成長）"}]}, {"id": "T18", "name": "イメージセンサ・光検出", "cols": ["デバイス"], "first": 5, "firstLabel": "2000s", "barriers": ["設備依存"], "seeds": [{"id": "7-3", "unit": "CMOSイメージセンサと計算映像", "decade": "2010s", "rnd": "ソニーセミコンダクタソリューションズ／サムスン／オムニビジョン", "lineage": "エリック・フォッサム（ジェット推進研究所→ダートマス大学、CMOS APS）"}]}, {"id": "T19", "name": "MEMS・センサ", "cols": ["デバイス"], "first": null, "firstLabel": "（資料外）", "barriers": ["設備依存"], "seeds": []}, {"id": "T20", "name": "光電融合・シリコンフォトニクス", "cols": ["デバイス", "モジュール・システム"], "first": 7, "firstLabel": "2020s", "barriers": ["設備依存", "エコシステム依存"], "seeds": [{"id": "8-4", "unit": "シリコンフォトニクス", "decade": "2020s", "rnd": "ブロードコム／エヌビディア／インテル", "lineage": "ジョン・バウアーズ（カリフォルニア大学サンタバーバラ校）／ライオネル・キマリング（MIT、光電子集積）"}]}, {"id": "T21", "name": "量子技術", "cols": ["デバイス", "サービス"], "first": 0, "firstLabel": "1950s（学理）", "barriers": ["人材依存"], "seeds": [{"id": "1-1", "unit": "量子力学と固体のバンド理論", "decade": "1950s", "rnd": "IBM Research／Google Quantum AI／NTT物性科学基礎研究所", "lineage": "ジョン・バーディーン（イリノイ大学。トランジスタと超伝導理論で二度のノーベル物理学賞）／ウィリアム・ショックレー（ベル研究所固体物理グループ）／A・H・ウィルソン（ケンブリッジ大学、バンド理論の確立者）"}]}, {"id": "T22", "name": "通信・ネットワーク機器", "cols": ["モジュール・システム"], "first": 4, "firstLabel": "1990s", "barriers": ["エコシステム依存", "標準化依存"], "seeds": [{"id": "5-1", "unit": "待ち行列理論とパケット交換", "decade": "1990s", "rnd": "シスコ／ブロードコム／NTT", "lineage": "レナード・クラインロック（カリフォルニア大学ロサンゼルス校）／A・K・アーラン（コペンハーゲン電話会社、歴史的源流）"}, {"id": "5-2", "unit": "ディジタル信号処理（DSP）", "decade": "1990s", "rnd": "TI／クアルコム／ソニーグループ", "lineage": "アラン・オッペンハイム（MIT）／ジェームズ・クーリー、ジョン・テューキー（IBM／プリンストン大学、FFT）"}, {"id": "6-1", "unit": "情報理論と誤り訂正・無線通信", "decade": "2000s", "rnd": "クアルコム／メディアテック／村田製作所", "lineage": "アンドリュー・ビタビ（カリフォルニア大学ロサンゼルス校・サンディエゴ校、クアルコム共同創業）／アーウィン・ジェイコブス（MIT→カリフォルニア大学サンディエゴ校、同）／クロード・シャノン（歴史的源流）"}]}, {"id": "T23", "name": "システムソフト・組込み", "cols": ["サービス"], "first": 2, "firstLabel": "1970s", "barriers": ["エコシステム依存"], "seeds": [{"id": "3-4", "unit": "オペレーティングシステムと高級言語", "decade": "1970s", "rnd": "アーム／グーグル／マイクロソフト", "lineage": "フェルナンド・コルバト（MIT、Multics）／デニス・リッチー、ケン・トンプソン（ベル研究所、UNIXとC言語）"}, {"id": "6-4", "unit": "組込みソフトウェアとプラットフォーム工学", "decade": "2000s", "rnd": "グーグル／アップル／ルネサス", "lineage": "デイビッド・ハレル（ワイツマン科学研究所、ステートチャート）／エドワード・リー（カリフォルニア大学バークレー校、組込みシステム設計論）"}]}, {"id": "T24", "name": "ロボティクス・フィジカルAI", "cols": ["モジュール・システム"], "first": 3, "firstLabel": "1980s（FA）/2020s（候補）", "barriers": ["規制・認証依存", "エコシステム依存"], "seeds": []}, {"id": "T25", "name": "エッジAI・認識", "cols": ["サービス"], "first": 7, "firstLabel": "2020s", "barriers": ["エコシステム依存"], "seeds": [{"id": "7-3", "unit": "CMOSイメージセンサと計算映像", "decade": "2010s", "rnd": "ソニーセミコンダクタソリューションズ／サムスン／オムニビジョン", "lineage": "エリック・フォッサム（ジェット推進研究所→ダートマス大学、CMOS APS）"}, {"id": "7-4", "unit": "深層学習（GPU需要の点火）", "decade": "2010s", "rnd": "エヌビディア／グーグル／PFN", "lineage": "ジェフリー・ヒントン（トロント大学）／ヤン・ルカン（ニューヨーク大学）／甘利俊一（東京大学・理化学研究所、学習の数理）"}]}, {"id": "T26", "name": "エネルギー変換・蓄電・水素", "cols": ["材料", "モジュール・システム"], "first": null, "firstLabel": "（資料外）", "barriers": ["規制・認証依存"], "seeds": []}, {"id": "T27", "name": "医療・バイオ計測", "cols": ["モジュール・システム"], "first": null, "firstLabel": "（資料外）", "barriers": ["規制・認証依存"], "seeds": []}, {"id": "T28", "name": "製造DX・デジタルツイン・材料探索", "cols": ["サービス"], "first": null, "firstLabel": "（資料外）", "barriers": ["人材依存"], "seeds": []}, {"id": "T29", "name": "セキュリティ・経済安保", "cols": ["サービス"], "first": 7, "firstLabel": "2020s", "barriers": ["規制・認証依存"], "seeds": []}, {"id": "UNC", "name": "未分類", "cols": [], "first": null, "firstLabel": "", "barriers": [], "seeds": []}], "cols": ["材料", "製造", "デバイス", "モジュール・システム", "サービス"], "cases": [{"theme": "T06", "col": "デバイス", "decade": "1950s", "app": "軍需・ラジオ・補聴器", "domain": "防衛防災/民生", "req": "真空管の置換・小型低電力", "event": "Ge→Siトランジスタ、IC発明", "status": "接続済み", "src": "系譜 第一章"}, {"theme": "T04", "col": "製造", "decade": "1960s", "app": "メインフレーム・アポロ/ICBM", "domain": "航空宇宙/防衛防災/計算", "req": "論理回路の大量供給・信頼性", "event": "IC(TTL)、MOS登場、政府調達が価格曲線を先導", "status": "接続済み", "src": "系譜 第二章"}, {"theme": "T10", "col": "デバイス", "decade": "1970s", "app": "電卓・時計・初期ゲーム", "domain": "民生", "req": "LSI低価格化・ワンチップ化", "event": "4004→Z80/6502", "status": "接続済み", "src": "系譜 第三章"}, {"theme": "T12", "col": "デバイス", "decade": "1970s", "app": "電卓・初期PC", "domain": "民生/計算", "req": "メモリの大量供給", "event": "1103 DRAM", "status": "接続済み", "src": "系譜 第三章・付二"}, {"theme": "T10", "col": "デバイス", "decade": "1970s", "app": "電子時計・液晶", "domain": "民生", "req": "低消費電力", "event": "CMOS実用化", "status": "接続済み", "src": "系譜 第三章"}, {"theme": "T04", "col": "製造", "decade": "1970s", "app": "IDM各社", "domain": "計算", "req": "装置の外部調達", "event": "装置専業の萌芽、超LSI技術研究組合", "status": "兆し", "src": "系譜 第三章"}, {"theme": "T12", "col": "デバイス", "decade": "1980s", "app": "メインフレーム・通信", "domain": "計算/情報通信", "req": "高品質・大容量DRAM", "event": "日本DRAM 64K→1M", "status": "接続済み", "src": "系譜 第四章"}, {"theme": "T09", "col": "サービス", "decade": "1980s", "app": "ASIC・ゲートアレイ需要", "domain": "計算", "req": "設計と製造の分離", "event": "EDA・装置・素材の自立", "status": "接続済み", "src": "系譜 第四章"}, {"theme": "T10", "col": "デバイス", "decade": "1980s", "app": "IBM PC・ゲーム機", "domain": "計算/民生", "req": "PC用MPU", "event": "286/386", "status": "接続済み", "src": "系譜 第四章"}, {"theme": "T10", "col": "デバイス", "decade": "1990s", "app": "PC(Windows/Internet)", "domain": "計算", "req": "MPUの性能競争", "event": "Pentium、Wintel", "status": "接続済み", "src": "系譜 第五章"}, {"theme": "T07", "col": "製造", "decade": "1990s", "app": "ファブレス各社", "domain": "計算", "req": "多品種ロジックの製造委託", "event": "ファブレス/ファウンドリ分業", "status": "接続済み", "src": "系譜 第五章"}, {"theme": "T11", "col": "デバイス", "decade": "1990s", "app": "ゲーム機・PC", "domain": "民生", "req": "3D描画", "event": "GPU登場", "status": "接続済み", "src": "系譜 第五章"}, {"theme": "T22", "col": "モジュール・システム", "decade": "1990s", "app": "インターネット・携帯基地局", "domain": "情報通信", "req": "プロトコル即応", "event": "FPGA・スイッチASIC・SerDes", "status": "接続済み", "src": "系譜 第五章・付四"}, {"theme": "T10", "col": "デバイス", "decade": "2000s", "app": "携帯電話", "domain": "情報通信/民生", "req": "電池寿命・電力あたり性能", "event": "ARMコアSoC、IPライセンス", "status": "接続済み", "src": "系譜 第六章"}, {"theme": "T13", "col": "デバイス", "decade": "2000s", "app": "デジタル家電・iPod", "domain": "民生/記憶産業", "req": "大容量・低価格", "event": "NANDフラッシュ", "status": "接続済み", "src": "系譜 第六章・付三"}, {"theme": "T18", "col": "デバイス", "decade": "2000s", "app": "携帯カメラ", "domain": "民生", "req": "統合・電力・コスト", "event": "CCD→CMOS、裏面照射", "status": "接続済み", "src": "系譜 付五"}, {"theme": "T11", "col": "サービス", "decade": "2000s", "app": "（科学計算）", "domain": "計算", "req": "汎用並列計算", "event": "CUDA(2006)、応用は未定", "status": "未接続（伏線）", "src": "AI21社 4.2"}, {"theme": "T06", "col": "製造", "decade": "2010s", "app": "スマートフォン", "domain": "民生/情報通信", "req": "電力あたり性能の極限", "event": "先端ファウンドリ3社に収斂、FinFET", "status": "接続済み", "src": "系譜 第七章"}, {"theme": "T03", "col": "製造", "decade": "2010s", "app": "先端ロジック各社", "domain": "計算", "req": "微細化の継続", "event": "EUV=ASML独占", "status": "接続済み", "src": "系譜 第七章"}, {"theme": "T12", "col": "デバイス", "decade": "2010s", "app": "クラウド/ビッグデータ", "domain": "計算/記憶産業", "req": "帯域", "event": "3D NAND・HBM", "status": "接続済み", "src": "系譜 第七章"}, {"theme": "T11", "col": "サービス", "decade": "2010s", "app": "クラウド・深層学習", "domain": "計算", "req": "巨大DC向け演算", "event": "GPGPU、AlexNet(2012)", "status": "接続済み", "src": "系譜 第七章"}, {"theme": "T17", "col": "デバイス", "decade": "2010s", "app": "車載", "domain": "自動車/エネルギー", "req": "高効率電力変換", "event": "SiC", "status": "接続済み", "src": "系譜 第七章"}, {"theme": "T18", "col": "デバイス", "decade": "2010s", "app": "車載ADAS", "domain": "自動車", "req": "信頼性と機能安全・認識", "event": "車載CMOSセンサ、積層", "status": "接続済み", "src": "系譜 付五"}, {"theme": "T08", "col": "製造", "decade": "2010s", "app": "スマホ（イメージセンサ積層）", "domain": "民生", "req": "積層実装", "event": "ハイブリッドボンディング量産（伏流）", "status": "兆し", "src": "系譜 付五・第八章"}, {"theme": "T11", "col": "デバイス", "decade": "2020s", "app": "生成AI・データセンター", "domain": "計算", "req": "演算と帯域の極大化", "event": "GPU(Blackwell系)", "status": "接続済み", "src": "系譜 第八章"}, {"theme": "T08", "col": "製造", "decade": "2020s", "app": "生成AI・データセンター", "domain": "計算", "req": "帯域と近接性", "event": "CoWoS・HBM・チップレット", "status": "接続済み", "src": "系譜 第八章"}, {"theme": "T17", "col": "デバイス", "decade": "2020s", "app": "EV・車載", "domain": "自動車/エネルギー", "req": "先端能力の確保", "event": "SiC/GaN", "status": "接続済み", "src": "系譜 第八章"}, {"theme": "T06", "col": "製造", "decade": "2020s", "app": "経済安全保障", "domain": "防衛防災", "req": "供給網の地理的再配置", "event": "2nm GAA、Rapidus・JASM", "status": "接続済み", "src": "系譜 第八章"}, {"theme": "T20", "col": "モジュール・システム", "decade": "2020s", "app": "AIデータセンター", "domain": "計算/情報通信", "req": "帯域と電力の極限", "event": "光モジュール・CPO", "status": "兆し", "src": "系譜 付四"}, {"theme": "T24", "col": "デバイス", "decade": "2020s", "app": "FA・サービスロボ→フィジカルAI", "domain": "フィジカルAI", "req": "実時間の知覚と判断", "event": "エッジ推論チップ（専用マスク待ち）", "status": "未接続（水源候補）", "src": "系譜 付六"}, {"theme": "T21", "col": "デバイス", "decade": "2020s", "app": "（量子計算）", "domain": "計算", "req": "―", "event": "量子計算（学統1-1の隣接企業）", "status": "未接続（候補）", "src": "学統 1-1"}, {"theme": "T17", "col": "デバイス", "decade": "2020s", "app": "ロボット", "domain": "フィジカルAI", "req": "小型高効率駆動", "event": "GaN for ロボット", "status": "未接続（候補）", "src": "系譜 付六"}], "signals": [{"org": "産総研", "date": "2026-12-09", "title": "次世代高周波デバイス材料ScAlNの結晶成長過程を可視化", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261209/pr20261209.html", "col": "材料", "type": "研究発表", "domains": ["情報通信"], "themes": ["T16"], "sub": "ScAlN・高周波"}, {"org": "産総研", "date": "2026-12-08", "title": "スマートELISA、企業向け供給を開始へ（ニッポー）", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html", "col": "モジュール・システム", "type": "製品発表", "domains": ["医療"], "themes": ["T27"], "sub": "バイオ検査"}, {"org": "産総研", "date": "2026-12-07", "title": "半導体製造のガス・薬液のCO2排出原単位データセット", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261207/pr20261207.html", "col": "製造", "type": "研究発表", "domains": ["エネルギー"], "themes": ["T04"], "sub": "製造の脱炭素"}, {"org": "産総研", "date": "2026-12-01", "title": "3D認識AIの識別能力と弱点の検証方法", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T25"], "sub": "AI評価"}, {"org": "産総研", "date": "2026-12-01", "title": "AIでセラミックス微細組織画像から強度予測", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201/pr20261201.html", "col": "材料", "type": "研究発表", "domains": [], "themes": ["T28"], "sub": "マテリアルズインフォマティクス"}, {"org": "産総研", "date": "2026-11-27", "title": "冬までに水素を貯めるビル運用", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html", "col": "モジュール・システム", "type": "実証", "domains": ["エネルギー"], "themes": ["T26"], "sub": "水素"}, {"org": "産総研", "date": "2026-11-26", "title": "熱電変換材料の製造プロセス中の酸化制御", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261126/pr20261126.html", "col": "材料", "type": "研究発表", "domains": ["エネルギー"], "themes": ["T26"], "sub": "熱電変換"}, {"org": "産総研", "date": "2026-11-20", "title": "結晶内の小さな孔は分子の抜け跡", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261120/pr20261120.html", "col": "材料", "type": "研究発表", "domains": [], "themes": ["UNC"], "sub": ""}, {"org": "産総研", "date": "2026-11-18", "title": "下向き真空蒸着源で粉体に金属膜コーティング", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261118/pr20261118.html", "col": "製造", "type": "研究発表", "domains": [], "themes": ["T04"], "sub": "成膜"}, {"org": "産総研", "date": "2026-11-17", "title": "溶液で作れる分子の磁石（傾角反強磁性薄膜）", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261117/pr20261117.html", "col": "材料", "type": "研究発表", "domains": ["記憶産業"], "themes": ["T13"], "sub": "スピントロニクス"}, {"org": "産総研", "date": "2026-11-16", "title": "ミドリムシ由来フッ素フリーLIB正極バインダー", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261116/pr20261116.html", "col": "材料", "type": "研究発表", "domains": ["エネルギー"], "themes": ["T26"], "sub": "蓄電池"}, {"org": "産総研", "date": "2026-11-09", "title": "ピュアオゾン＋水蒸気OHラジカルを酸化物半導体プロセスに適用", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261109/pr20261109.html", "col": "製造", "type": "研究発表", "domains": [], "themes": ["T04"], "sub": "酸化物半導体"}, {"org": "産総研", "date": "2026-11-06", "title": "光触媒の表面制御で水素製造の世界最高性能", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261106/pr20261106.html", "col": "材料", "type": "研究発表", "domains": ["エネルギー"], "themes": ["T26"], "sub": "水素"}, {"org": "産総研", "date": "2026-11-05", "title": "体の動き出しは機械が、方向は人が決めるインターフェース", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261105_2/pr20261105_2.html", "col": "モジュール・システム", "type": "研究発表", "domains": ["医療", "フィジカルAI"], "themes": ["T24"], "sub": "HMI・アシスト"}, {"org": "産総研", "date": "2026-11-05", "title": "全固体電池材料探索のロボット実験システム", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261105/pr20261105.html", "col": "材料", "type": "研究発表", "domains": ["エネルギー", "フィジカルAI"], "themes": ["T26", "T28"], "sub": "蓄電池・自律実験"}, {"org": "産総研", "date": "2026-11-04", "title": "ミュオグラフィの精度向上", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261104/pr20261104.html", "col": "モジュール・システム", "type": "研究発表", "domains": ["防衛防災"], "themes": ["UNC"], "sub": "計測"}, {"org": "産総研", "date": "2026-10-27", "title": "SiCウェハ欠陥試験法の国際標準化", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261027/pr20261027.html", "col": "材料", "type": "標準化", "domains": ["エネルギー", "自動車"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "産総研", "date": "2026-10-26", "title": "光電融合向け高性能シリコン光変調器（200Gb/s）", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261026_2/pr20261026_2.html", "col": "デバイス", "type": "研究発表", "domains": ["計算", "情報通信"], "themes": ["T20"], "sub": "シリコンフォトニクス"}, {"org": "産総研", "date": "2026-10-26", "title": "量子CAE向け線形化ライブラリlin-ode", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261026/pr20261026.html", "col": "サービス", "type": "研究発表", "domains": ["計算"], "themes": ["T21"], "sub": "量子計算"}, {"org": "産総研", "date": "2026-10-15", "title": "超薄型パラジウム水素分離膜の高耐圧化", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261015/pr20261015.html", "col": "材料", "type": "研究発表", "domains": ["エネルギー"], "themes": ["T26"], "sub": "水素"}, {"org": "産総研", "date": "2026-10-07", "title": "排ガスNOxからアンモニア資源、ベンチ実証", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261007/pr20261007.html", "col": "製造", "type": "実証", "domains": ["エネルギー"], "themes": ["T26"], "sub": "資源循環"}, {"org": "産総研", "date": "2026-10-06", "title": "天の川銀河中心の低エネルギーガンマ線を直接撮像", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261006_2/pr20261006_2.html", "col": "デバイス", "type": "研究発表", "domains": ["航空宇宙"], "themes": ["T18"], "sub": "放射線検出"}, {"org": "産総研", "date": "2026-10-06", "title": "ドロップレット表現型スクリーニングシステム", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261006/pr20261006.html", "col": "モジュール・システム", "type": "研究発表", "domains": ["医療"], "themes": ["T27"], "sub": "バイオ計測"}, {"org": "産総研", "date": "2026-09-28", "title": "蛍光イメージングとMRI両用材料", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260928_3/pr20260928_3.html", "col": "材料", "type": "研究発表", "domains": ["医療"], "themes": ["T27"], "sub": "イメージング材料"}, {"org": "産総研", "date": "2026-09-28", "title": "埼玉県の軟弱地盤を高密度可視化", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260928_2/pr20260928_2.html", "col": "サービス", "type": "研究発表", "domains": ["防衛防災"], "themes": ["UNC"], "sub": "地盤情報"}, {"org": "産総研", "date": "2026-09-18", "title": "トレンチ型反転層チャネルダイヤモンドMOSFET動作実証", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260918_3/pr20260918_3.html", "col": "デバイス", "type": "研究発表", "domains": ["エネルギー"], "themes": ["T17"], "sub": "パワー半導体(ダイヤモンド)"}, {"org": "Rapidus", "date": "2026-12-09", "title": "デジタルツイン基盤Rapidus DREAM発表", "url": "https://www.rapidus.inc/news_topics/news-info/20261209-2/", "col": "製造", "type": "製品発表", "domains": ["計算"], "themes": ["T28"], "sub": "製造DX・デジタルツイン"}, {"org": "Rapidus", "date": "2026-12-08", "title": "エコシステムRapidus CORE拡充（5カテゴリー37社）", "url": "https://www.rapidus.inc/news_topics/news-info/20261208-1/", "col": "サービス", "type": "共同研究", "domains": ["計算"], "themes": ["T09", "T06"], "sub": "EDA・設計/先端ロジック"}, {"org": "Rapidus", "date": "2026-10-26", "title": "HCLTechと次世代半導体で協業、インドに開発センター", "url": "https://www.rapidus.inc/news_topics/news-info/20261026-2/", "col": "サービス", "type": "共同研究", "domains": ["計算"], "themes": ["T09"], "sub": "設計人材"}, {"org": "Rapidus", "date": "2026-10-05", "title": "Rapidus CORE発表（設計関連企業群）", "url": "https://www.rapidus.inc/news_topics/news-info/20261005-2/", "col": "サービス", "type": "共同研究", "domains": ["計算"], "themes": ["T09"], "sub": "EDA・設計"}, {"org": "Rapidus", "date": "2026-07-17", "title": "ケイデンスとエージェント型AIでSoC設計協業", "url": "https://www.rapidus.inc/news_topics/news-info/20260717-3/", "col": "サービス", "type": "共同研究", "domains": ["計算"], "themes": ["T09"], "sub": "EDA・設計"}, {"org": "Rapidus", "date": "2026-06-16", "title": "伊Chips-IT財団と基本合意", "url": "https://www.rapidus.inc/news_topics/news-info/20260616-2/", "col": "製造", "type": "共同研究", "domains": ["防衛防災"], "themes": ["T07", "T29"], "sub": "先端ロジック（経済安保）"}, {"org": "Rapidus", "date": "2026-06-15", "title": "UK Semiconductor Centreと基本合意", "url": "https://www.rapidus.inc/news_topics/news-info/20260615-2/", "col": "製造", "type": "共同研究", "domains": ["防衛防災"], "themes": ["T07", "T29"], "sub": "先端ロジック（経済安保）"}, {"org": "Rapidus", "date": "2026-06-05", "title": "政府による1,500億円の追加出資", "url": "https://www.rapidus.inc/news_topics/news-info/20260605-2/", "col": "製造", "type": "投資・拠点", "domains": ["防衛防災"], "themes": ["T07", "T29"], "sub": "先端ロジック（経済安保）"}, {"org": "Rapidus", "date": "2026-04-11", "title": "解析センターとRapidus Chiplet Solutions開所", "url": "https://www.rapidus.inc/news_topics/news-info/rapidus-opens-analysis-center-and-rapidus-chiplet-solutions/", "col": "製造", "type": "投資・拠点", "domains": ["計算"], "themes": ["T08"], "sub": "先端パッケージ・チップレット"}, {"org": "Rapidus", "date": "2026-04-11", "title": "NEDOが2026年度2nm事業計画・予算承認", "url": "https://www.rapidus.inc/news_topics/news-info/nedo-approves-rapidus-fy2026-plan-and-budget-for-2nm-semiconductor-projects/", "col": "製造", "type": "国プロ", "domains": ["計算"], "themes": ["T06"], "sub": "先端ロジック"}, {"org": "ミライズ", "date": "2026-11-01", "title": "光フェーズドアレイ用格子アンテナ（JLT論文）", "url": "https://ieeexplore.ieee.org/document/11692873", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["T20"], "sub": "シリコンフォトニクス(LiDAR)"}, {"org": "ミライズ", "date": "2026-08-25", "title": "自動車内の音声強調（音響学会）", "url": "https://www.mtg.acoustics.jp/2026a/poster.html#1-R-31", "col": "サービス", "type": "論文", "domains": ["自動車"], "themes": ["T25"], "sub": "車内音声"}, {"org": "ミライズ", "date": "2026-03-11", "title": "量子ドットSOA（Optics Letters）", "url": "https://opg.optica.org/ol/fulltext.cfm?uri=ol-51-6-1606", "col": "デバイス", "type": "論文", "domains": ["自動車", "情報通信"], "themes": ["T20"], "sub": "光デバイス"}, {"org": "ミライズ", "date": "2026-02-24", "title": "東芝と共同：量子インスパイアード最適化計算機を自律移動ロボットに搭載", "url": "https://www.mirise-techs.com/topics/", "col": "モジュール・システム", "type": "共同研究", "domains": ["フィジカルAI", "自動車"], "themes": ["T21"], "sub": "量子インスパイアード計算"}, {"org": "ミライズ", "date": "2026-01-30", "title": "SiC MOSFET（IEDM 2025）", "url": "https://ieeexplore.ieee.org/document/11353617", "col": "デバイス", "type": "論文", "domains": ["自動車", "エネルギー"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2026-01-28", "title": "コレステリック液晶（ACS AOM）", "url": "https://pubs.acs.org/doi/abs/10.1021/acsaom.5c00593", "col": "材料", "type": "論文", "domains": ["自動車"], "themes": ["T02"], "sub": "光学材料"}, {"org": "ミライズ", "date": "2026-01-14", "title": "加速度センサ（IEEE Sensors Letters）", "url": "https://ieeexplore.ieee.org/abstract/document/11353233", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["T19"], "sub": "MEMSセンサ"}, {"org": "ミライズ", "date": "2026-01-09", "title": "高速道路合流の軌道計画（自技会）", "url": "https://www.jstage.jst.go.jp/article/jsaeronbun/57/2/57_20264185/_article/-char/ja", "col": "サービス", "type": "論文", "domains": ["自動車"], "themes": ["T25"], "sub": "自動運転"}, {"org": "ミライズ", "date": "2025-12-25", "title": "自律移動ロボットの実証（ロボット学会）", "url": "https://www.rsj.or.jp/pub/jrsj/advpub/251225-07.html", "col": "モジュール・システム", "type": "論文", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "ロボティクス・フィジカルAI"}, {"org": "ミライズ", "date": "2025-12-17", "title": "車載型多物体追跡（Nature Communications）", "url": "https://www.nature.com/articles/s41467-025-67282-7", "col": "サービス", "type": "論文", "domains": ["自動車"], "themes": ["T25"], "sub": "認識AI"}, {"org": "ミライズ", "date": "2025-09-25", "title": "76.5GHzレーダ（EuMC/EuRAD）", "url": "https://ieeexplore.ieee.org/document/11235203", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["T16"], "sub": "ミリ波レーダ"}, {"org": "ミライズ", "date": "2025-08-19", "title": "3軸ジャイロスコープ（IEEE）", "url": "https://ieeexplore.ieee.org/document/11111637", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["T19"], "sub": "MEMSセンサ"}, {"org": "ミライズ", "date": "2025-07-01", "title": "3軸ジャイロスコープ（電気学会論文誌E）", "url": "https://www.jstage.jst.go.jp/article/ieejsmas/145/7/145_118/_article", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["T19"], "sub": "MEMSセンサ"}, {"org": "ミライズ", "date": "2025-05-06", "title": "PCIM 2025 Best Paper Award", "url": "https://pcim.mesago.com/nuernberg/en/conference/awards.html", "col": "デバイス", "type": "受賞", "domains": ["自動車", "エネルギー"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2025-03-24", "title": "Si添加β-(AlGa)2O3薄膜（AIP Advances）", "url": "https://pubs.aip.org/aip/adv/article/15/3/035045/3340457", "col": "材料", "type": "論文", "domains": ["自動車", "エネルギー"], "themes": ["T17"], "sub": "パワー半導体(Ga2O3)"}, {"org": "ミライズ", "date": "2025-02-23", "title": "車内音声認識（電子情報通信学会）", "url": "https://ken.ieice.org/ken/paper/202503040cJt/", "col": "サービス", "type": "論文", "domains": ["自動車"], "themes": ["T25"], "sub": "車内音声"}, {"org": "ミライズ", "date": "2025-01-29", "title": "広視野単レンズカメラ（SPIE）", "url": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13375/133750V/", "col": "モジュール・システム", "type": "論文", "domains": ["自動車"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ミライズ", "date": "2025-01-13", "title": "4H-SiC FinFET（IEEE EDL）", "url": "https://ieeexplore.ieee.org/abstract/document/10839425", "col": "デバイス", "type": "論文", "domains": ["自動車", "エネルギー"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2024-11-18", "title": "FinFET効果（Semicond. Sci. Technol.）", "url": "https://stats.iop.org/article/10.1088/1361-6641/ad8e7f", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2024-11-11", "title": "両面透明ディスプレイ", "url": "https://www.nature.com/articles/s41467-024-54109-0.pdf", "col": "デバイス", "type": "論文", "domains": ["自動車"], "themes": ["UNC"], "sub": "ディスプレイ"}, {"org": "ミライズ", "date": "2024-10-29", "title": "β-(InGa)2O3薄膜の組成分析", "url": "https://www.tandfonline.com/doi/full/10.1080/14686996.2024.2414733", "col": "材料", "type": "論文", "domains": ["エネルギー"], "themes": ["T17"], "sub": "パワー半導体(Ga2O3)"}, {"org": "ミライズ", "date": "2024-10-16", "title": "NiO薄膜のヘテロエピタキシャル成長", "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/pssb.202400442", "col": "材料", "type": "論文", "domains": ["エネルギー"], "themes": ["T17"], "sub": "パワー半導体(Ga2O3)"}, {"org": "ミライズ", "date": "2024-09-12", "title": "ScAlN薄膜の損失正接（JJAP）", "url": "https://iopscience.iop.org/article/10.35848/1347-4065/ad7343", "col": "材料", "type": "論文", "domains": ["自動車", "情報通信"], "themes": ["T16"], "sub": "ScAlN・高周波"}, {"org": "ミライズ", "date": "2024-09-11", "title": "β-(AlGa)2O3/β-Ga2O3超格子（JJAP）", "url": "https://iopscience.iop.org/article/10.35848/1347-4065/ad6f87/meta", "col": "材料", "type": "論文", "domains": ["エネルギー"], "themes": ["T17"], "sub": "パワー半導体(Ga2O3)"}, {"org": "ミライズ", "date": "2024-06-17", "title": "GaN MOSFETの電界効果移動度（APEX）", "url": "https://iopscience.iop.org/article/10.35848/1882-0786/ad4d3d", "col": "デバイス", "type": "論文", "domains": ["自動車", "エネルギー"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2024-06-02", "title": "ISPSD2023 Best Poster Award", "url": "https://ieeexplore.ieee.org/document/10147591", "col": "デバイス", "type": "受賞", "domains": ["自動車"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2024-06-02", "title": "ISPSD2023 Ohmi Best Paper Award", "url": "https://ieeexplore.ieee.org/document/10147707", "col": "デバイス", "type": "受賞", "domains": ["自動車"], "themes": ["T17"], "sub": "パワー半導体(SiC/GaN)"}, {"org": "ミライズ", "date": "2024-05-24", "title": "シャント抵抗測定システム（IEEE Sensors J）", "url": "https://ieeexplore.ieee.org/document/10535132", "col": "モジュール・システム", "type": "論文", "domains": ["自動車"], "themes": ["T15"], "sub": "電池・電流計測"}, {"org": "ソニーセミコン", "date": "2026-10-22", "title": "使い捨て内視鏡向け1mm角イメージセンサー", "url": "https://www.sony-semicon.com/en/news/2026/2026102201.html", "col": "デバイス", "type": "製品発表", "domains": ["医療"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2026-09-07", "title": "AramcoとAI産業ソリューションのMoU", "url": "https://www.sony-semicon.com/en/news/2026/2026090701.html", "col": "サービス", "type": "共同研究", "domains": ["エネルギー"], "themes": ["T25"], "sub": "エッジAIセンシング"}, {"org": "ソニーセミコン", "date": "2026-08-11", "title": "TSMCと次世代イメージセンサー合弁会社設立合意", "url": "https://www.sony-semicon.com/en/news/2026/2026081101.html", "col": "製造", "type": "投資・拠点", "domains": ["民生"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2026-07-22", "title": "三菱電機と製造業向けAIビジョンセンサー合弁", "url": "https://www.sony-semicon.com/en/news/2026/2026072201.html", "col": "モジュール・システム", "type": "共同研究", "domains": ["フィジカルAI"], "themes": ["T25"], "sub": "エッジAIセンシング"}, {"org": "ソニーセミコン", "date": "2026-06-24", "title": "モバイル向け1/2型CMOSセンサー（RB2x2 OCL）", "url": "https://www.sony-semicon.com/en/news/2026/2026062401.html", "col": "デバイス", "type": "製品発表", "domains": ["民生"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2026-06-09", "title": "検査・計測向けX線CMOSセンサー", "url": "https://www.sony-semicon.com/en/news/2026/2026060901.html", "col": "デバイス", "type": "製品発表", "domains": ["医療", "製造"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2026-05-08", "title": "TSMCとイメージセンサー戦略提携の予備合意", "url": "https://www.sony-semicon.com/en/news/2026/2026050801.html", "col": "製造", "type": "共同研究", "domains": ["民生"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2026-03-17", "title": "防犯カメラ向け4Kセンサー（LOFIC画素）", "url": "https://www.sony-semicon.com/en/news/2026/2026031701.html", "col": "デバイス", "type": "製品発表", "domains": ["防衛防災"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2025-11-07", "title": "IIJとスマート農業合弁（土壌水分センサー）", "url": "https://www.sony-semicon.com/en/news/2025/2025110701.html", "col": "サービス", "type": "共同研究", "domains": ["エネルギー", "その他"], "themes": ["T25"], "sub": "エッジAIセンシング"}, {"org": "ソニーセミコン", "date": "2025-10-28", "title": "車載向けMIPI A-PHY内蔵CMOSセンサー", "url": "https://www.sony-semicon.com/en/news/2025/2025102801.html", "col": "デバイス", "type": "製品発表", "domains": ["自動車"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2025-10-02", "title": "車内モニタリング向けRGB-IRセンサー", "url": "https://www.sony-semicon.com/en/news/2025/2025100201.html", "col": "デバイス", "type": "製品発表", "domains": ["自動車"], "themes": ["T18"], "sub": "イメージセンサ"}, {"org": "ソニーセミコン", "date": "2025-08-25", "title": "ITS世界会議でスマートシティ実証（エッジAI）", "url": "https://www.sony-semicon.com/en/news/2025/2025082501.html", "col": "サービス", "type": "実証", "domains": ["自動車", "防衛防災"], "themes": ["T25"], "sub": "エッジAIセンシング"}, {"org": "ソニーセミコン", "date": "2025-06-10", "title": "車載LiDAR向け積層SPAD深度センサー", "url": "https://www.sony-semicon.com/en/news/2025/2025061001.html", "col": "デバイス", "type": "製品発表", "domains": ["自動車"], "themes": ["T18"], "sub": "イメージセンサ(SPAD)"}, {"org": "ソニーセミコン", "date": "2025-06-03", "title": "SCREEN・VitroVoと23万電極MEAシステム試験提供", "url": "https://www.sony-semicon.com/en/news/2025/2025060301.html", "col": "モジュール・システム", "type": "共同研究", "domains": ["医療"], "themes": ["T27"], "sub": "バイオ計測"}, {"org": "富士通", "date": "2026-12-09", "title": "フィジカルAI基盤Fujitsu Kozuchi Physical OS V1.0", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/09-01", "col": "サービス", "type": "製品発表", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "ロボティクス・フィジカルAI"}, {"org": "富士通", "date": "2026-12-08", "title": "Gartner量子コンピューティングでPace Setters評価", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/08-01", "col": "サービス", "type": "その他", "domains": ["計算"], "themes": ["T21"], "sub": "量子計算"}, {"org": "富士通", "date": "2026-12-04", "title": "AIアーキテクチャKozuchi PHOTONでLLM10倍高速化", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/04-02", "col": "サービス", "type": "研究発表", "domains": ["計算"], "themes": ["T11"], "sub": "AI演算"}, {"org": "富士通", "date": "2026-12-04", "title": "CBAM対応CO2データ連携の実証", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/04-01", "col": "サービス", "type": "実証", "domains": ["エネルギー"], "themes": ["UNC"], "sub": "GXデータ連携"}, {"org": "富士通", "date": "2026-12-03", "title": "GartnerフィジカルAIサービスでMarket Shapers評価", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/03-01", "col": "サービス", "type": "その他", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "ロボティクス・フィジカルAI"}, {"org": "富士通", "date": "2026-12-02", "title": "Digital Twin Intelligenceフレームワーク", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/02-01", "col": "サービス", "type": "研究発表", "domains": ["防衛防災"], "themes": ["T28"], "sub": "デジタルツイン"}, {"org": "富士通", "date": "2026-11-27", "title": "TOTO・盲特別支援学校と未来のトイレ体験プロトタイプ", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/27-01", "col": "サービス", "type": "共同研究", "domains": ["医療"], "themes": ["UNC"], "sub": "アクセシビリティ"}, {"org": "富士通", "date": "2026-11-25", "title": "OpenAIと連携拡大、脆弱性特定サービス", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/25-01", "col": "サービス", "type": "製品発表", "domains": ["防衛防災"], "themes": ["T29"], "sub": "サイバーセキュリティ"}, {"org": "富士通", "date": "2026-11-24", "title": "AIで離院時刻予測・交通予約自動化の実証（川崎市）", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/24-01", "col": "サービス", "type": "実証", "domains": ["医療"], "themes": ["T27"], "sub": "ヘルスケアAI"}, {"org": "富士通", "date": "2026-11-20", "title": "ファミリーマートと因果AIで脱炭素購買分析", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/20-01", "col": "サービス", "type": "実証", "domains": ["エネルギー"], "themes": ["UNC"], "sub": "因果AI"}, {"org": "富士通", "date": "2026-11-19", "title": "Google Cloudと戦略的パートナーシップ拡大", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/19-01", "col": "サービス", "type": "共同研究", "domains": ["計算"], "themes": ["T11"], "sub": "AIクラウド"}, {"org": "富士通", "date": "2026-11-18", "title": "JSCと骨格認識AIで体操の共同研究", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/18-02", "col": "サービス", "type": "共同研究", "domains": ["その他"], "themes": ["T25"], "sub": "骨格認識AI"}, {"org": "富士通", "date": "2026-11-09", "title": "防衛分野スタートアップとのエコシステム形成検討", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/09-01", "col": "サービス", "type": "共同研究", "domains": ["防衛防災"], "themes": ["T29"], "sub": "防衛エコシステム"}, {"org": "富士通", "date": "2026-11-05", "title": "シンガポール次世代デジタルインフラFSが経産省補助採択", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/05-01", "col": "モジュール・システム", "type": "国プロ", "domains": ["情報通信"], "themes": ["T22"], "sub": "デジタルインフラ"}, {"org": "富士通", "date": "2026-11-02", "title": "家電外装汚破損判定AIの実証", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/02-01", "col": "サービス", "type": "実証", "domains": ["その他"], "themes": ["T25"], "sub": "画像検査AI"}, {"org": "富士通", "date": "2026-10-30", "title": "AI＋専門家のインシデント調査サービス", "url": "https://global.fujitsu/ja-jp/pr/news/2026/10/30-01", "col": "サービス", "type": "製品発表", "domains": ["防衛防災"], "themes": ["T29"], "sub": "サイバーセキュリティ"}, {"org": "富士フイルム", "date": "2026-12-03", "title": "フィルム型ポリイミドのサンプル試作開始", "url": "https://www.fujifilm.com/jp/ja/news/list/14262", "col": "材料", "type": "製品発表", "domains": ["計算"], "themes": ["T08", "T02"], "sub": "先端パッケージ・チップレット（材料）"}, {"org": "富士フイルム", "date": "2026-12-01", "title": "台湾・新竹の先端半導体材料新工場竣工", "url": "https://www.fujifilm.com/jp/ja/news/list/14244", "col": "材料", "type": "投資・拠点", "domains": ["計算"], "themes": ["T02"], "sub": "半導体材料"}, {"org": "富士フイルム", "date": "2026-11-04", "title": "がん検診向け読影システムSYNAPSE PCS", "url": "https://www.fujifilm.com/jp/ja/news/list/14200", "col": "サービス", "type": "製品発表", "domains": ["医療"], "themes": ["T27"], "sub": "医用画像AI"}, {"org": "富士フイルム", "date": "2026-10-29", "title": "データストレージ用磁気テープ生産能力5倍", "url": "https://www.fujifilm.com/jp/ja/news/list/14137", "col": "材料", "type": "投資・拠点", "domains": ["記憶産業"], "themes": ["T13"], "sub": "記憶媒体（磁気テープ）"}, {"org": "富士フイルム", "date": "2026-10-20", "title": "ポスト5G情報通信システム基盤強化事業に採択（MRI・CT）", "url": "https://www.fujifilm.com/jp/ja/news/list/14136", "col": "モジュール・システム", "type": "国プロ", "domains": ["医療"], "themes": ["T27"], "sub": "医用画像AI"}, {"org": "Menlo", "date": "2026-09-28", "title": "AsimovでSONIC（全身制御）を動かす", "url": "https://menlo.ai/blog/sonic-on-asimov", "col": "モジュール・システム", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "ロボティクス・フィジカルAI"}, {"org": "Menlo", "date": "2026-08-27", "title": "Asimovでゼロショットsim2real", "url": "https://menlo.ai/blog/zero-shot-sim2real-asimov", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24", "T28"], "sub": "sim2real"}, {"org": "Menlo", "date": "2026-08-05", "title": "歩行用RLスタックを操作タスクへ移植", "url": "https://menlo.ai/blog/from-walking-to-flipping", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "強化学習"}, {"org": "Menlo", "date": "2026-07-17", "title": "複数センサーで物理を学ぶ世界エンコーダKepler v0.1", "url": "https://menlo.ai/blog/kepler-v01", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24", "T25"], "sub": "世界モデル"}, {"org": "Menlo", "date": "2026-02-12", "title": "ノイズで歩行のsim-to-realギャップを埋める", "url": "https://menlo.ai/blog/noise-is-all-you-need", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "sim2real"}, {"org": "Menlo", "date": "2026-02-03", "title": "Asimov初歩行のRLポリシー", "url": "https://menlo.ai/blog/teaching-a-humanoid-to-walk", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "強化学習"}, {"org": "Menlo", "date": "2026-01-28", "title": "ヒューマノイドの脚を100日で開発", "url": "https://menlo.ai/blog/humanoid-legs-100-days", "col": "モジュール・システム", "type": "製品発表", "domains": ["フィジカルAI"], "themes": ["T24"], "sub": "アクチュエータ・脚"}, {"org": "Menlo", "date": "2025-12-17", "title": "OpenStack仮想マシンでGPUDirect P2P", "url": "https://menlo.ai/blog/gpudirect-p2p-openstack", "col": "サービス", "type": "研究発表", "domains": ["計算"], "themes": ["T11"], "sub": "GPU基盤"}, {"org": "Menlo", "date": "2025-04-09", "title": "ぶつけにくいロボットに向けたAlphaSpace", "url": "https://menlo.ai/blog/alpha-space", "col": "サービス", "type": "研究発表", "domains": ["フィジカルAI"], "themes": ["T24", "T25"], "sub": "空間推論"}], "players": [{"id": "産総研", "name": "国立研究開発法人産業技術総合研究所", "country": "JP", "mode": "常設"}, {"id": "NIMS", "name": "国立研究開発法人物質・材料研究機構", "country": "JP", "mode": "常設"}, {"id": "理研", "name": "国立研究開発法人理化学研究所", "country": "JP", "mode": "常設"}, {"id": "NTTドコモビジネス", "name": "NTTドコモビジネス株式会社", "country": "JP", "mode": "常設"}, {"id": "ソニーセミコン", "name": "ソニーセミコンダクタソリューションズ株式会社", "country": "JP", "mode": "常設"}, {"id": "ソフトバンク", "name": "ソフトバンク株式会社", "country": "JP", "mode": "常設"}, {"id": "富士通", "name": "富士通株式会社", "country": "JP", "mode": "常設"}, {"id": "ミライズ", "name": "株式会社ミライズテクノロジーズ", "country": "JP", "mode": "常設"}, {"id": "Rapidus", "name": "Rapidus株式会社", "country": "JP", "mode": "常設"}, {"id": "富士フイルム", "name": "富士フイルム株式会社", "country": "JP", "mode": "常設"}, {"id": "Menlo", "name": "Menlo Research", "country": "SG", "mode": "一時追加"}], "domains": ["自動車", "医療", "フィジカルAI", "記憶産業", "防衛防災", "航空宇宙", "エネルギー"], "groups": [{"id": "G01", "name": "材料・基板", "ids": ["T01", "T02"]}, {"id": "G02", "name": "製造プロセス・装置・検査", "ids": ["T03", "T04", "T05"]}, {"id": "G03", "name": "先端ロジック・受託生産・実装", "ids": ["T06", "T07", "T08"]}, {"id": "G04", "name": "設計・計算基盤", "ids": ["T09", "T10", "T11", "T14", "T23"]}, {"id": "G05", "name": "メモリ・記憶", "ids": ["T12", "T13"]}, {"id": "G06", "name": "アナログ・高周波・パワー", "ids": ["T15", "T16", "T17"]}, {"id": "G07", "name": "センシング・光", "ids": ["T18", "T19", "T20"]}, {"id": "G08", "name": "量子・通信", "ids": ["T21", "T22"]}, {"id": "G09", "name": "ロボティクス・エッジAI", "ids": ["T24", "T25"]}, {"id": "G10", "name": "社会実装分野（エネルギー・医療・製造DX・安保）", "ids": ["T26", "T27", "T28", "T29"]}]};
+const KEY = "rnd-dash-mock-v3";
+const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, bundle:true, open:{}}, JSON.parse(localStorage.getItem(KEY)||"{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const SLOTS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020","2021","2022","2023","2024","2025","2026"].map(l=>l.endsWith("s")?{l, y0:+l.slice(0,4), y1:+l.slice(0,4)+9, name:l.replace("s","年代")}:{l, y0:+l, y1:+l, name:l+"年"});
+const slotIdx = l => SLOTS.findIndex(x=>x.l===l);
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; });
+const DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s"];
+const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
+const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","投資・拠点","標準化"]);
+const RES_TYPES = new Set(["研究発表","論文"]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const country = Object.fromEntries(D.players.map(p=>[p.id,p.country]));
+// subtags
+const subs = {};
+D.signals.forEach(s => { const t = s.themes[0]; (subs[t] = subs[t]||new Set()).add(s.sub); });
+const on = (m,k) => m[k] !== false;
+
+// time selector
+const tbLo=document.getElementById("tbLo"), tbHi=document.getElementById("tbHi");
+[tbLo,tbHi].forEach(el=>{ el.max=SLOTS.length-1; });
+document.getElementById("tbTicks").innerHTML = SLOTS.map((x,i)=>`<span style="left:${i/(SLOTS.length-1)*100}%">${x.l.endsWith("s")?x.l:"’"+x.l.slice(2)}</span>`).join("");
+function syncBar(){
+  tbLo.value=S.lo; tbHi.value=S.hi;
+  const n=SLOTS.length-1; const f=document.getElementById("tbFill");
+  f.style.left=(S.lo/n*100)+"%"; f.style.width=((S.hi-S.lo)/n*100)+"%";
+  document.getElementById("tbLabel").textContent = S.lo===S.hi ? `表示期間：${SLOTS[S.lo].name}` : `表示期間：${SLOTS[S.lo].name} 〜 ${SLOTS[S.hi].name}`;
+}
+tbLo.oninput=()=>{ S.lo=Math.min(+tbLo.value, S.hi); syncBar(); render(); };
+tbHi.oninput=()=>{ S.hi=Math.max(+tbHi.value, S.lo); syncBar(); render(); };
+[tbLo,tbHi].forEach(el=>el.onchange=save);
+function setRangeDecade(d){ if(d==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else {S.lo=S.hi=slotIdx(d);} syncBar(); }
+function timeInfo(){
+  const Y0=SLOTS[S.lo].y0, Y1=SLOTS[S.hi].y1;
+  return {Y0, Y1, y:Y1, idx:Math.min(7,Math.floor((Y1-1950)/10)), year: Y1>=2020 ? String(Y1) : null};
+}
+const decOverlap = (d, ti) => { const d0=+d.slice(0,4); return on(S.pl,"資料") && d0<=ti.Y1 && d0+9>=ti.Y0; };
+// side lists
+function chk(group, key, label, meta){
+  return `<label class="chk"><input type="checkbox" data-g="${group}" data-k="${esc(key)}" ${on(S[group],key)?"checked":""}> ${esc(label)}<span class="meta">${meta||""}</span></label>`;
+}
+function buildSide(){
+  document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + D.players.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("");
+  document.getElementById("dmList").innerHTML = D.domains.map(d => chk("dm", d, d)).join("") + chk("dm","(その他)","その他・未設定");
+  document.getElementById("stList").innerHTML = D.themes.filter(t=>subs[t.id]).map(t =>
+    `<details class="sub"><summary>${esc(t.id+" "+t.name)}</summary>${[...subs[t.id]].map(s=>chk("st", s, s)).join("")}</details>`).join("");
+  const opts = `<option value="">（なし）</option>` + D.players.map(p=>`<option>${esc(p.id)}</option>`).join("");
+  ["cmpA","cmpB"].forEach((id,i)=>{ const el=document.getElementById(id); el.innerHTML=opts; el.value = i?S.b:S.a;
+    el.onchange=()=>{ S[i?"b":"a"]=el.value; save(); render(); }; });
+}
+document.addEventListener("change", e => { const g=e.target.dataset.g; if(!g || e.target.type!=="checkbox") return; S[g][e.target.dataset.k]=e.target.checked; save(); render(); });
+document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => {
+  const g=b.dataset.all, v=b.dataset.v==="1";
+  document.querySelectorAll(`input[data-g="${g}"]`).forEach(i=>{ i.checked=v; S[g][i.dataset.k]=v; }); save(); render(); });
+
+function sigPass(s, ti){
+  if (!on(S.pl, s.org) || !on(S.st, s.sub)) return false;
+  const ds = s.domains.filter(d=>D.domains.includes(d));
+  if (ds.length ? !ds.some(d=>on(S.dm,d)) : !on(S.dm,"(その他)")) return false;
+  const y=+s.date.slice(0,4); return y>=ti.Y0 && y<=ti.Y1;
+}
+function render(){
+  const ti = timeInfo();
+  const cols = D.cols;
+  const sigs = D.signals.filter(s=>sigPass(s,ti));
+  const everByTheme = {}; D.signals.forEach(s => { if(on(S.pl,s.org)) s.themes.forEach(t=>everByTheme[t]=true); });
+  // legend
+  document.getElementById("legend").innerHTML =
+    `<span>記事件数</span>` + ["seq-1","seq-2","seq-3","seq-4","seq-5"].map((c,i)=>`<span><span class="sw" style="background:var(--${c})"></span>${["1","2","3–4","5–7","8+"][i]}</span>`).join("") +
+    (S.a||S.b ? `<span><span class="sw" style="background:var(--a)"></span>A: ${esc(S.a||"-")}</span><span><span class="sw" style="background:var(--b)"></span>B: ${esc(S.b||"-")}</span>` : "") +
+    (ti.Y0 < 2024 ? `<span>※実記事は2024年以降のみ。それより前は資料の事例</span>` : "");
+  // tabs (mobile)
+  document.getElementById("colTabs").innerHTML = cols.map((c,i)=>`<button class="${i===S.tab?"on":""}" data-tab="${i}">${c}</button>`).join("");
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab; save(); render();});
+  const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
+  let h = `<thead><tr><th class="rowh">大テーマ</th>` + cols.map((c,i)=>`<th class="${i!==S.tab?"hidecol":""}">${c}</th>`).join("") + `</tr></thead><tbody>`;
+  const TH = Object.fromEntries(D.themes.map(t=>[t.id,t]));
+  const hit = (s, ids) => s.themes.some(t=>ids.includes(t));
+  const ALLDEC = DEC.concat(["2020s"]);
+  function rowHtml(ids, label, kind, gid){
+    const ts_ = sigs.filter(s=>hit(s,ids));
+    const cs = D.cases.filter(c=>ids.includes(c.theme) && decOverlap(c.decade,ti));
+    if (ids.length===1 && ids[0]==="UNC" && !ts_.length) return "";
+    const members = ids.map(i=>TH[i]).filter(Boolean);
+    const accs = members.filter(t=>t.first!=null && t.first<=ti.idx).map(t=>ti.y-(1950+10*t.first));
+    const acc = accs.length ? Math.max(...accs) : null;
+    const seedsNow = new Set(members.flatMap(t=>t.seeds.filter(u=>ALLDEC.indexOf(u.decade)<=ti.idx).map(u=>u.id)));
+    const barriers = [...new Set(members.flatMap(t=>t.barriers))];
+    // flags per member theme, then summarize
+    let gap=0, nojp=0, nosrc=0;
+    members.forEach(t=>{
+      const m = sigs.filter(s=>s.themes.includes(t.id)), mc = D.cases.filter(c=>c.theme===t.id && decOverlap(c.decade,ti));
+      if (m.some(s=>RES_TYPES.has(s.type)) && !(m.some(s=>LINK_TYPES.has(s.type)) || mc.some(c=>c.status==="接続済み"))) gap++;
+      if (ti.year && m.length && !m.some(s=>country[s.org]==="JP")) nojp++;
+      if (ti.year && !everByTheme[t.id] && t.id!=="UNC") nosrc++;
+    });
+    const many = members.length>1, cnt = n => many ? ` ${n}/${members.length}` : "";
+    const flags = [];
+    if (gap) flags.push(`<span class="flag gap">未接続候補${cnt(gap)}</span>`);
+    if (nojp) flags.push(`<span class="flag nojp">国内の担い手なし${cnt(nojp)}</span>`);
+    if (nosrc) flags.push(`<span class="flag nosrc">情報源なし${cnt(nosrc)}</span>`);
+    const allNosrc = nosrc && nosrc===members.length;
+    const open = kind==="group" && S.open[gid];
+    const head = kind==="group"
+      ? `<button class="tog" data-g="${gid}" aria-expanded="${!!open}">${open?"▼":"▶"}</button> ${esc(label)} <span class="cnt">${members.length}テーマ</span>`
+      : `${kind==="member"?'<span class="indent"></span>':""}${esc(label)}`;
+    const mt = many ? members.map(t=>esc(t.id)).join("・") + (acc!=null?`｜最長蓄積 ${acc}年`:"") + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"")
+      : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
+    let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}</div><div class="mt">${mt}</div></td>`;
+    cols.forEach((c,i) => {
+      const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c);
+      const na = S.a ? cell.filter(s=>s.org===S.a).length : 0, nb = S.b ? cell.filter(s=>s.org===S.b).length : 0;
+      r += `<td class="${i!==S.tab?"hidecol":""} ${allNosrc?"nosrc":""}" style="${cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:""}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
+        ${cell.length?`<span class="n">${cell.length}</span>`:""}
+        ${cell.length?(()=>{ const cnt={}; cell.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const k=Object.entries(cnt).sort((p,q)=>q[1]-p[1]); const top=k.slice(0,3);
+          return `<div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}${k.length>3?`<span class="tag more">他${k.length-3}</span>`:""}</div>`; })():""}
+        ${(S.a||S.b)&&(na||nb)?`<div class="cmp"><i class="a" style="height:${Math.min(16,4+na*4)}px;opacity:${na?1:.15}"></i><i class="b" style="height:${Math.min(16,4+nb*4)}px;opacity:${nb?1:.15}"></i><b>A${na}・B${nb}</b>${na&&nb?`<span class="chip">両者・共同なし</span>`:""}</div>`:""}
+        ${cc.length?`<div class="cs">${[...new Map(cc.map(x=>[x.app+x.status,x])).values()].map(x=>`<span class="chip ${x.status.startsWith("接続")?"c":x.status.startsWith("兆し")?"s":"u"}">${esc(x.app.slice(0,10))}</span>`).join("")}</div>`:""}
+      </td>`;
+    });
+    return r + `</tr>`;
+  }
+  if (S.bundle) {
+    D.groups.forEach(g => {
+      h += rowHtml(g.ids, g.name, "group", g.id);
+      if (S.open[g.id]) g.ids.forEach(id => { const t=TH[id]; h += rowHtml([id], `${t.id} ${t.name}`, "member"); });
+    });
+    h += rowHtml(["UNC"], "未分類", "single");
+  } else {
+    D.themes.forEach(t => { h += rowHtml([t.id], t.id==="UNC"?"未分類":`${t.id} ${t.name}`, "single"); });
+  }
+  const g = document.getElementById("grid"); g.innerHTML = h + "</tbody>";
+  document.querySelector("main").style.setProperty("--mh", document.getElementById("mainHead").offsetHeight+"px");
+  g.querySelectorAll("button.tog").forEach(b => b.onclick = e => { e.stopPropagation(); S.open[b.dataset.g] = !S.open[b.dataset.g]; save(); render(); });
+  g.querySelectorAll("td[data-t]").forEach(td => {
+    const ids = td.dataset.t.split(","), c = td.dataset.c;
+    td.onmousemove = e => { const n=sigs.filter(s=>hit(s,ids)&&s.col===c);
+      const cc=D.cases.filter(x=>ids.includes(x.theme)&&x.col===c&&decOverlap(x.decade,ti));
+      tip.innerHTML = `<b>${esc(td.dataset.l)} × ${esc(c)}</b><br>記事 ${n.length}件${n.length?"："+[...new Set(n.map(s=>s.org))].map(esc).join("、"):""}${cc.length?"<br>事例 "+cc.map(x=>esc(x.event)+"（"+esc(x.status)+"）").join("<br>"):""}<br><span style="color:var(--text-secondary)">クリックで一覧</span>`;
+      tip.style.display="block"; tip.style.left=Math.min(e.clientX+12, innerWidth-300)+"px"; tip.style.top=(e.clientY+12)+"px"; };
+    td.onmouseleave = () => tip.style.display="none";
+    td.onclick = e => { e.stopPropagation(); tip.style.display="none"; openPanel(ids, td.dataset.l, c, sigs, ti, td); };
+  });
+}
+const tip = document.getElementById("tip"), panel = document.getElementById("panel");
+function openPanel(ids, label, c, sigs, ti, anchor){
+  const n = sigs.filter(s=>s.themes.some(t=>ids.includes(t))&&s.col===c).sort((a,b)=>b.date.localeCompare(a.date));
+  const cc = D.cases.filter(x=>ids.includes(x.theme)&&x.col===c&&decOverlap(x.decade,ti));
+  const seeds = [...new Map(ids.flatMap(i=>(D.themes.find(t=>t.id===i)||{seeds:[]}).seeds).map(u=>[u.id,u])).values()];
+  panel.innerHTML = `<div class="ph"><h2>${esc(label)} × ${esc(c)}</h2><button id="pClose" aria-label="閉じる">×</button></div>
+   <div class="note" style="margin-top:0">${esc(document.getElementById("tbLabel").textContent.replace("表示期間：",""))}｜第3階層（記事リスト）のモック。記事本体は保持せず、元記事へリンク。</div>
+   ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
+   <h3 style="font-size:13px">記事 ${n.length}件</h3>
+   ${n.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜<a href="#" class="jump" data-org="${esc(s.org)}" title="このプレイヤーを2者比較に入れる">${esc(s.org)}</a>｜${esc(s.type)}｜${esc(s.themes.join("・"))} ${esc(s.sub)}${s.domains.length?"｜"+s.domains.map(esc).join("・"):""}</div></div>`).join("")||`<div class="mt">該当なし</div>`}
+   ${seeds.length?`<h3 style="font-size:13px">貢献研究室（学統の地図より）</h3>`+seeds.map(u=>`<div class="it">${esc(u.lineage||"―")}<div class="mt">${esc(u.unit)}｜<a href="#" class="jump" data-time="${esc(u.decade)}">${esc(u.decade.replace("s","年代"))}へ移動</a></div></div>`).join(""):""}`;
+  panel.querySelectorAll("a.jump").forEach(a => a.onclick = e => { e.preventDefault(); e.stopPropagation();
+    if (a.dataset.time) setRangeDecade(a.dataset.time);
+    if (a.dataset.org) { if (!S.a || S.a===a.dataset.org) S.a = a.dataset.org; else S.b = a.dataset.org; document.getElementById("cmpA").value=S.a; document.getElementById("cmpB").value=S.b; }
+    save(); closePanel(); render(); });
+  panel.classList.add("open"); document.getElementById("pClose").onclick=closePanel;
+  // 本体の枠の中、クリックしたマスの近くに置く
+  const m = document.querySelector("main").getBoundingClientRect(), r = anchor.getBoundingClientRect();
+  const w = panel.offsetWidth, h = panel.offsetHeight, pad = 8;
+  let x = r.right + pad; if (x + w > m.right - pad) x = r.left - w - pad; x = Math.max(m.left + pad, Math.min(x, m.right - w - pad));
+  let y = r.top; y = Math.max(m.top + pad, Math.min(y, m.bottom - h - pad));
+  if (innerWidth <= 760) { x = (innerWidth - w) / 2; y = Math.max(pad, (innerHeight - h) / 2); }
+  panel.style.left = x + "px"; panel.style.top = y + "px"; panel.scrollTop = 0;
+}
+function closePanel(){ panel.classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target)) closePanel(); });
+document.querySelector("main").addEventListener("scroll", closePanel);
+document.getElementById("menuBtn").onclick = () => document.getElementById("side").classList.toggle("open");
+const bc=document.getElementById("bundleChk"); bc.checked=S.bundle; bc.onchange=()=>{S.bundle=bc.checked; save(); render();};
+document.getElementById("openAll").onclick=()=>{D.groups.forEach(g=>S.open[g.id]=true); S.bundle=true; bc.checked=true; save(); render();};
+document.getElementById("closeAll").onclick=()=>{S.open={}; save(); render();};
+buildSide(); syncBar(); render();
+</script>
+</body>
+</html>

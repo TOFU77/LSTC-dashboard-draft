@@ -1,0 +1,11 @@
+﻿org,date,headline_summary,url,column,article_type,domain,theme
+Menlo,2026-09-30,Granite Asia NextGen Tech 30に選出,https://menlo.ai/blog/nextgen-tech-30-2026,対象外,受賞,,
+Menlo,2026-09-28,AsimovでSONIC（全身制御）を動かす,https://menlo.ai/blog/sonic-on-asimov,モジュール・システム,研究発表,フィジカルAI,T24 ロボティクス・フィジカルAI
+Menlo,2026-08-27,Asimovでゼロショットsim2real,https://menlo.ai/blog/zero-shot-sim2real-asimov,サービス,研究発表,フィジカルAI,T24|T28 sim2real
+Menlo,2026-08-05,歩行用RLスタックを操作タスクへ移植,https://menlo.ai/blog/from-walking-to-flipping,サービス,研究発表,フィジカルAI,T24 強化学習
+Menlo,2026-07-17,複数センサーで物理を学ぶ世界エンコーダKepler v0.1,https://menlo.ai/blog/kepler-v01,サービス,研究発表,フィジカルAI,T24|T25 世界モデル
+Menlo,2026-02-12,ノイズで歩行のsim-to-realギャップを埋める,https://menlo.ai/blog/noise-is-all-you-need,サービス,研究発表,フィジカルAI,T24 sim2real
+Menlo,2026-02-03,Asimov初歩行のRLポリシー,https://menlo.ai/blog/teaching-a-humanoid-to-walk,サービス,研究発表,フィジカルAI,T24 強化学習
+Menlo,2026-01-28,ヒューマノイドの脚を100日で開発,https://menlo.ai/blog/humanoid-legs-100-days,モジュール・システム,製品発表,フィジカルAI,T24 アクチュエータ・脚
+Menlo,2025-12-17,OpenStack仮想マシンでGPUDirect P2P,https://menlo.ai/blog/gpudirect-p2p-openstack,サービス,研究発表,計算,T11 GPU基盤
+Menlo,2025-04-09,ぶつけにくいロボットに向けたAlphaSpace,https://menlo.ai/blog/alpha-space,サービス,研究発表,フィジカルAI,T24|T25 空間推論

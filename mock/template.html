@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シーズ×アプリ 俯瞰ダッシュボード（モック）</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  /* toru指定パレット：#1e1610 #d3ad8b #fcce8d #f3ede3 #f95142 #ff8f46 #f2bb4e #84a3a5 #4d7c71 #405987 #1f2f49 */
+  --surface-1:#f3ede3; --surface-2:#fbf8f3; --line:#d3ad8b;
+  --text-primary:#1e1610; --text-secondary:#7e776f;
+  --seq-0:#ebe4d8; --seq-1:#dedbd8; --seq-2:#bdc1c7; --seq-3:#9aa3b5; --seq-4:#6d7e9e; --seq-5:#405987;
+  --a:#ff8f46; --b:#4d7c71; --accent:#1f2f49; --head:#1f2f49; --head-text:#f3ede3;
+  --ok:#4d7c71; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#d3ad8b; --gap-bg:#fcce8d;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --surface-1:#1e1610; --surface-2:#2a221b; --line:#4a3d31;
+    --text-primary:#f3ede3; --text-secondary:#b3a899;
+    --seq-0:#2a221b; --seq-1:#2b3346; --seq-2:#33425f; --seq-3:#405987; --seq-4:#5f7f99; --seq-5:#84a3a5;
+    --a:#ff8f46; --b:#84a3a5; --accent:#fcce8d; --head:#1f2f49; --head-text:#f3ede3;
+    --ok:#84a3a5; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#5a4532; --gap-bg:#5a3a1c;
+  }
+}
+*{box-sizing:border-box}
+.timebar{flex:none;position:relative;padding:8px 24px 18px;background:var(--surface-2);border-bottom:2px solid var(--line);display:grid;grid-template-columns:200px 1fr;column-gap:16px;align-items:center}
+.tb-label{font-weight:600;font-size:13px;grid-row:1/3}
+.tb-track{position:relative;height:22px}
+.tb-track::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--seq-2)}
+.tb-fill{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--seq-5)}
+.tb-track input[type=range]{position:absolute;left:-8px;width:calc(100% + 16px);top:0;height:22px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.tb-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:22px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tb-track input[type=range]::-moz-range-thumb{pointer-events:auto;width:14px;height:20px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize}
+.tb-track input[type=range]::-webkit-slider-runnable-track{background:none}
+.tb-ticks{position:relative;height:14px;grid-column:2}
+.tb-ticks span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--text-secondary);white-space:nowrap}
+@media (max-width:760px){.timebar{grid-template-columns:1fr;padding:6px 18px 16px}.tb-label{grid-row:auto;font-size:12px}.tb-ticks{grid-column:1}.tb-ticks span:nth-child(even){display:none}}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:13px}
+.viz-root{background:var(--surface-1);color:var(--text-primary);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--head);color:var(--head-text)}
+header h1{font-size:16px;margin:0;font-weight:600}
+header select,header button{color:var(--text-primary)}
+header .sub{opacity:.75;font-size:12px}
+#menuBtn{display:none}
+button,select{font:inherit;color:inherit;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+.wrap{display:flex;flex:1;min-height:0}
+aside{width:270px;flex:none;border-right:2px solid var(--line);overflow:auto;padding:8px 10px;background:var(--surface-2)}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+.row-btns{display:flex;gap:6px;margin:4px 0}
+.row-btns button{font-size:11px;padding:2px 6px}
+label.chk{display:flex;align-items:center;gap:6px;padding:2px 0}
+label.chk .meta{color:var(--text-secondary);font-size:11px;margin-left:auto}
+details.sub{border:none;padding:0 0 0 6px}
+details.sub summary{font-weight:400}
+main{flex:1;min-width:0;overflow:auto;padding:0 14px 10px}
+.mainhead{position:sticky;top:0;z-index:6;background:var(--surface-1);padding-top:10px}
+.grid thead th{position:sticky;top:var(--mh,40px);z-index:5;background:var(--surface-1);border-bottom:2px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--text-secondary);font-size:11px;margin:4px 0 8px}
+.legend .sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.coltabs{display:none;gap:4px;margin-bottom:8px;overflow-x:auto}
+.coltabs button{white-space:nowrap;font-size:12px;padding:4px 6px}
+.coltabs button.on{background:var(--accent);color:var(--surface-1);border-color:var(--accent)}
+table.grid{border-collapse:separate;border-spacing:2px;width:100%;table-layout:fixed}
+.grid th{font-weight:600;font-size:12px;text-align:left;padding:4px 6px;color:var(--text-secondary)}
+.grid th.rowh{width:250px}
+.grid td{height:46px;border-radius:4px;vertical-align:top;padding:4px 6px;cursor:pointer;position:relative;background:var(--seq-0)}
+.grid td:hover{outline:2px solid var(--a)}
+.grid td .n{font-weight:600;font-size:14px}
+.grid td .cs{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.tag{font-size:10px;border-radius:3px;padding:0 4px;background:var(--surface-2);color:var(--text-primary);white-space:nowrap;opacity:.95}
+.tag.more{background:none;color:inherit;opacity:.8}
+.chip{font-size:10px;border-radius:3px;padding:0 4px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);white-space:nowrap}
+.chip.c{border-color:var(--ok)}
+.chip.s{border-style:dashed;border-color:var(--sign);border-width:2px}
+.chip.u{border-color:var(--gapc);border-width:2px}
+.rowcell{padding:4px 6px;vertical-align:top}
+.rowcell .nm{font-weight:600}
+tr.group .rowcell{background:var(--surface-2)}
+tr.group .rowcell .nm{font-size:13.5px}
+button.tog{padding:0 5px;font-size:11px;margin-right:2px}
+.cnt{font-weight:400;font-size:11px;color:var(--text-secondary)}
+tr.member .rowcell .nm{font-weight:500}
+.indent{display:inline-block;width:14px;border-left:2px solid var(--line);height:12px;margin-right:4px}
+.rowcell .mt{color:var(--text-secondary);font-size:11px;line-height:1.5}
+.flag{font-size:10px;border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.flag.gap{background:var(--gap-bg)}
+.flag.nojp{background:var(--warn-bg)}
+.flag.nosrc{border:1px dashed var(--text-secondary)}
+.cmp{display:flex;gap:2px;align-items:flex-end;height:16px;margin-top:2px}
+.cmp i{display:block;width:10px;border-radius:2px 2px 0 0;box-shadow:0 0 0 1px var(--surface-2)}
+.cmp b{font-size:10px;font-weight:600;background:var(--surface-2);border-radius:3px;padding:0 3px;color:var(--text-primary)}
+.cmp i.a{background:var(--a)} .cmp i.b{background:var(--b)}
+td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(--seq-0) 4px 8px)}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:280px;z-index:20}
+#panel{position:fixed;width:380px;max-width:92vw;max-height:min(420px,60vh);background:var(--surface-2);border:2px solid var(--accent);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);overflow:auto;padding:10px 12px;z-index:30;display:none}
+#panel.open{display:block}
+#panel .ph{position:sticky;top:-10px;background:var(--surface-2);margin:-10px -12px 6px;padding:8px 12px 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+#panel .ph h2{flex:1}
+#panel h2{font-size:15px;margin:0 0 6px}
+#panel .it{border-bottom:1px solid var(--line);padding:6px 0}
+#panel .it a{color:var(--seq-5)}
+#panel .it .mt{color:var(--text-secondary);font-size:11px}
+#panel a.jump{color:var(--text-primary);text-decoration:underline dotted}
+.note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
+@media (max-width:760px){
+  #menuBtn{display:inline-block}
+  aside{position:fixed;left:0;top:0;bottom:0;width:85vw;max-width:300px;z-index:25;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 12px rgba(0,0,0,.15)}
+  aside.open{transform:none}
+  .coltabs{display:flex}
+  .grid th.rowh{width:52%}
+  .grid .hidecol{display:none}
+  header .sub{display:none}
+}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <button id="menuBtn" aria-label="絞り込みを開く">☰ 絞り込み</button>
+  <h1>シーズ×アプリ 俯瞰ダッシュボード</h1>
+  <span class="sub">第1階層モック｜データ：資料の事例＋実記事サンプル（2024〜2026）</span>
+  <span style="margin-left:auto"></span>
+</header>
+<div class="timebar" id="timeBar">
+  <div class="tb-label" id="tbLabel"></div>
+  <div class="tb-track" id="tbTrack">
+    <div class="tb-fill" id="tbFill"></div>
+    <input type="range" id="tbLo" min="0" step="1" aria-label="表示期間の開始">
+    <input type="range" id="tbHi" min="0" step="1" aria-label="表示期間の終了">
+  </div>
+  <div class="tb-ticks" id="tbTicks"></div>
+</div>
+<div class="wrap">
+<aside id="side">
+  <details open><summary>2者比較</summary>
+    <div class="row-btns" style="flex-direction:column">
+      <label>A <select id="cmpA"></select></label>
+      <label>B <select id="cmpB"></select></label>
+    </div>
+  </details>
+  <details open><summary>行のまとめ方</summary>
+    <label class="chk"><input type="checkbox" id="bundleChk"> 大テーマを束ねる（10行）</label>
+    <div class="row-btns"><button id="openAll">すべて開く</button><button id="closeAll">すべて閉じる</button></div>
+  </details>
+  <details open><summary>プレイヤー</summary>
+    <div class="row-btns"><button data-all="pl" data-v="1">全ON</button><button data-all="pl" data-v="0">全OFF</button></div>
+    <div id="plList"></div>
+  </details>
+  <details><summary>領域</summary>
+    <div class="row-btns"><button data-all="dm" data-v="1">全ON</button><button data-all="dm" data-v="0">全OFF</button></div>
+    <div id="dmList"></div>
+  </details>
+  <details><summary>小テーマ</summary>
+    <div class="row-btns"><button data-all="st" data-v="1">全ON</button><button data-all="st" data-v="0">全OFF</button></div>
+    <div id="stList"></div>
+  </details>
+  <p class="note">選択は、このブラウザの中にだけ保存されます。</p>
+</aside>
+<main>
+  <div class="mainhead" id="mainHead"><div class="coltabs" id="colTabs"></div>
+  <div class="legend" id="legend"></div></div>
+  <table class="grid" id="grid"></table>
+  <p class="note">
+    ・数字は記事件数（選択中のプレイヤー・領域・小テーマで絞り込み）。濃いほど多い。<br>
+    ・白地の小札は記事の小テーマ（件数の多い順に3つまで）。枠付きのチップは資料の事例：<span class="chip c">接続済み</span> <span class="chip s">兆し</span> <span class="chip u">未接続</span><br>
+    ・<span class="flag gap">未接続候補</span> 研究発表・論文だけで、共同研究・実証・製品発表などが無い大テーマ。<br>
+    ・<span class="flag nojp">国内の担い手なし</span> この時点で日本のプレイヤーの記事が無い。<span class="flag nosrc">情報源なし</span> 選択中のプレイヤーが一度もこのテーマを扱っていない（空白とは限らない）。<br>
+    ・列・記事の種類・テーマの振り分けは手作業の仮付け。蓄積は資料での初出からの年数。
+  </p>
+</main>
+</div>
+<div id="tip"></div>
+<div id="panel" role="dialog" aria-label="記事リスト"></div>
+</div>
+<script>
+const D = __DATA__;
+const KEY = "rnd-dash-mock-v3";
+const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, bundle:true, open:{}}, JSON.parse(localStorage.getItem(KEY)||"{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const SLOTS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020","2021","2022","2023","2024","2025","2026"].map(l=>l.endsWith("s")?{l, y0:+l.slice(0,4), y1:+l.slice(0,4)+9, name:l.replace("s","年代")}:{l, y0:+l, y1:+l, name:l+"年"});
+const slotIdx = l => SLOTS.findIndex(x=>x.l===l);
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; });
+const DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s"];
+const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
+const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","投資・拠点","標準化"]);
+const RES_TYPES = new Set(["研究発表","論文"]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const country = Object.fromEntries(D.players.map(p=>[p.id,p.country]));
+// subtags
+const subs = {};
+D.signals.forEach(s => { const t = s.themes[0]; (subs[t] = subs[t]||new Set()).add(s.sub); });
+const on = (m,k) => m[k] !== false;
+
+// time selector
+const tbLo=document.getElementById("tbLo"), tbHi=document.getElementById("tbHi");
+[tbLo,tbHi].forEach(el=>{ el.max=SLOTS.length-1; });
+document.getElementById("tbTicks").innerHTML = SLOTS.map((x,i)=>`<span style="left:${i/(SLOTS.length-1)*100}%">${x.l.endsWith("s")?x.l:"’"+x.l.slice(2)}</span>`).join("");
+function syncBar(){
+  tbLo.value=S.lo; tbHi.value=S.hi;
+  const n=SLOTS.length-1; const f=document.getElementById("tbFill");
+  f.style.left=(S.lo/n*100)+"%"; f.style.width=((S.hi-S.lo)/n*100)+"%";
+  document.getElementById("tbLabel").textContent = S.lo===S.hi ? `表示期間：${SLOTS[S.lo].name}` : `表示期間：${SLOTS[S.lo].name} 〜 ${SLOTS[S.hi].name}`;
+}
+tbLo.oninput=()=>{ S.lo=Math.min(+tbLo.value, S.hi); syncBar(); render(); };
+tbHi.oninput=()=>{ S.hi=Math.max(+tbHi.value, S.lo); syncBar(); render(); };
+[tbLo,tbHi].forEach(el=>el.onchange=save);
+function setRangeDecade(d){ if(d==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else {S.lo=S.hi=slotIdx(d);} syncBar(); }
+function timeInfo(){
+  const Y0=SLOTS[S.lo].y0, Y1=SLOTS[S.hi].y1;
+  return {Y0, Y1, y:Y1, idx:Math.min(7,Math.floor((Y1-1950)/10)), year: Y1>=2020 ? String(Y1) : null};
+}
+const decOverlap = (d, ti) => { const d0=+d.slice(0,4); return on(S.pl,"資料") && d0<=ti.Y1 && d0+9>=ti.Y0; };
+// side lists
+function chk(group, key, label, meta){
+  return `<label class="chk"><input type="checkbox" data-g="${group}" data-k="${esc(key)}" ${on(S[group],key)?"checked":""}> ${esc(label)}<span class="meta">${meta||""}</span></label>`;
+}
+function buildSide(){
+  document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + D.players.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("");
+  document.getElementById("dmList").innerHTML = D.domains.map(d => chk("dm", d, d)).join("") + chk("dm","(その他)","その他・未設定");
+  document.getElementById("stList").innerHTML = D.themes.filter(t=>subs[t.id]).map(t =>
+    `<details class="sub"><summary>${esc(t.id+" "+t.name)}</summary>${[...subs[t.id]].map(s=>chk("st", s, s)).join("")}</details>`).join("");
+  const opts = `<option value="">（なし）</option>` + D.players.map(p=>`<option>${esc(p.id)}</option>`).join("");
+  ["cmpA","cmpB"].forEach((id,i)=>{ const el=document.getElementById(id); el.innerHTML=opts; el.value = i?S.b:S.a;
+    el.onchange=()=>{ S[i?"b":"a"]=el.value; save(); render(); }; });
+}
+document.addEventListener("change", e => { const g=e.target.dataset.g; if(!g || e.target.type!=="checkbox") return; S[g][e.target.dataset.k]=e.target.checked; save(); render(); });
+document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => {
+  const g=b.dataset.all, v=b.dataset.v==="1";
+  document.querySelectorAll(`input[data-g="${g}"]`).forEach(i=>{ i.checked=v; S[g][i.dataset.k]=v; }); save(); render(); });
+
+function sigPass(s, ti){
+  if (!on(S.pl, s.org) || !on(S.st, s.sub)) return false;
+  const ds = s.domains.filter(d=>D.domains.includes(d));
+  if (ds.length ? !ds.some(d=>on(S.dm,d)) : !on(S.dm,"(その他)")) return false;
+  const y=+s.date.slice(0,4); return y>=ti.Y0 && y<=ti.Y1;
+}
+function render(){
+  const ti = timeInfo();
+  const cols = D.cols;
+  const sigs = D.signals.filter(s=>sigPass(s,ti));
+  const everByTheme = {}; D.signals.forEach(s => { if(on(S.pl,s.org)) s.themes.forEach(t=>everByTheme[t]=true); });
+  // legend
+  document.getElementById("legend").innerHTML =
+    `<span>記事件数</span>` + ["seq-1","seq-2","seq-3","seq-4","seq-5"].map((c,i)=>`<span><span class="sw" style="background:var(--${c})"></span>${["1","2","3–4","5–7","8+"][i]}</span>`).join("") +
+    (S.a||S.b ? `<span><span class="sw" style="background:var(--a)"></span>A: ${esc(S.a||"-")}</span><span><span class="sw" style="background:var(--b)"></span>B: ${esc(S.b||"-")}</span>` : "") +
+    (ti.Y0 < 2024 ? `<span>※実記事は2024年以降のみ。それより前は資料の事例</span>` : "");
+  // tabs (mobile)
+  document.getElementById("colTabs").innerHTML = cols.map((c,i)=>`<button class="${i===S.tab?"on":""}" data-tab="${i}">${c}</button>`).join("");
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab; save(); render();});
+  const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
+  let h = `<thead><tr><th class="rowh">大テーマ</th>` + cols.map((c,i)=>`<th class="${i!==S.tab?"hidecol":""}">${c}</th>`).join("") + `</tr></thead><tbody>`;
+  const TH = Object.fromEntries(D.themes.map(t=>[t.id,t]));
+  const hit = (s, ids) => s.themes.some(t=>ids.includes(t));
+  const ALLDEC = DEC.concat(["2020s"]);
+  function rowHtml(ids, label, kind, gid){
+    const ts_ = sigs.filter(s=>hit(s,ids));
+    const cs = D.cases.filter(c=>ids.includes(c.theme) && decOverlap(c.decade,ti));
+    if (ids.length===1 && ids[0]==="UNC" && !ts_.length) return "";
+    const members = ids.map(i=>TH[i]).filter(Boolean);
+    const accs = members.filter(t=>t.first!=null && t.first<=ti.idx).map(t=>ti.y-(1950+10*t.first));
+    const acc = accs.length ? Math.max(...accs) : null;
+    const seedsNow = new Set(members.flatMap(t=>t.seeds.filter(u=>ALLDEC.indexOf(u.decade)<=ti.idx).map(u=>u.id)));
+    const barriers = [...new Set(members.flatMap(t=>t.barriers))];
+    // flags per member theme, then summarize
+    let gap=0, nojp=0, nosrc=0;
+    members.forEach(t=>{
+      const m = sigs.filter(s=>s.themes.includes(t.id)), mc = D.cases.filter(c=>c.theme===t.id && decOverlap(c.decade,ti));
+      if (m.some(s=>RES_TYPES.has(s.type)) && !(m.some(s=>LINK_TYPES.has(s.type)) || mc.some(c=>c.status==="接続済み"))) gap++;
+      if (ti.year && m.length && !m.some(s=>country[s.org]==="JP")) nojp++;
+      if (ti.year && !everByTheme[t.id] && t.id!=="UNC") nosrc++;
+    });
+    const many = members.length>1, cnt = n => many ? ` ${n}/${members.length}` : "";
+    const flags = [];
+    if (gap) flags.push(`<span class="flag gap">未接続候補${cnt(gap)}</span>`);
+    if (nojp) flags.push(`<span class="flag nojp">国内の担い手なし${cnt(nojp)}</span>`);
+    if (nosrc) flags.push(`<span class="flag nosrc">情報源なし${cnt(nosrc)}</span>`);
+    const allNosrc = nosrc && nosrc===members.length;
+    const open = kind==="group" && S.open[gid];
+    const head = kind==="group"
+      ? `<button class="tog" data-g="${gid}" aria-expanded="${!!open}">${open?"▼":"▶"}</button> ${esc(label)} <span class="cnt">${members.length}テーマ</span>`
+      : `${kind==="member"?'<span class="indent"></span>':""}${esc(label)}`;
+    const mt = many ? members.map(t=>esc(t.id)).join("・") + (acc!=null?`｜最長蓄積 ${acc}年`:"") + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"")
+      : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
+    let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}</div><div class="mt">${mt}</div></td>`;
+    cols.forEach((c,i) => {
+      const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c);
+      const na = S.a ? cell.filter(s=>s.org===S.a).length : 0, nb = S.b ? cell.filter(s=>s.org===S.b).length : 0;
+      r += `<td class="${i!==S.tab?"hidecol":""} ${allNosrc?"nosrc":""}" style="${cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:""}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
+        ${cell.length?`<span class="n">${cell.length}</span>`:""}
+        ${cell.length?(()=>{ const cnt={}; cell.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const k=Object.entries(cnt).sort((p,q)=>q[1]-p[1]); const top=k.slice(0,3);
+          return `<div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}${k.length>3?`<span class="tag more">他${k.length-3}</span>`:""}</div>`; })():""}
+        ${(S.a||S.b)&&(na||nb)?`<div class="cmp"><i class="a" style="height:${Math.min(16,4+na*4)}px;opacity:${na?1:.15}"></i><i class="b" style="height:${Math.min(16,4+nb*4)}px;opacity:${nb?1:.15}"></i><b>A${na}・B${nb}</b>${na&&nb?`<span class="chip">両者・共同なし</span>`:""}</div>`:""}
+        ${cc.length?`<div class="cs">${[...new Map(cc.map(x=>[x.app+x.status,x])).values()].map(x=>`<span class="chip ${x.status.startsWith("接続")?"c":x.status.startsWith("兆し")?"s":"u"}">${esc(x.app.slice(0,10))}</span>`).join("")}</div>`:""}
+      </td>`;
+    });
+    return r + `</tr>`;
+  }
+  if (S.bundle) {
+    D.groups.forEach(g => {
+      h += rowHtml(g.ids, g.name, "group", g.id);
+      if (S.open[g.id]) g.ids.forEach(id => { const t=TH[id]; h += rowHtml([id], `${t.id} ${t.name}`, "member"); });
+    });
+    h += rowHtml(["UNC"], "未分類", "single");
+  } else {
+    D.themes.forEach(t => { h += rowHtml([t.id], t.id==="UNC"?"未分類":`${t.id} ${t.name}`, "single"); });
+  }
+  const g = document.getElementById("grid"); g.innerHTML = h + "</tbody>";
+  document.querySelector("main").style.setProperty("--mh", document.getElementById("mainHead").offsetHeight+"px");
+  g.querySelectorAll("button.tog").forEach(b => b.onclick = e => { e.stopPropagation(); S.open[b.dataset.g] = !S.open[b.dataset.g]; save(); render(); });
+  g.querySelectorAll("td[data-t]").forEach(td => {
+    const ids = td.dataset.t.split(","), c = td.dataset.c;
+    td.onmousemove = e => { const n=sigs.filter(s=>hit(s,ids)&&s.col===c);
+      const cc=D.cases.filter(x=>ids.includes(x.theme)&&x.col===c&&decOverlap(x.decade,ti));
+      tip.innerHTML = `<b>${esc(td.dataset.l)} × ${esc(c)}</b><br>記事 ${n.length}件${n.length?"："+[...new Set(n.map(s=>s.org))].map(esc).join("、"):""}${cc.length?"<br>事例 "+cc.map(x=>esc(x.event)+"（"+esc(x.status)+"）").join("<br>"):""}<br><span style="color:var(--text-secondary)">クリックで一覧</span>`;
+      tip.style.display="block"; tip.style.left=Math.min(e.clientX+12, innerWidth-300)+"px"; tip.style.top=(e.clientY+12)+"px"; };
+    td.onmouseleave = () => tip.style.display="none";
+    td.onclick = e => { e.stopPropagation(); tip.style.display="none"; openPanel(ids, td.dataset.l, c, sigs, ti, td); };
+  });
+}
+const tip = document.getElementById("tip"), panel = document.getElementById("panel");
+function openPanel(ids, label, c, sigs, ti, anchor){
+  const n = sigs.filter(s=>s.themes.some(t=>ids.includes(t))&&s.col===c).sort((a,b)=>b.date.localeCompare(a.date));
+  const cc = D.cases.filter(x=>ids.includes(x.theme)&&x.col===c&&decOverlap(x.decade,ti));
+  const seeds = [...new Map(ids.flatMap(i=>(D.themes.find(t=>t.id===i)||{seeds:[]}).seeds).map(u=>[u.id,u])).values()];
+  panel.innerHTML = `<div class="ph"><h2>${esc(label)} × ${esc(c)}</h2><button id="pClose" aria-label="閉じる">×</button></div>
+   <div class="note" style="margin-top:0">${esc(document.getElementById("tbLabel").textContent.replace("表示期間：",""))}｜第3階層（記事リスト）のモック。記事本体は保持せず、元記事へリンク。</div>
+   ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
+   <h3 style="font-size:13px">記事 ${n.length}件</h3>
+   ${n.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜<a href="#" class="jump" data-org="${esc(s.org)}" title="このプレイヤーを2者比較に入れる">${esc(s.org)}</a>｜${esc(s.type)}｜${esc(s.themes.join("・"))} ${esc(s.sub)}${s.domains.length?"｜"+s.domains.map(esc).join("・"):""}</div></div>`).join("")||`<div class="mt">該当なし</div>`}
+   ${seeds.length?`<h3 style="font-size:13px">貢献研究室（学統の地図より）</h3>`+seeds.map(u=>`<div class="it">${esc(u.lineage||"―")}<div class="mt">${esc(u.unit)}｜<a href="#" class="jump" data-time="${esc(u.decade)}">${esc(u.decade.replace("s","年代"))}へ移動</a></div></div>`).join(""):""}`;
+  panel.querySelectorAll("a.jump").forEach(a => a.onclick = e => { e.preventDefault(); e.stopPropagation();
+    if (a.dataset.time) setRangeDecade(a.dataset.time);
+    if (a.dataset.org) { if (!S.a || S.a===a.dataset.org) S.a = a.dataset.org; else S.b = a.dataset.org; document.getElementById("cmpA").value=S.a; document.getElementById("cmpB").value=S.b; }
+    save(); closePanel(); render(); });
+  panel.classList.add("open"); document.getElementById("pClose").onclick=closePanel;
+  // 本体の枠の中、クリックしたマスの近くに置く
+  const m = document.querySelector("main").getBoundingClientRect(), r = anchor.getBoundingClientRect();
+  const w = panel.offsetWidth, h = panel.offsetHeight, pad = 8;
+  let x = r.right + pad; if (x + w > m.right - pad) x = r.left - w - pad; x = Math.max(m.left + pad, Math.min(x, m.right - w - pad));
+  let y = r.top; y = Math.max(m.top + pad, Math.min(y, m.bottom - h - pad));
+  if (innerWidth <= 760) { x = (innerWidth - w) / 2; y = Math.max(pad, (innerHeight - h) / 2); }
+  panel.style.left = x + "px"; panel.style.top = y + "px"; panel.scrollTop = 0;
+}
+function closePanel(){ panel.classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target)) closePanel(); });
+document.querySelector("main").addEventListener("scroll", closePanel);
+document.getElementById("menuBtn").onclick = () => document.getElementById("side").classList.toggle("open");
+const bc=document.getElementById("bundleChk"); bc.checked=S.bundle; bc.onchange=()=>{S.bundle=bc.checked; save(); render();};
+document.getElementById("openAll").onclick=()=>{D.groups.forEach(g=>S.open[g.id]=true); S.bundle=true; bc.checked=true; save(); render();};
+document.getElementById("closeAll").onclick=()=>{S.open={}; save(); render();};
+buildSide(); syncBar(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# 元資料（PDF等）はリポジトリに入れない
+*.pdf
+sources/
+__pycache__/

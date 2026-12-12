@@ -1,0 +1,12 @@
+﻿player,official_name,country,source_url,mode,note
+産総研,国立研究開発法人産業技術総合研究所,JP,https://www.aist.go.jp/,常設,
+NIMS,国立研究開発法人物質・材料研究機構,JP,https://www.nims.go.jp/,常設,
+理研,国立研究開発法人理化学研究所,JP,https://www.riken.jp/,常設,
+NTTドコモビジネス,NTTドコモビジネス株式会社,JP,https://www.ntt.com/,常設,
+ソニーセミコン,ソニーセミコンダクタソリューションズ株式会社,JP,https://www.sony-semicon.com/,常設,一覧は英語版が主
+ソフトバンク,ソフトバンク株式会社,JP,https://www.softbank.jp/,常設,
+富士通,富士通株式会社,JP,https://global.fujitsu/ja-jp/,常設,一覧はJavaScript描画
+ミライズ,株式会社ミライズテクノロジーズ,JP,https://www.mirise-techs.com/,常設,外部論文リンク集
+Rapidus,Rapidus株式会社,JP,https://www.rapidus.inc/,常設,日英重複あり
+富士フイルム,富士フイルム株式会社,JP,https://www.fujifilm.com/jp/ja/news,常設,消費者製品が多い
+Menlo,Menlo Research,SG,https://menlo.ai/blog,一時追加,AI 21社資料に登場。LLMローカル実行Jan、OSSヒューマノイドAsimov
