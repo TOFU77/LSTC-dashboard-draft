@@ -384,10 +384,10 @@ function openSummary(ids, label, anchor){
 }
 function openSummaryAll(anchor){
   const ids = Object.keys(SUMM.themes||{}).sort();
-  const tags = (SUMM.new_tags||[]).map(t=>`<div class="it"><b>${esc(t.tag)}</b> → ${esc(t.themes)}<div class="mt">${esc(t.reason)}<br>例：${esc(t.example)}</div></div>`).join("");
+  const tags = (SUMM.new_tags||[]).map(t=>`<div class="it"><b>${esc(t.tag)}</b> → ${esc(t.themes)}${t.status?`<span class="flag">${esc(t.status)}</span>`:""}<div class="mt">${esc(t.reason)}<br>例：${esc(t.example)}</div></div>`).join("");
   showPanel(`<div class="ph"><h2>今月の動き</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}
     <div class="sum">${esc(SUMM.overall||"")}</div>${sumHtml(ids)}
-    ${tags?`<h3 style="font-size:13px">辞書に足す語の候補（承認待ち）</h3>${tags}`:""}`, anchor);
+    ${tags?`<h3 style="font-size:13px">辞書に足す語の候補</h3>${tags}`:""}`, anchor);
 }
 function openPanel(ids, label, c, sigs, ti, anchor){
   const n = sigs.filter(s=>s.themes.some(t=>ids.includes(t))&&s.col===c).sort((a,b)=>b.date.localeCompare(a.date));

@@ -1,45 +1,182 @@
 {
-  "period": {"from": "2026-11-11", "to": "2026-12-11"},
+  "period": {
+    "from": "2026-11-11",
+    "to": "2026-12-11"
+  },
   "generated": "2026-12-12",
   "by": "Claude（見出しのみから作成。記事本文は読んでいない）",
   "overall": "採用記事は25件で、前の30日（22件）とほぼ同じ水準。半導体の本流では、富士フイルムが台湾・新竹の先端半導体材料工場の竣工、先端レジストへの投資拡大、フィルム型ポリイミドの試作開始と材料側の供給力強化を続けて発表し、RapidusはエコシステムRapidus COREを37社・5カテゴリーに拡充した。デバイス材料ではScAlN（高周波）の結晶成長の可視化を、産総研とNIMSが同日に同じ題で発表した（共同発表の可能性）。半導体の外では、富士通のフィジカルAI基盤（Kozuchi Physical OS）やLLMを10倍高速化するAIアーキテクチャ（Kozuchi PHOTON）、各社のAI×セキュリティ、産総研・NIMSの熱電・水素・電池材料が目立つ。期間内に記事が無い大テーマは15あり、特にリソグラフィ、パワー半導体、イメージセンサ、メモリの記事が無かった（一覧の更新頻度による可能性もある）。",
   "themes": {
-    "T02": {"summary": "富士フイルムが材料の供給体制を一気に拡大。新竹の新工場竣工、先端レジストの開発・品質保証設備の増強、フィルム型ポリイミドのサンプル試作と、3件が12月第1週に集中した。前の期間は1件。",
-            "points": [{"text": "台湾・新竹の先端半導体材料の新工場が竣工（富士フイルム）", "url": "https://www.fujifilm.com/jp/ja/news/list/14244"},
-                       {"text": "先端レジストへの投資を拡大（富士フイルム）", "url": "https://www.fujifilm.com/jp/ja/news/list/14260"}]},
-    "T06": {"summary": "Rapidusが設計・IP・EDA・クラウド・チップレットの5カテゴリーでエコシステムを37社に拡充。2nm量産に向けて、製造だけでなく設計側の協力網を広げる動き。",
-            "points": [{"text": "Rapidus CORE を37社に拡充", "url": "https://www.rapidus.inc/news_topics/news-info/20261208-1/"}]},
-    "T08": {"summary": "Rapidus COREにChiplet Solutionのカテゴリーが含まれ、富士フイルムは実装材料にもなるフィルム型ポリイミドの試作を開始。後工程（パッケージ）側の材料・協力網が動いている。",
-            "points": [{"text": "フィルム型ポリイミドのサンプル試作を開始（富士フイルム）", "url": "https://www.fujifilm.com/jp/ja/news/list/14262"}]},
-    "T09": {"summary": "Rapidus COREにEDA・Design Solutionのカテゴリーがあり、設計環境の整備が並行して進む。",
-            "points": [{"text": "Rapidus CORE（Design Solution・EDA）", "url": "https://www.rapidus.inc/news_topics/news-info/20261208-1/"}]},
-    "T04": {"summary": "産総研が半導体製造で使うガス・薬液のCO2排出原単位データセットを構築。装置そのものではなく、製造プロセスの環境負荷を測る基盤づくり。",
-            "points": [{"text": "ガス・薬液のCO2排出原単位データセット（産総研）", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261207/pr20261207.html"}]},
-    "T16": {"summary": "次世代高周波デバイス材料ScAlNの結晶成長過程を、4D-STEM像の自動解析で可視化（産総研とNIMSが同日に同じ題で発表。共同発表の可能性）。材料段階の研究で、デバイス・製品側の記事はまだ無い。",
-            "points": [{"text": "ScAlNの結晶成長過程を可視化（産総研・NIMS）", "url": "https://www.nims.go.jp/press/2026/12/202612090.html"}]},
-    "T11": {"summary": "富士通がAIアーキテクチャ「Kozuchi PHOTON」とモデル変換でTransformer型LLMを10倍高速化と発表。名前から光を使う方式の可能性があるが、見出しだけでは確定できない。",
-            "points": [{"text": "Kozuchi PHOTON でLLMを10倍高速化（富士通）", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/04-02"}]},
-    "T21": {"summary": "理研の量子情報の基礎研究2件（少ない量子ビットでの誤り保護、量子もつれの速度限界）と、富士通が量子コンピューティングの市場評価で先行企業の1社に選ばれた件。研究と事業の両方の記事がある。",
-            "points": [{"text": "少ない量子ビットで多くの量子情報を守る（理研）", "url": "https://www.riken.jp/press/2026/20261114_2/index.html"},
-                       {"text": "Gartnerの量子コンピューティング評価でPace Setters（富士通）", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/08-01"}]},
-    "T24": {"summary": "富士通が人と複数ロボットの協働を支えるフィジカルAI基盤「Kozuchi Physical OS」V1.0を開発し、Physical AIサービスの市場評価でも上位に入った。前の期間は0件。",
-            "points": [{"text": "Fujitsu Kozuchi Physical OS V1.0（富士通）", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/09-01"}]},
-    "T25": {"summary": "3D認識AIの弱点を見極める検証法（産総研）、骨格認識AIによる体操の共同研究（富士通）、端末内で文字起こしするスマートグラスの社内導入（ソフトバンク）。認識AIの検証と現場導入の記事。",
-            "points": [{"text": "3D認識AIの識別能力と弱点の検証方法（産総研）", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html"}]},
-    "T26": {"summary": "産総研・NIMSから材料研究が4件。熱電（ZnSbの性能対コスト、酸化制御）、季節をまたぐ水素貯蔵のビル運用、フッ素フリーの電池バインダー。前の期間は0件。",
-            "points": [{"text": "熱電材料ZnSbを性能対コストで再評価（NIMS）", "url": "https://www.nims.go.jp/press/2026/11/202611160.html"}]},
-    "T27": {"summary": "産総研のスマートELISAが企業向け供給の開始へ。研究成果が製品供給に進む段階の記事。",
-            "points": [{"text": "スマートELISA、企業向け供給を開始へ（産総研）", "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html"}]},
-    "T28": {"summary": "デジタルツインを自動で組み立てる枠組み（富士通）と、被災建物の応急危険度判定を遠隔で行う実証（ソフトバンク）。",
-            "points": [{"text": "Digital Twin Intelligence フレームワーク（富士通）", "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/02-01"}]},
-    "T29": {"summary": "AIを使ったサイバー攻撃の分析・自動対処（AI SOCの導入）や、攻撃者視点で悪用可能な脆弱性を特定するサービス（富士通×OpenAI）など、AI×セキュリティの記事が中心。前の期間の5件からは減少。",
-            "points": [{"text": "攻撃者視点の脆弱性特定サービス（富士通）", "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/25-01"}]}
+    "T02": {
+      "summary": "富士フイルムが材料の供給体制を一気に拡大。新竹の新工場竣工、先端レジストの開発・品質保証設備の増強、フィルム型ポリイミドのサンプル試作と、3件が12月第1週に集中した。前の期間は1件。",
+      "points": [
+        {
+          "text": "台湾・新竹の先端半導体材料の新工場が竣工（富士フイルム）",
+          "url": "https://www.fujifilm.com/jp/ja/news/list/14244"
+        },
+        {
+          "text": "先端レジストへの投資を拡大（富士フイルム）",
+          "url": "https://www.fujifilm.com/jp/ja/news/list/14260"
+        }
+      ]
+    },
+    "T06": {
+      "summary": "Rapidusが設計・IP・EDA・クラウド・チップレットの5カテゴリーでエコシステムを37社に拡充。2nm量産に向けて、製造だけでなく設計側の協力網を広げる動き。",
+      "points": [
+        {
+          "text": "Rapidus CORE を37社に拡充",
+          "url": "https://www.rapidus.inc/news_topics/news-info/20261208-1/"
+        }
+      ]
+    },
+    "T08": {
+      "summary": "Rapidus COREにChiplet Solutionのカテゴリーが含まれ、富士フイルムは実装材料にもなるフィルム型ポリイミドの試作を開始。後工程（パッケージ）側の材料・協力網が動いている。",
+      "points": [
+        {
+          "text": "フィルム型ポリイミドのサンプル試作を開始（富士フイルム）",
+          "url": "https://www.fujifilm.com/jp/ja/news/list/14262"
+        }
+      ]
+    },
+    "T09": {
+      "summary": "Rapidus COREにEDA・Design Solutionのカテゴリーがあり、設計環境の整備が並行して進む。",
+      "points": [
+        {
+          "text": "Rapidus CORE（Design Solution・EDA）",
+          "url": "https://www.rapidus.inc/news_topics/news-info/20261208-1/"
+        }
+      ]
+    },
+    "T04": {
+      "summary": "産総研が半導体製造で使うガス・薬液のCO2排出原単位データセットを構築。装置そのものではなく、製造プロセスの環境負荷を測る基盤づくり。",
+      "points": [
+        {
+          "text": "ガス・薬液のCO2排出原単位データセット（産総研）",
+          "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261207/pr20261207.html"
+        }
+      ]
+    },
+    "T16": {
+      "summary": "次世代高周波デバイス材料ScAlNの結晶成長過程を、4D-STEM像の自動解析で可視化（産総研とNIMSが同日に同じ題で発表。共同発表の可能性）。材料段階の研究で、デバイス・製品側の記事はまだ無い。",
+      "points": [
+        {
+          "text": "ScAlNの結晶成長過程を可視化（産総研・NIMS）",
+          "url": "https://www.nims.go.jp/press/2026/12/202612090.html"
+        }
+      ]
+    },
+    "T11": {
+      "summary": "富士通がAIアーキテクチャ「Kozuchi PHOTON」とモデル変換でTransformer型LLMを10倍高速化と発表。名前から光を使う方式の可能性があるが、見出しだけでは確定できない。",
+      "points": [
+        {
+          "text": "Kozuchi PHOTON でLLMを10倍高速化（富士通）",
+          "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/04-02"
+        }
+      ]
+    },
+    "T21": {
+      "summary": "理研の量子情報の基礎研究2件（少ない量子ビットでの誤り保護、量子もつれの速度限界）と、富士通が量子コンピューティングの市場評価で先行企業の1社に選ばれた件。研究と事業の両方の記事がある。",
+      "points": [
+        {
+          "text": "少ない量子ビットで多くの量子情報を守る（理研）",
+          "url": "https://www.riken.jp/press/2026/20261114_2/index.html"
+        },
+        {
+          "text": "Gartnerの量子コンピューティング評価でPace Setters（富士通）",
+          "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/08-01"
+        }
+      ]
+    },
+    "T24": {
+      "summary": "富士通が人と複数ロボットの協働を支えるフィジカルAI基盤「Kozuchi Physical OS」V1.0を開発し、Physical AIサービスの市場評価でも上位に入った。前の期間は0件。",
+      "points": [
+        {
+          "text": "Fujitsu Kozuchi Physical OS V1.0（富士通）",
+          "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/09-01"
+        }
+      ]
+    },
+    "T25": {
+      "summary": "3D認識AIの弱点を見極める検証法（産総研）、骨格認識AIによる体操の共同研究（富士通）、端末内で文字起こしするスマートグラスの社内導入（ソフトバンク）。認識AIの検証と現場導入の記事。",
+      "points": [
+        {
+          "text": "3D認識AIの識別能力と弱点の検証方法（産総研）",
+          "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html"
+        }
+      ]
+    },
+    "T26": {
+      "summary": "産総研・NIMSから材料研究が4件。熱電（ZnSbの性能対コスト、酸化制御）、季節をまたぐ水素貯蔵のビル運用、フッ素フリーの電池バインダー。前の期間は0件。",
+      "points": [
+        {
+          "text": "熱電材料ZnSbを性能対コストで再評価（NIMS）",
+          "url": "https://www.nims.go.jp/press/2026/11/202611160.html"
+        }
+      ]
+    },
+    "T27": {
+      "summary": "産総研のスマートELISAが企業向け供給の開始へ。研究成果が製品供給に進む段階の記事。",
+      "points": [
+        {
+          "text": "スマートELISA、企業向け供給を開始へ（産総研）",
+          "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html"
+        }
+      ]
+    },
+    "T28": {
+      "summary": "デジタルツインを自動で組み立てる枠組み（富士通）と、被災建物の応急危険度判定を遠隔で行う実証（ソフトバンク）。",
+      "points": [
+        {
+          "text": "Digital Twin Intelligence フレームワーク（富士通）",
+          "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/02-01"
+        }
+      ]
+    },
+    "T29": {
+      "summary": "AIを使ったサイバー攻撃の分析・自動対処（AI SOCの導入）や、攻撃者視点で悪用可能な脆弱性を特定するサービス（富士通×OpenAI）など、AI×セキュリティの記事が中心。前の期間の5件からは減少。",
+      "points": [
+        {
+          "text": "攻撃者視点の脆弱性特定サービス（富士通）",
+          "url": "https://global.fujitsu/ja-jp/pr/news/2026/11/25-01"
+        }
+      ]
+    }
   },
   "new_tags": [
-    {"tag": "HDD", "themes": "T13", "reason": "NIMSの次世代HDD材料の記事が2件あるが、辞書に「HDD」単体が無く未分類になっている（T13の例示語にはある）", "example": "高温で磁化の動きを捉え、次世代HDD材料設計に新指針（NIMS）"},
-    {"tag": "データセンター", "themes": "T11", "reason": "AIデータセンターの電力最適化・排熱活用の記事が続いている。AI演算の基盤として拾うかは要判断（設備・エネルギー寄り）", "example": "AI時代のデータセンターにおける電力利用の最適化に向けた検討に関する覚書（NTTドコモビジネス）"},
-    {"tag": "物理AI計算", "themes": "T11|T13", "reason": "磁性体の波の揺らぎを使う計算（リザバー計算の可能性）。新しい計算方式として拾う候補", "example": "物質中の「波の揺らぎ」を読む単純な回路で、物理AI計算を高性能に（NIMS）"},
-    {"tag": "スピン", "themes": "T13", "reason": "「スピントロニクス」はあるが「スピン」単体は無い。基礎物性の記事まで拾い過ぎる可能性があるので要判断", "example": "電子のスピンはどう並ぶ？（理研）"},
-    {"tag": "ローカル5G", "themes": "T22", "reason": "Private 5G の評価記事が未分類。「Private 5G」「ローカル5G」を通信・ネットワーク機器に", "example": "IDC MarketScape：Japan Enterprise Private 5G Solutions でリーダーに選出（NTTドコモビジネス）"}
+    {
+      "tag": "HDD",
+      "themes": "T13",
+      "reason": "NIMSの次世代HDD材料の記事が2件あるが、辞書に「HDD」単体が無く未分類になっている（T13の例示語にはある）",
+      "example": "高温で磁化の動きを捉え、次世代HDD材料設計に新指針（NIMS）",
+      "status": "辞書に追加済み（2026-12-12 toru承認）"
+    },
+    {
+      "tag": "データセンター",
+      "themes": "T11",
+      "reason": "AIデータセンターの電力最適化・排熱活用の記事が続いている。AI演算の基盤として拾うかは要判断（設備・エネルギー寄り）",
+      "example": "AI時代のデータセンターにおける電力利用の最適化に向けた検討に関する覚書（NTTドコモビジネス）",
+      "status": "見送り（2026-12-12）"
+    },
+    {
+      "tag": "物理AI計算",
+      "themes": "T11|T13",
+      "reason": "磁性体の波の揺らぎを使う計算（リザバー計算の可能性）。新しい計算方式として拾う候補",
+      "example": "物質中の「波の揺らぎ」を読む単純な回路で、物理AI計算を高性能に（NIMS）",
+      "status": "辞書に追加済み（2026-12-12 toru承認）"
+    },
+    {
+      "tag": "スピン",
+      "themes": "T13",
+      "reason": "「スピントロニクス」はあるが「スピン」単体は無い。基礎物性の記事まで拾い過ぎる可能性があるので要判断",
+      "example": "電子のスピンはどう並ぶ？（理研）",
+      "status": "見送り（2026-12-12）"
+    },
+    {
+      "tag": "ローカル5G",
+      "themes": "T22",
+      "reason": "Private 5G の評価記事が未分類。「Private 5G」「ローカル5G」を通信・ネットワーク機器に",
+      "example": "IDC MarketScape：Japan Enterprise Private 5G Solutions でリーダーに選出（NTTドコモビジネス）",
+      "status": "辞書に追加済み（2026-12-12 toru承認）"
+    }
   ]
 }
