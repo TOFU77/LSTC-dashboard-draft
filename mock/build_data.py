@@ -55,6 +55,9 @@ data = {"themes": out_themes + [{"id": "UNC", "name": "未分類", "cols": [], "
         "cols": COLS, "cases": out_cases, "signals": out_sig, "players": pl,
         "domains": ["自動車","医療","フィジカルAI","記憶産業","防衛防災","航空宇宙","エネルギー"]}
 data["groups"] = [{"id": g["group_id"], "name": g["group_name"], "ids": g["theme_ids"].split("|")} for g in rd("master/theme_groups.csv")]
+# 段5：Claude が書いた「今月の動き」（pipeline/prep_summary.py → data/signals/summaries.json）
+SUM = os.path.join(base, "signals", "summaries.json")
+data["summary"] = json.load(open(SUM, encoding="utf-8")) if os.path.exists(SUM) else None
 data["updated"] = max([s["date"] for s in out_sig if s["date"]], default="")
 json.dump(data, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)
 print(len(out_sig), len(out_cases))

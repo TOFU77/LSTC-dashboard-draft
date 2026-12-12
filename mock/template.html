@@ -92,6 +92,9 @@ button.tog{padding:0 5px;font-size:11px;margin-right:2px}
 tr.member .rowcell .nm{font-weight:500}
 .indent{display:inline-block;width:14px;border-left:2px solid var(--line);height:12px;margin-right:4px}
 .rowcell .mt{color:var(--text-secondary);font-size:11px;line-height:1.5}
+.sumbtn{font-size:10px;border:1px solid var(--seq-5);color:var(--seq-5);background:var(--surface-1);border-radius:3px;padding:0 4px;margin-left:4px;cursor:pointer;white-space:nowrap}
+#sumAll{font-size:12px;padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:transparent;color:var(--head-text);cursor:pointer;white-space:nowrap}
+#panel .sum{background:var(--surface-2);border-left:3px solid var(--seq-5);padding:6px 8px;margin:6px 0;line-height:1.6}
 .flag{font-size:10px;border-radius:3px;padding:0 4px;margin-left:4px;white-space:nowrap}
 .flag.gap{background:var(--gap-bg)}
 .flag.nojp{background:var(--warn-bg)}
@@ -145,6 +148,7 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
   <h1>シーズ×アプリ 俯瞰ダッシュボード</h1>
   <span class="sub" id="dataNote">第1階層｜データ：資料の事例＋収集した実記事</span>
   <span class="viewsw" role="tablist" aria-label="表示の切り替え"><button data-view="all">俯瞰</button><button data-view="conn">接続済み</button></span>
+  <button id="sumAll" hidden>今月の動き</button>
 </header>
 <div class="timebar" id="timeBar">
   <div class="tb-label" id="tbLabel"></div>
@@ -317,7 +321,9 @@ function render(){
       : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
     const isUnc = ids.length===1 && ids[0]==="UNC";
     if (isUnc) { let r = `<tr class="uncrow"><td class="rowcell"><div class="nm">未分類</div><div class="mt">テーマ辞書に当たらない記事（色なし・押すと一覧）</div></td>`; cols.forEach((c,i)=>{ const n=ts_.filter(s=>s.col===c).length; r += `<td class="unc ${!vis(i)?"hidecol":""}" data-t="UNC" data-l="未分類" data-c="${esc(c)}">${n?`<span class="n">${n}</span>`:""}</td>`; }); return r + "</tr>"; }
-    let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}</div><div class="mt">${mt}</div></td>`;
+    const sumIds = ids.filter(i=>SUMM.themes && SUMM.themes[i]);
+    const sumBtn = sumIds.length ? `<button class="sumbtn" data-sum="${sumIds.join(",")}" data-l="${esc(label)}" title="Claudeによる期間の要約">今月の動き</button>` : "";
+    let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}${sumBtn}</div><div class="mt">${mt}</div></td>`;
     cols.forEach((c,i) => {
       if (open) { const n = ts_.filter(s=>s.col===c).length; r += `<td class="grpopen ${!vis(i)?"hidecol":""}">${n?`<span class="n">${n}</span>`:""}</td>`; return; }  // 展開中は見出しを下の行にだけ出す
       const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c && (!CONN || x.status.startsWith("接続")));
@@ -344,6 +350,7 @@ function render(){
   }
   const g = document.getElementById("grid"); g.innerHTML = h + "</tbody>";
   document.querySelector("main").style.setProperty("--mh", document.getElementById("mainHead").offsetHeight+"px");
+  g.querySelectorAll("button.sumbtn").forEach(b => b.onclick = e => { e.stopPropagation(); openSummary(b.dataset.sum.split(","), b.dataset.l, b); });
   g.querySelectorAll("button.tog").forEach(b => b.onclick = e => { e.stopPropagation(); S.open[b.dataset.g] = !S.open[b.dataset.g]; save(); render(); });
   g.querySelectorAll("td[data-t]").forEach(td => {
     const ids = td.dataset.t.split(","), c = td.dataset.c;
@@ -356,12 +363,39 @@ function render(){
   });
 }
 const tip = document.getElementById("tip"), panel = document.getElementById("panel");
+const SUMM = D.summary || {themes:{}};
+const TNAME = Object.fromEntries(D.themes.map(t=>[t.id,t.name]));
+function sumHtml(ids){
+  return ids.filter(i=>SUMM.themes&&SUMM.themes[i]).map(i=>{ const t=SUMM.themes[i];
+    return `<div class="sum"><b>${esc(i)} ${esc(TNAME[i]||"")}</b><br>${esc(t.summary)}${(t.points||[]).map(p=>`<div class="mt">・<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.text)}</a></div>`).join("")}</div>`; }).join("");
+}
+function sumNote(){ return SUMM.period ? `<div class="note" style="margin-top:0">${esc(SUMM.period.from)}〜${esc(SUMM.period.to)}｜${esc(SUMM.by||"Claude")}｜${esc(SUMM.generated||"")}作成</div>` : ""; }
+function showPanel(html, anchor){
+  panel.innerHTML = html; panel.classList.add("open"); document.getElementById("pClose").onclick=closePanel;
+  const m = document.querySelector("main").getBoundingClientRect(), r = anchor.getBoundingClientRect();
+  const w = panel.offsetWidth, h = panel.offsetHeight, pad = 8;
+  let x = r.right + pad; if (x + w > m.right - pad) x = r.left - w - pad; x = Math.max(m.left + pad, Math.min(x, m.right - w - pad));
+  let y = Math.max(r.top, m.top + pad); y = Math.max(m.top + pad, Math.min(y, m.bottom - h - pad));
+  if (innerWidth <= 760) { x = (innerWidth - w) / 2; y = Math.max(pad, (innerHeight - h) / 2); }
+  panel.style.left = x + "px"; panel.style.top = y + "px"; panel.scrollTop = 0;
+}
+function openSummary(ids, label, anchor){
+  showPanel(`<div class="ph"><h2>今月の動き：${esc(label)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}${sumHtml(ids)}`, anchor);
+}
+function openSummaryAll(anchor){
+  const ids = Object.keys(SUMM.themes||{}).sort();
+  const tags = (SUMM.new_tags||[]).map(t=>`<div class="it"><b>${esc(t.tag)}</b> → ${esc(t.themes)}<div class="mt">${esc(t.reason)}<br>例：${esc(t.example)}</div></div>`).join("");
+  showPanel(`<div class="ph"><h2>今月の動き</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}
+    <div class="sum">${esc(SUMM.overall||"")}</div>${sumHtml(ids)}
+    ${tags?`<h3 style="font-size:13px">辞書に足す語の候補（承認待ち）</h3>${tags}`:""}`, anchor);
+}
 function openPanel(ids, label, c, sigs, ti, anchor){
   const n = sigs.filter(s=>s.themes.some(t=>ids.includes(t))&&s.col===c).sort((a,b)=>b.date.localeCompare(a.date));
   const cc = D.cases.filter(x=>ids.includes(x.theme)&&x.col===c&&decOverlap(x.decade,ti));
   const seeds = [...new Map(ids.flatMap(i=>(D.themes.find(t=>t.id===i)||{seeds:[]}).seeds).map(u=>[u.id,u])).values()];
   panel.innerHTML = `<div class="ph"><h2>${esc(label)} × ${esc(c)}</h2><button id="pClose" aria-label="閉じる">×</button></div>
    <div class="note" style="margin-top:0">${esc(document.getElementById("tbLabel").textContent.replace("表示期間：",""))}｜第3階層（記事リスト）のモック。記事本体は保持せず、元記事へリンク。</div>
+   ${sumHtml(ids)?`<h3 style="font-size:13px">今月の動き（Claude）</h3>${sumHtml(ids)}`:""}
    ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
    <h3 style="font-size:13px">記事 ${n.length}件</h3>
    ${n.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜<a href="#" class="jump" data-org="${esc(s.org)}" title="このプレイヤーを2者比較に入れる">${esc(s.org)}</a>｜${esc(s.type)}｜${esc(s.themes.join("・"))} ${esc(s.sub)}${s.domains.length?"｜"+s.domains.map(esc).join("・"):""}</div></div>`).join("")||`<div class="mt">該当なし</div>`}
@@ -389,6 +423,7 @@ document.getElementById("menuBtn").onclick = () => setSide(!document.getElementB
 document.getElementById("sideCloseBtn").onclick = () => setSide(false);
 document.getElementById("scrim").onclick = () => setSide(false);
 document.addEventListener("keydown", e => { if (e.key === "Escape") setSide(false); });
+{ const sb=document.getElementById("sumAll"); if (D.summary) { sb.hidden=false; sb.title=`${D.summary.period.from}〜${D.summary.period.to} の要約`; sb.onclick=e=>{ e.stopPropagation(); openSummaryAll(sb); }; } }
 const bc=document.getElementById("bundleChk"); bc.checked=S.bundle; bc.onchange=()=>{S.bundle=bc.checked; save(); render();};
 document.getElementById("openAll").onclick=()=>{D.groups.forEach(g=>S.open[g.id]=true); S.bundle=true; bc.checked=true; save(); render();};
 document.getElementById("closeAll").onclick=()=>{S.open={}; save(); render();};
