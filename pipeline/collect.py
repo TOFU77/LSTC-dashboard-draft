@@ -16,7 +16,7 @@ MONTHS = {m: i+1 for i, m in enumerate(["january","february","march","april","ma
 EN_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s*(20\d{2})", re.I)
 LEAD_JUNK = [
     re.compile(r"^\s*UPDATE:\s*", re.I),
-    re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}日?\s*"),
+    re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}日?(?!\s*(から|まで|より|に|の|〜|～|-))\s*"),  # 「…日からの大雪」のような見出し本体の日付は残す
     EN_DATE and re.compile(r"^\s*" + EN_DATE.pattern + r"\s*", re.I),
 ]
 DATE_RES = [
@@ -42,7 +42,7 @@ class LinkParser(HTMLParser):
             norm = lambda b: re.sub(r"\s+", " ", " ".join(b)).strip()
             text, head = norm(self._buf), norm(self._head)
             # リンクの中に見出し要素（h1〜h5）があれば、それを見出しとする（抜粋文の混入を防ぐ）
-            self.links.append((self._a, head or text, " ".join(self._recent[-6:]) + " " + text))
+            self.links.append((self._a, head or text, text, " ".join(self._recent[-6:])))
             self._a = None
     def handle_data(self, data):
         if self._a is not None:
@@ -105,14 +105,14 @@ def collect_org(org):
         print(f"  {org['id']}: {lu}")
         html = fetch(lu, org.get("render"))
         p = LinkParser(); p.feed(html)
-        for href, text, before in p.links:
+        for href, text, full, before in p.links:
             if not href or not text: continue
             url = urljoin(lu, href)
             if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
             title = clean_title(text, strips)
             if len(title) < minlen: continue
             seen.add(url)
-            rows.append({"org": org["id"], "date": find_date(text, url, before), "title": title[:300], "url": url})
+            rows.append({"org": org["id"], "date": find_date(full, url, before), "title": title[:300], "url": url})
         time.sleep(1.5)  # 相手サイトへの負荷を抑える
     return rows
 

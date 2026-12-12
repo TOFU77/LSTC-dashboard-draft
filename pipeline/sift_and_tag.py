@@ -12,7 +12,8 @@ def hit(keyword, title):
     """英数字だけの語は単語境界で（"AI" が "maintain" に当たらないように）、日本語を含む語は部分一致で探す。"""
     k = keyword.strip()
     if re.fullmatch(r"[A-Za-z0-9 ./+-]+", k):
-        return re.search(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])", title, re.I) is not None
+        # 前後が英字でなければ当たり（複数形の s/es と、ISPSD2023 のような数字の続きは許す）
+        return re.search(r"(?<![A-Za-z])" + re.escape(k) + r"(?:s|es)?(?![A-Za-z])", title, re.I) is not None
     return k.lower() in title.lower()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
