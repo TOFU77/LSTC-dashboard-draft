@@ -281,11 +281,7 @@ function chk(group, key, label, meta){
 }
 function buildSide(){
   document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + D.players.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("");
-<<<<<<< Updated upstream
   document.getElementById("dmList").innerHTML = D.domains.map(d => `<div style="display:flex;align-items:center">${chk("dm", d, d)}<button class="dmgo" data-l2="${esc(d)}" title="この分野の過去・現在・未来（第2階層）">開く ›</button></div>`).join("") + chk("dm","(その他)","その他・未設定");
-=======
-  document.getElementById("dmList").innerHTML = D.domains.map(d => chk("dm", d, d).replace("</label>", `<button class="dmopen" data-opendom="${esc(d)}" title="この領域の過去・現在・未来（第2階層）を開く">開く</button></label>`)).join("") + chk("dm","(その他)","その他・未設定");
->>>>>>> Stashed changes
   document.getElementById("stList").innerHTML = D.themes.filter(t=>subs[t.id]).map(t =>
     `<details class="sub"><summary>${esc(t.id+" "+t.name)}</summary>${[...subs[t.id]].map(s=>chk("st", s, s)).join("")}</details>`).join("");
   const opts = `<option value="">（なし）</option>` + D.players.map(p=>`<option>${esc(p.id)}</option>`).join("");
