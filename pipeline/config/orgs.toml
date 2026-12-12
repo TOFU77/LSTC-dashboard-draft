@@ -147,3 +147,19 @@ list_urls = ["https://www.rohm.co.jp/news-detail"]
 render = "js"
 link_pattern = "news-detail\\?news-title=20\\d{2}-\\d{2}-\\d{2}_"
 exclude_title = ["人事", "役員", "決算", "配当", "株主", "業績", "出展"]
+
+[[org]]
+id = "東京エレクトロン"
+list_urls = ["https://www.tel.co.jp/news/", "https://www.tel.co.jp/news/{year}/"]
+year_url = "https://www.tel.co.jp/news/{year}/"
+link_pattern = "/news/[a-z]+/20\\d{2}/(.+-att/)?20\\d{6}_\\d+\\.(html|pdf)$"
+strip_title = ["(\\s+(トピックス|製品・サービス|IR|サステナビリティ|イベント|災害情報|お知らせ))+\\s*$", "\\s*20\\d{2}\\.\\d{2}\\.\\d{2}〜.*$"]
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "自己株式", "業績", "説明会", "組織変更", "出展", "SEMICON", "パートナーズデイ", "CDP"]
+
+[[org]]
+id = "DNP"
+list_urls = ["https://www.dnp.co.jp/news/"]
+# 年ごとの一覧が無い（直近2か月ほど）。毎月読めば漏れない
+link_pattern = "/news/detail/\\d+_\\d+\\.html$"
+strip_title = ["\\s*\\(別ウィンドウで開く\\).*$", "\\s+(ニュース|IR\\s*\\S*|お知らせ)\\s*$"]
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "自己株式", "業績", "説明会", "CDP", "出展"]
