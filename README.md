@@ -65,3 +65,8 @@ manual/              運用手順、データと設定の説明
 
 - Python 3.11 以上、`pip install -r pipeline/requirements.txt`（requests、playwright）
 - JavaScript で一覧を描くサイト（富士通・ソフトバンク・マイクロン・ルネサス・ローム）用に Playwright の Chromium
+
+---
+
+© 2026 福田徹  
+記事の見出し・リンクの著作権は各発表元に帰属します。
