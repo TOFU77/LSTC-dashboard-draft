@@ -327,8 +327,8 @@ function render(){
       : (()=>{const t=members[0]; return (acc!=null?`蓄積 ${acc}年（初出 ${esc(t.firstLabel)}）`:(t&&t.firstLabel?`初出 ${esc(t.firstLabel)}`:"")) + (seedsNow.size?`｜学統 ${seedsNow.size}単元`:"") + (barriers.length?`｜障壁: ${barriers.map(esc).join("・")}`:"");})();
     const isUnc = ids.length===1 && ids[0]==="UNC";
     if (isUnc) { let r = `<tr class="uncrow"><td class="rowcell"><div class="nm">未分類</div><div class="mt">テーマ辞書に当たらない記事（色なし・押すと一覧）</div></td>`; cols.forEach((c,i)=>{ const n=ts_.filter(s=>s.col===c).length; r += `<td class="unc ${!vis(i)?"hidecol":""}" data-t="UNC" data-l="未分類" data-c="${esc(c)}">${n?`<span class="n">${n}</span>`:""}</td>`; }); return r + "</tr>"; }
-    const sumIds = ids.filter(i=>SUMM.themes && SUMM.themes[i]);
-    const qIds = ids.filter(i=>SUMM.quiet && SUMM.quiet[i] && SUMM.quiet[i].level.startsWith("全期間"));
+    const sumIds = sumInPeriod(ti) ? ids.filter(i=>SUMM.themes && SUMM.themes[i]) : [];  // 要約の期間を含むときだけ
+    const qIds = ti.Y1 < 2024 ? [] : ids.filter(i=>SUMM.quiet && SUMM.quiet[i] && SUMM.quiet[i].level.startsWith("全期間"));  // 実記事のある期間だけ
     const sumBtn = (sumIds.length ? `<button class="sumbtn" data-sum="${sumIds.join(",")}" data-l="${esc(label)}" title="Claudeによる期間の要約">今月の動き</button>` : "")
       + (qIds.length ? `<button class="sumbtn q" data-sum="${ids.join(",")}" data-l="${esc(label)}" title="記事がほとんど無い＝注目プレイヤーの見落としの可能性">見落とし候補${ids.length>1?" "+qIds.length+"/"+ids.length:""}</button>` : "");
     let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}${sumBtn}</div><div class="mt">${mt}</div></td>`;
@@ -373,6 +373,7 @@ function render(){
 const tip = document.getElementById("tip"), panel = document.getElementById("panel");
 const SUMM = D.summary || {themes:{}};
 const TNAME = Object.fromEntries(D.themes.map(t=>[t.id,t.name]));
+function sumInPeriod(ti){ return !!(SUMM.period && ti.Y1 >= +SUMM.period.from.slice(0,4)); }
 function sumHtml(ids){
   return ids.filter(i=>SUMM.themes&&SUMM.themes[i]).map(i=>{ const t=SUMM.themes[i];
     return `<div class="sum"><b>${esc(i)} ${esc(TNAME[i]||"")}</b><br>${esc(t.summary)}${(t.points||[]).map(p=>`<div class="mt">・<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.text)}</a></div>`).join("")}</div>`; }).join("");
@@ -427,7 +428,7 @@ function openPanel(ids, label, c, sigs, ti, anchor){
   const seeds = [...new Map(ids.flatMap(i=>(D.themes.find(t=>t.id===i)||{seeds:[]}).seeds).map(u=>[u.id,u])).values()];
   panel.innerHTML = `<div class="ph"><h2>${esc(label)} × ${esc(c)}</h2><button id="pClose" aria-label="閉じる">×</button></div>
    <div class="note" style="margin-top:0">${esc(document.getElementById("tbLabel").textContent.replace("表示期間：",""))}｜第3階層（記事リスト）のモック。記事本体は保持せず、元記事へリンク。</div>
-   ${sumHtml(ids)?`<h3 style="font-size:13px">今月の動き（Claude）</h3>${sumHtml(ids)}`:""}
+   ${sumInPeriod(ti)&&sumHtml(ids)?`<h3 style="font-size:13px">今月の動き（Claude）</h3>${sumHtml(ids)}`:""}
    ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
    <h3 style="font-size:13px">記事 ${n.length}件</h3>
    ${n.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜<a href="#" class="jump" data-org="${esc(s.org)}" title="このプレイヤーを2者比較に入れる">${esc(s.org)}</a>｜${esc(s.type)}｜${esc(s.themes.join("・"))} ${esc(s.sub)}${s.domains.length?"｜"+s.domains.map(esc).join("・"):""}</div></div>`).join("")||`<div class="mt">該当なし</div>`}
