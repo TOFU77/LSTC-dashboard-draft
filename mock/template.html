@@ -122,6 +122,21 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 .grid tr.uncrow .nm{font-weight:normal}
 .grid td.grpopen{background:transparent;color:var(--text-secondary);padding-top:4px;padding-bottom:4px}
 .grid td.grpopen .n{font-size:12px}
+ #lv2 h2{font-size:15px;margin:4px 0 8px} #lv2 h3{font-size:13px;margin:12px 0 4px}
+.lv2head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.lv2head button{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+.lv2head button.on{background:var(--seq-5);color:#f3ede3;border-color:var(--seq-5)}
+.lv2cols{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:start}
+.lv2c{background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.lv2c .it{border-bottom:1px solid var(--line);padding:6px 0}
+.lv2c .it .mt,.lv2c .mt{color:var(--text-secondary);font-size:11px}
+.lv2c .sum{background:var(--surface-2);border-left:3px solid var(--seq-5);padding:6px 8px;margin:6px 0;line-height:1.6}
+.grid.mini td{height:28px} .grid.mini th{white-space:nowrap;font-size:11px} .grid.mini td.empty{cursor:default}
+.dtabs{display:none;gap:4px;margin:6px 0}
+.dtabs button{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
+.dtabs button.on{background:var(--seq-5);color:#f3ede3}
+.dmopen{font-size:10px;margin-left:6px;padding:0 5px;border:1px solid var(--seq-5);border-radius:3px;background:transparent;color:var(--seq-5);cursor:pointer}
+@media (max-width:760px){ .lv2cols{grid-template-columns:1fr} .lv2c{display:none} .lv2c.on{display:block} .dtabs{display:flex} }
 .viewsw{margin-left:auto;display:flex;gap:0;flex:none}
 .viewsw button{font-size:12px;padding:4px 10px;border:1px solid #d3ad8b;background:transparent;color:#f3ede3;cursor:pointer}
 .viewsw button:first-child{border-radius:6px 0 0 6px}.viewsw button:last-child{border-radius:0 6px 6px 0;border-left:none}
@@ -161,7 +176,7 @@ body.inl2 .timebar{display:none}
   <button id="menuBtn" aria-label="絞り込みを開く">☰ 絞り込み</button>
   <h1>シーズ×アプリ 俯瞰ダッシュボード</h1>
   <span class="sub" id="dataNote">第1階層｜データ：資料の事例＋収集した実記事</span>
-  <span class="viewsw" role="tablist" aria-label="表示の切り替え"><button data-view="all">俯瞰</button><button data-view="conn">接続済み</button></span>
+  <span class="viewsw" role="tablist" aria-label="表示の切り替え"><button data-view="all">俯瞰</button><button data-view="conn">接続済み</button><button data-view="dom">領域別</button></span>
   <button id="sumAll" hidden>今月の動き</button>
   <label class="l2sel">分野 <select id="l2Sel" aria-label="分野を選ぶ（第2階層）"></select></label>
 </header>
@@ -205,6 +220,7 @@ body.inl2 .timebar{display:none}
 </aside>
 <main>
   <div class="mainhead" id="mainHead"><div class="coltabs" id="colTabs"></div></div>
+  <section id="lv2" hidden></section>
   <table class="grid" id="grid"></table>
   <div class="legend" id="legend" style="margin-top:10px"></div>
   <p class="note">
@@ -227,7 +243,7 @@ const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, b
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const SLOTS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020","2021","2022","2023","2024","2025","2026"].map(l=>l.endsWith("s")?{l, y0:+l.slice(0,4), y1:+l.slice(0,4)+9, name:l.replace("s","年代")}:{l, y0:+l, y1:+l, name:l+"年"});
 const slotIdx = l => SLOTS.findIndex(x=>x.l===l);
-new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; });
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; if(k==="d"){ S.view="dom"; S.dom=v; } });
 const DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s"];
 const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
 const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","投資・拠点","標準化"]);
@@ -265,13 +281,18 @@ function chk(group, key, label, meta){
 }
 function buildSide(){
   document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + D.players.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("");
+<<<<<<< Updated upstream
   document.getElementById("dmList").innerHTML = D.domains.map(d => `<div style="display:flex;align-items:center">${chk("dm", d, d)}<button class="dmgo" data-l2="${esc(d)}" title="この分野の過去・現在・未来（第2階層）">開く ›</button></div>`).join("") + chk("dm","(その他)","その他・未設定");
+=======
+  document.getElementById("dmList").innerHTML = D.domains.map(d => chk("dm", d, d).replace("</label>", `<button class="dmopen" data-opendom="${esc(d)}" title="この領域の過去・現在・未来（第2階層）を開く">開く</button></label>`)).join("") + chk("dm","(その他)","その他・未設定");
+>>>>>>> Stashed changes
   document.getElementById("stList").innerHTML = D.themes.filter(t=>subs[t.id]).map(t =>
     `<details class="sub"><summary>${esc(t.id+" "+t.name)}</summary>${[...subs[t.id]].map(s=>chk("st", s, s)).join("")}</details>`).join("");
   const opts = `<option value="">（なし）</option>` + D.players.map(p=>`<option>${esc(p.id)}</option>`).join("");
   ["cmpA","cmpB"].forEach((id,i)=>{ const el=document.getElementById(id); el.innerHTML=opts; el.value = i?S.b:S.a;
     el.onchange=()=>{ S[i?"b":"a"]=el.value; save(); render(); }; });
 }
+document.addEventListener("click", e => { const b=e.target.closest("[data-opendom]"); if(!b) return; e.preventDefault(); e.stopPropagation(); openDomain(b.dataset.opendom); });
 document.addEventListener("change", e => { const g=e.target.dataset.g; if(!g || e.target.type!=="checkbox") return; S[g][e.target.dataset.k]=e.target.checked; save(); render(); });
 document.querySelectorAll("[data-all]").forEach(b => b.onclick = () => {
   const g=b.dataset.all, v=b.dataset.v==="1";
@@ -287,6 +308,12 @@ function render(){
   if (S.l2) { renderL2(); return; }
   document.body.classList.remove("inl2"); document.getElementById("dataNote").textContent = document.getElementById("dataNote").textContent.replace("第2階層","第1階層"); document.getElementById("grid").classList.remove("l2"); document.getElementById("legend").style.display="";
   const ti = timeInfo();
+  const DOMV = S.view==="dom";
+  ["grid","legend","mainHead"].forEach(id=>{ const el=document.getElementById(id); if(el) el.hidden=DOMV; });
+  document.querySelectorAll("main > p.note").forEach(el=>el.hidden=DOMV);
+  document.getElementById("lv2").hidden = !DOMV;
+  if (DOMV) { document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===S.view));
+    document.querySelector("header h1").textContent = "シーズ×アプリ 領域別（第2階層）"; renderDom(ti); return; }
   const cols = D.cols;
   const CONN = S.view==="conn";
   document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===S.view));
@@ -482,6 +509,62 @@ function openSummaryAll(anchor){
     ${quietHtml()}
     ${missHtml(Object.keys(SUMM.quiet||{}))?`<h3 style="font-size:13px">見落としの見立てと収集先の候補（Claude）</h3>${missHtml(Object.keys(SUMM.quiet).sort((a,b)=>(SUMM.quiet[a].level.startsWith("全期間")?0:1)-(SUMM.quiet[b].level.startsWith("全期間")?0:1)||a.localeCompare(b)))}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}
     ${tags?`<h3 style="font-size:13px">辞書に足す語の候補</h3>${tags}`:""}`, anchor);
+}
+// ===== 第2階層：領域（アプリ）ごとの過去・現在・未来 =====
+function openDomain(d){ S.view="dom"; S.dom=d; save(); setSide(false); render(); document.querySelector("main").scrollTop=0; }
+function renderDom(ti){
+  const d = D.domains.includes(S.dom) ? S.dom : D.domains[0];
+  const TH = Object.fromEntries(D.themes.map(t=>[t.id,t]));
+  const inT = s => { const y=+s.date.slice(0,4); return y>=ti.Y0 && y<=ti.Y1; };
+  const sig = D.signals.filter(s => s.domains.includes(d) && on(S.pl, s.org) && inT(s));
+  const byT = {}; sig.forEach(s => s.themes.forEach(t => { if (t!=="UNC") (byT[t]=byT[t]||[]).push(s); }));
+  const tids = Object.keys(byT).sort((a,b)=>byT[b].length-byT[a].length);
+  // 過去：この領域の事例 ＋ この領域で記事のある大テーマの事例（年代順）
+  const seen = new Set();
+  const past = D.cases.filter(c => on(S.pl,"資料") && (c.domain.split("/").includes(d) || (byT[c.theme]||[]).length>=2))
+    .filter(c => { const k=c.event+c.theme; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a,b)=>a.decade.localeCompare(b.decade));
+  const stc = st => st.startsWith("接続")?"c":st.startsWith("兆し")?"s":"u";
+  const pastH = past.length ? past.map(c=>`<div class="it"><b>${esc(c.decade.replace("s","年代"))}</b> <span class="chip ${stc(c.status)}">${esc(c.status)}</span>${c.domain.split("/").includes(d)?"":`<span class="flag">関連テーマ</span>`}
+      <div>${esc(c.event)}</div><div class="mt">${esc(c.theme)} ${esc((TH[c.theme]||{}).name||"")}｜${esc(c.col)}｜牽引：${esc(c.app)}｜求められたもの：${esc(c.req)}｜${esc(c.src)}</div></div>`).join("")
+    : `<div class="mt">この領域の資料の事例はまだありません。</div>`;
+  // 現在：大テーマ×列の件数、最近の記事、今月の動き
+  const cols = D.cols;
+  let tbl = `<table class="grid mini"><thead><tr><th class="rowh">大テーマ</th>${cols.map(c=>`<th title="${esc(c)}">${esc(c.replace("・システム",""))}</th>`).join("")}</tr></thead><tbody>`;
+  tids.forEach(t => { tbl += `<tr><td class="rowcell"><div class="nm">${esc(t)} ${esc(TH[t].name)}</div></td>` + cols.map(c => { const n = byT[t].filter(s=>s.col===c).length;
+      return `<td class="${n?"":"empty"}" ${n?`data-dt="${t}" data-dc="${esc(c)}"`:""} style="${n?`background:var(--${n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5"});${n>=5?"color:#f3ede3":""}`:""}">${n?`<span class="n">${n}</span>`:""}</td>`; }).join("") + `</tr>`; });
+  tbl += `</tbody></table>`;
+  const recent = sig.filter(s=>s.themes[0]!=="UNC").sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  const recH = recent.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜${esc(s.org)}｜${esc(s.type)}｜${esc(s.themes.join("・"))}｜${esc(s.col)}</div></div>`).join("");
+  const sumH = sumInPeriod(ti) ? sumHtml(tids) : "";
+  // 未来：研究だけのテーマ、上流だけのテーマ、未接続の事例、Claude の見立て
+  const UP = ["材料","製造","デバイス"], DOWN = ["モジュール・システム","サービス"];
+  const resOnly = tids.filter(t => byT[t].some(s=>RES_TYPES.has(s.type)) && !byT[t].some(s=>LINK_TYPES.has(s.type)));
+  const upOnly = tids.filter(t => byT[t].some(s=>UP.includes(s.col)) && !byT[t].some(s=>DOWN.includes(s.col)));
+  const unconn = past.filter(c => c.status.startsWith("未接続") || c.status.startsWith("兆し"));
+  const hyp = sumInPeriod(ti) ? ((SUMM.hypotheses||{})[d] || []) : [];
+  const li = (ts, why) => ts.length ? ts.map(t=>`<div class="it"><b>${esc(t)} ${esc(TH[t].name)}</b><div class="mt">${why(t)}</div></div>`).join("") : `<div class="mt">該当なし</div>`;
+  const futH = `<h3>つながりそうな組（Claude の見立て）</h3>${hyp.length ? hyp.map(h=>`<div class="sum"><b>${esc(h.pair)}</b><br>${esc(h.reason)}${(h.evidence||[]).map(e=>`<div class="mt">・<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a></div>`).join("")}</div>`).join("") + `<div class="note">${esc(SUMM.hypotheses_note||"見出しと件数から Claude が推測したもの。確かめてから使う。")}（${esc(SUMM.generated||"")}）</div>` : `<div class="mt">${sumInPeriod(ti)?"まだありません。":"表示期間が要約の期間を含むときだけ出します。"}</div>`}
+    <h3>研究だけで、つながりの記事がまだ無いテーマ</h3>${li(resOnly, t=>`研究発表・論文 ${byT[t].filter(s=>RES_TYPES.has(s.type)).length}件、共同研究・実証・製品発表 0件`)}
+    <h3>上流（材料・製造・デバイス）だけで、応用側（モジュール・サービス）がまだ無いテーマ</h3>${li(upOnly, t=>`上流 ${byT[t].length}件：${[...new Set(byT[t].map(s=>s.org))].map(esc).join("、")}`)}
+    <h3>資料の事例のうち、未接続・兆し</h3>${unconn.length ? unconn.map(c=>`<div class="it"><b>${esc(c.event)}</b> <span class="chip ${stc(c.status)}">${esc(c.status)}</span><div class="mt">${esc(c.decade.replace("s","年代"))}｜${esc(c.theme)}｜${esc(c.app)}</div></div>`).join("") : `<div class="mt">該当なし</div>`}`;
+  const tab = S.dtab || "now";
+  document.getElementById("lv2").innerHTML = `
+    <div class="lv2head"><button id="lv2Back">← 俯瞰に戻る</button><b>第2階層：領域</b>
+      ${D.domains.map(x=>`<button class="dchip ${x===d?"on":""}" data-dom="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+    <div class="note">${esc(document.getElementById("tbLabel").textContent)}｜記事 ${sig.length}件（未分類を含む）｜選択中のプレイヤーで絞り込み（左の「領域」の絞り込みは使わない）</div>
+    <div class="dtabs">${[["past","過去"],["now","現在"],["fut","未来"]].map(([k,l])=>`<button data-dtab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div>
+    <div class="lv2cols">
+      <section class="lv2c ${tab==="past"?"on":""}"><h2>過去：資料の事例</h2>${pastH}</section>
+      <section class="lv2c ${tab==="now"?"on":""}"><h2>現在：実記事</h2>${tids.length?tbl:`<div class="mt">この期間・領域の記事はありません。</div>`}
+        ${sumH?`<h3>今月の動き（Claude）</h3>${sumH}`:""}<h3>最近の記事</h3>${recH||`<div class="mt">該当なし</div>`}</section>
+      <section class="lv2c ${tab==="fut"?"on":""}"><h2>未来：つながりの候補</h2>${futH}</section>
+    </div>`;
+  document.getElementById("lv2Back").onclick = () => { S.view="all"; save(); render(); };
+  document.querySelectorAll("[data-dom]").forEach(b => b.onclick = () => openDomain(b.dataset.dom));
+  document.querySelectorAll("[data-dtab]").forEach(b => b.onclick = () => { S.dtab=b.dataset.dtab; save(); render(); });
+  document.querySelectorAll("#lv2 td[data-dt]").forEach(td => td.onclick = e => { e.stopPropagation();
+    openPanel([td.dataset.dt], `${td.dataset.dt} ${TH[td.dataset.dt].name}（${d}）`, td.dataset.dc, sig, ti, td); });
 }
 function openPanel(ids, label, c, sigs, ti, anchor){
   const n = sigs.filter(s=>s.themes.some(t=>ids.includes(t))&&s.col===c).sort((a,b)=>b.date.localeCompare(a.date));

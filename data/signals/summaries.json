@@ -316,5 +316,198 @@
         "TRONフォーラム"
       ]
     }
+  },
+  "hypotheses_note": "2024年以降の見出しと件数から Claude が推測した『つながりそうな組』。記事本文は読んでいない。確かめてから使う。",
+  "hypotheses": {
+    "自動車": [
+      {
+        "pair": "T17 パワー半導体（デバイス）× 自動車（モジュール・システム）",
+        "reason": "ミライズのSiC MOSFET論文やロームの車載48V MOSFETなどデバイス側の記事は10件あるが、共同研究・実証・製品搭載の記事が無い（研究だけ）。電動車の48V化・高電圧化に向けて、デバイスメーカーと車載システム側の協業が次に出てくる可能性がある。",
+        "evidence": [
+          {
+            "text": "車載48Vシステム向けMOSFET（ローム）",
+            "url": "https://www.rohm.co.jp/news-detail?news-title=2026-05-28_news_mosfet&defaultGroupId=false"
+          },
+          {
+            "text": "SiC MOSFET（IEDM 2025、ミライズ）",
+            "url": "https://ieeexplore.ieee.org/document/11353617"
+          }
+        ]
+      },
+      {
+        "pair": "T19 MEMS・センサ × 自動車",
+        "reason": "ミライズのジャイロ・加速度センサの論文が4件あるが、すべて論文で、量産・採用の記事が無い。自動運転の自己位置推定向けに、センサの製品化や車両側との実証が次の段階になりうる。",
+        "evidence": [
+          {
+            "text": "3軸ジャイロスコープ（ミライズ）",
+            "url": "https://ieeexplore.ieee.org/document/11111637"
+          }
+        ]
+      },
+      {
+        "pair": "T20 光電融合（光フェーズドアレイ）・T18 SPAD × 自動車 LiDAR",
+        "reason": "ミライズの光フェーズドアレイ用アンテナ論文と、ソニーの車載LiDAR向けSPADセンサーが別々に出ている。送信側（光ビーム走査）と受信側（SPAD）の組み合わせで、固体LiDARのモジュール化がつながりうる。",
+        "evidence": [
+          {
+            "text": "光フェーズドアレイ用格子アンテナ（ミライズ）",
+            "url": "https://ieeexplore.ieee.org/document/11692873"
+          },
+          {
+            "text": "車載LiDAR向け積層SPAD深度センサー（ソニー）",
+            "url": "https://www.sony-semicon.com/en/news/2025/2025061001.html"
+          }
+        ]
+      },
+      {
+        "pair": "T12 DRAM（LPDDR6）・T13 UFS × T10 車載SoC",
+        "reason": "マイクロンの車載LPDDR6、キオクシアの車載UFS 4.1はデバイス単体の発表で、応用側の記事が無い。一方、ルネサスのR-Car V4HがトヨタRAV4に採用されている。車載SoCのAI処理の増加に合わせ、メモリとSoCの組み合わせで採用事例が出る可能性。",
+        "evidence": [
+          {
+            "text": "車載グレードLPDDR6を出荷（マイクロン）",
+            "url": "https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx"
+          },
+          {
+            "text": "R-Car V4HがRAV4に採用（ルネサス）",
+            "url": "https://www.renesas.com/ja/about/newsroom/renesas-r-car-v4h-adas-soc-selected-toyota-rav4-model"
+          }
+        ]
+      }
+    ],
+    "医療": [
+      {
+        "pair": "T18 イメージセンサ（1mm角・X線）× 医療機器（モジュール・システム）",
+        "reason": "ソニーの使い捨て内視鏡向け1mm角センサーとX線CMOSセンサーは製品発表まで来ているが、機器メーカー側の採用・共同開発の記事は無い。富士フイルム（内視鏡・X線装置）との組み合わせは収集範囲内で起きうる。",
+        "evidence": [
+          {
+            "text": "使い捨て内視鏡向け1mm角イメージセンサー（ソニー）",
+            "url": "https://www.sony-semicon.com/en/news/2026/2026102201.html"
+          }
+        ]
+      },
+      {
+        "pair": "T06 2nm推論チップ × 医用画像（MRI・CT）",
+        "reason": "LSTCの5社連名で、2nm世代の推論特化チップを使う医用画像処理システムのNEDO事業が採択された（富士フイルムも同じ件を発表）。先端ロジックが医療機器に直接つながる、数少ない国プロの例。今後の試作・実証の発表を追う価値がある。",
+        "evidence": [
+          {
+            "text": "ポスト5G事業に採択（富士フイルム）",
+            "url": "https://www.fujifilm.com/jp/ja/news/list/14136"
+          },
+          {
+            "text": "5社連名のNEDO採択（LSTC）",
+            "url": "https://www.lstc.jp/assets/pdf/5社連名_d7_press_20261019.pdf"
+          }
+        ]
+      }
+    ],
+    "フィジカルAI": [
+      {
+        "pair": "T10 ロボット向けMPU・T18 AIビジョンセンサー × T24 フィジカルAI基盤",
+        "reason": "フィジカルAIの記事はモジュール・サービス側（富士通 Kozuchi Physical OS、ソフトバンク×安川電機など）に集中し、デバイス・材料の列は空。ルネサスのロボット向けMPU（RZ/T2N）やソニー×三菱電機のAIビジョンセンサーが、上流から入ってくる候補。",
+        "evidence": [
+          {
+            "text": "ロボット向けMPU RZ/T2N（ルネサス）",
+            "url": "https://www.renesas.com/ja/about/newsroom/new-rzt2n-mpu-integrates-motor-control-industrial-ethernet-and-application-processing-robots-and"
+          },
+          {
+            "text": "Kozuchi Physical OS V1.0（富士通）",
+            "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/09-01"
+          }
+        ]
+      },
+      {
+        "pair": "T17 GaN（低耐圧）× ロボットのモータ駆動",
+        "reason": "ルネサスが低耐圧GaN FETを『AIデータセンタやロボティクス向け』として発売。ロボットの関節駆動の小型化で、パワー半導体とロボット側がつながる可能性。",
+        "evidence": [
+          {
+            "text": "低耐圧GaN FETを発売（ルネサス）",
+            "url": "https://www.renesas.com/ja/about/newsroom/renesas-expands-gan-portfolio-first-low-voltage-gan-fets-ai-data-centers-and-robotics"
+          }
+        ]
+      }
+    ],
+    "記憶産業": [
+      {
+        "pair": "T13 SSD（XL-FLASH・GP2）× T11 AI演算（GPU）",
+        "reason": "キオクシアがGPU直結SSDやNVIDIAとのHBM容量拡張の実証を発表し、フラッシュがメモリ階層の上位へ入ろうとしている。AI演算側（ソフトバンク・NTTのGPU基盤）での採用記事が出れば、記憶産業とAI計算基盤が接続する。",
+        "evidence": [
+          {
+            "text": "NVIDIAとSSDでHBM容量を拡張する実証（キオクシア）",
+            "url": "https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html"
+          }
+        ]
+      },
+      {
+        "pair": "T12 DDR5／MRDIMM インタフェース × T05 メモリテスト",
+        "reason": "ルネサスのMRDIMM用チップセット（16,000MT/s）とアドバンテストの次世代DRAMテスタが、同じ高速化の流れの両側にある。高速メモリモジュールの量産立ち上げで、検査側との協業が出る可能性。",
+        "evidence": [
+          {
+            "text": "第3世代MRDIMM用チップセット（ルネサス）",
+            "url": "https://www.renesas.com/ja/about/newsroom/renesas-gen-3-mrdimm-chipset-solutions-advance-ddr5-memory-performance-16000-mts-next-gen-ai-and-hpc"
+          },
+          {
+            "text": "次世代DRAM向けテストシステムT5801（アドバンテスト）",
+            "url": "https://www.advantest.com/ja/news/2025/20250212.html"
+          }
+        ]
+      }
+    ],
+    "防衛防災": [
+      {
+        "pair": "T18 イメージセンサ（LOFIC 4K）・T26 水素蓄電 × 防災サービス",
+        "reason": "防衛防災の記事はほぼサービス列（セキュリティ・デジタルツイン）で、デバイス側はソニーの防犯カメラ向けセンサー、理研の防災向け水素蓄電くらい。災害デジタルツイン（ソフトバンク）や遠隔判定とのつながりが次の候補。",
+        "evidence": [
+          {
+            "text": "防犯カメラ向け4Kセンサー（ソニー）",
+            "url": "https://www.sony-semicon.com/en/news/2026/2026031701.html"
+          },
+          {
+            "text": "被災建物の遠隔判定の実証（ソフトバンク）",
+            "url": "https://www.softbank.jp/corp/news/press/sbkk/2026/20261111_02/"
+          }
+        ]
+      }
+    ],
+    "航空宇宙": [
+      {
+        "pair": "T11 宇宙エッジAI（GPU）・T13 宇宙用SSD × 小型衛星",
+        "reason": "富士通の衛星上GPU処理、キオクシアSSDの国際宇宙ステーション搭載、理研のキューブサット（NinjaSat）が別々に出ている。小型衛星のオンボード処理として、計算・記憶・センサの組み合わせが生まれうる。",
+        "evidence": [
+          {
+            "text": "小型衛星上の冗長GPU画像処理（富士通）",
+            "url": "https://global.fujitsu/ja-jp/pr/news/2025/11/27-01"
+          },
+          {
+            "text": "キューブサットX線衛星NinjaSat（理研）",
+            "url": "https://www.riken.jp/press/2025/20250529_2/index.html"
+          }
+        ]
+      }
+    ],
+    "エネルギー": [
+      {
+        "pair": "T17 GaN・SiC（パワー）× AIデータセンタの電源",
+        "reason": "ルネサスの650V両面冷却GaNやロームのSiCパッケージ、TP-PFCコントローラが『AIデータセンタ向け』を掲げている。ソフトバンクのGB200液冷基盤などデータセンタ側の記事と、電源デバイスの採用でつながる可能性が高い。",
+        "evidence": [
+          {
+            "text": "メガワット級AIデータセンタ向け650V GaN（ルネサス）",
+            "url": "https://www.renesas.com/ja/about/newsroom/renesas-unveils-industrys-first-650v-gan-dual-side-cooled-8x8mm-package-megawatt-scale-ai-data"
+          },
+          {
+            "text": "GB200 NVL72のAI計算基盤が稼働（ソフトバンク）",
+            "url": "https://www.softbank.jp/corp/news/press/sbkk/2025/20251225_01/"
+          }
+        ]
+      },
+      {
+        "pair": "T26 熱電・水素・電池材料（材料）× 応用システム",
+        "reason": "エネルギー変換・蓄電の記事は材料の列に23件と偏っており、モジュール・サービスは少ない。産総研の季節間水素貯蔵のビル運用のように、実証に進んだものを起点に事業側とのつながりを探す価値がある。",
+        "evidence": [
+          {
+            "text": "冬までに水素を貯めるビル運用（産総研）",
+            "url": "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html"
+          }
+        ]
+      }
+    ]
   }
 }
