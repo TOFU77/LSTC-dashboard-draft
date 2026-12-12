@@ -21,7 +21,6 @@ SUMMARY_FORMAT = """{
   "themes": {
     "T06": {"summary": "この大テーマの期間内の動き（1〜3文）", "points": [{"text": "注目記事の一言", "url": "元記事URL"}]}
   },
-  "new_tags": [{"tag": "辞書に足す語", "themes": "T06|T04", "reason": "理由", "example": "見出しの例"}],
   "hypotheses": {
     "自動車": [{"pair": "T17 パワー半導体（デバイス）× 自動車（モジュール・システム）", "reason": "つながりそうな理由（研究だけ・上流だけのテーマなどから）", "evidence": [{"text": "根拠の記事", "url": "URL"}]}]
   },
@@ -54,7 +53,9 @@ def main():
 
     out = [f"# 段5 要約の入力（{a.since}〜{a.until}）", "",
            f"採用 {sum(r['status']=='採用' for r in cur)} 件・未分類 {sum(r['status']=='未分類' for r in cur)} 件（前の期間 {prev_from}〜：採用 {sum(r['status']=='採用' for r in prev)} 件）", "",
-           "## 書いてほしいもの", "data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。", "", "```json", SUMMARY_FORMAT, "```", "",
+           "## 書いてほしいもの", "data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。",
+           "**記事の内容だけを書く。** 収集先の追加・辞書の修正・件数の増減の理由など、制作作業のメモは書かない（画面に出るため）。",
+           "辞書に足す語の候補は data/signals/new_tags.csv（tag,themes,reason,example,status）に別に書き、toru の承認を受ける。", "", "```json", SUMMARY_FORMAT, "```", "",
            "## 大テーマごとの採用記事"]
     for tid in sorted(by_t, key=lambda t: -len(by_t[t])):
         out += ["", f"### {tid} {themes.get(tid, '')}（{len(by_t[tid])}件、前の期間 {prev_n[tid]}件）"]

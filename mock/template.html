@@ -589,7 +589,7 @@ function sumHtml(ids){
 }
 function missHtml(ids){  // Claude の見立て：記事がほとんど無い理由と、収集先に足す候補の機関
   return ids.filter(i=>SUMM.quiet&&SUMM.quiet[i]).map(i=>{ const q=SUMM.quiet[i];
-    return `<div class="sum q"><b>${esc(i)} ${esc(TNAME[i]||"")}</b>｜${esc(q.level)}<br>${esc(q.note)}${q.candidates&&q.candidates.length?`<div class="mt">収集先の候補：${q.candidates.map(esc).join("、")}</div>`:""}</div>`; }).join("");
+    return `<div class="sum q"><b>${esc(i)} ${esc(TNAME[i]||"")}</b>｜${esc(q.level)}<br>${esc(q.note)}${q.candidates&&q.candidates.length?`<div class="mt">候補の機関：${q.candidates.map(esc).join("、")}</div>`:""}</div>`; }).join("");
 }
 function sumNote(){ return SUMM.period ? `<div class="note" style="margin-top:0">${esc(SUMM.period.from)}〜${esc(SUMM.period.to)}｜${esc(SUMM.by||"Claude")}｜${esc(SUMM.generated||"")}作成</div>` : ""; }
 function showPanel(html, anchor){
@@ -603,7 +603,7 @@ function showPanel(html, anchor){
 }
 function openSummary(ids, label, anchor){
   const qh = missHtml(ids);
-  showPanel(`<div class="ph"><h2>今月の動き：${esc(label)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}${sumHtml(ids)}${qh?`<h3 style="font-size:13px">見落としの見立てと収集先の候補（Claude）</h3>${qh}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}`, anchor);
+  showPanel(`<div class="ph"><h2>今月の動き：${esc(label)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}${sumHtml(ids)}${qh?`<h3 style="font-size:13px">見落としの見立てと候補の機関（Claude）</h3>${qh}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}`, anchor);
 }
 function quietHtml(){  // 期間内に記事が無かった大テーマ（機械的に集計。AIは使わない）
   if (!SUMM.period) return "";
@@ -628,7 +628,7 @@ function openSummaryAll(anchor){
   showPanel(`<div class="ph"><h2>今月の動き</h2><button id="pClose" aria-label="閉じる">×</button></div>${sumNote()}
     <div class="sum">${esc(SUMM.overall||"")}</div>${sumHtml(ids)}
     ${quietHtml()}
-    ${missHtml(Object.keys(SUMM.quiet||{}))?`<h3 style="font-size:13px">見落としの見立てと収集先の候補（Claude）</h3>${missHtml(Object.keys(SUMM.quiet).sort((a,b)=>(SUMM.quiet[a].level.startsWith("全期間")?0:1)-(SUMM.quiet[b].level.startsWith("全期間")?0:1)||a.localeCompare(b)))}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}
+    ${missHtml(Object.keys(SUMM.quiet||{}))?`<h3 style="font-size:13px">見落としの見立てと候補の機関（Claude）</h3>${missHtml(Object.keys(SUMM.quiet).sort((a,b)=>(SUMM.quiet[a].level.startsWith("全期間")?0:1)-(SUMM.quiet[b].level.startsWith("全期間")?0:1)||a.localeCompare(b)))}<div class="note">${esc(SUMM.quiet_note||"")}</div>`:""}
     ${tags?`<h3 style="font-size:13px">辞書に足す語の候補</h3>${tags}`:""}`, anchor);
 }
 // ===== 第2階層：領域（アプリ）ごとの過去・現在・未来 =====
