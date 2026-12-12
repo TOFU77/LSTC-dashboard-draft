@@ -52,3 +52,29 @@ list_urls = ["https://menlo.ai/blog"]
 link_pattern = "^https://menlo\\.ai/blog/[a-z0-9-]+$"
 strip_title = ["^[·・]?\\s*(Research|Engineering|Company|News|Robotics|Product|Announcement)\\s*"]
 exclude_title = []
+
+[[org]]
+id = "NIMS"
+list_urls = ["https://www.nims.go.jp/press/"]
+link_pattern = "/press/20\\d{2}/\\d{2}/\\d{9}\\.html"
+strip_title = ["\\s*20\\d{2}年\\d{1,2}月\\d{1,2}日\\s*$"]   # 末尾の日付を消す（副題は残す）
+exclude_title = ["人事", "役員", "受賞", "表彰"]
+
+[[org]]
+id = "理研"
+list_urls = ["https://www.riken.jp/press/"]
+link_pattern = "/press/20\\d{2}/20\\d{6}_\\d+/index\\.html"
+exclude_title = ["人事", "役員"]
+
+[[org]]
+id = "NTTドコモビジネス"
+list_urls = ["https://www.ntt.com/about-us/press-releases.html"]
+link_pattern = "/about-us/press-releases/news/article/20\\d{2}/\\d{4}(_\\d+)?\\.html"
+exclude_title = ["人事", "役員", "キャンペーン", "料金", "提供開始のお知らせ"]
+
+[[org]]
+id = "ソフトバンク"
+list_urls = ["https://www.softbank.jp/corp/news/press/sbkk/"]
+link_pattern = "/corp/news/press/sbkk/20\\d{2}/20\\d{6}_\\d+/?$"
+render = "js"
+exclude_title = ["人事", "役員", "キャンペーン", "料金", "スマートフォン", "iPhone", "PayPay", "Y!mobile", "ワイモバイル", "LINEMO", "発売"]

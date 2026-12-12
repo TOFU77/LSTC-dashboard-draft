@@ -13,8 +13,8 @@ def hit(keyword, title):
     k = keyword.strip()
     if re.fullmatch(r"[A-Za-z0-9 ./+-]+", k):
         # 前後が英字でなければ当たり（複数形の s/es と、ISPSD2023 のような数字の続きは許す）
-        # 大文字だけの短い略語（IP, AI, ADC など）は大文字小文字を区別する（"iPS" が "IP" に当たらないように）
-        flags = 0 if re.fullmatch(r"[A-Z0-9]{2,5}", k) else re.I
+        # 大文字を含む短い略語（IP, AI, SoC, GaN など）は大文字小文字を区別する（"iPS" が "IP" に、"AI SOC" が "SoC" に当たらないように）
+        flags = 0 if re.fullmatch(r"[A-Za-z0-9]{2,5}", k) and re.search(r"[A-Z]", k) else re.I
         return re.search(r"(?<![A-Za-z])" + re.escape(k) + r"(?:s|es)?(?![A-Za-z])", title, flags) is not None
     return k.lower() in title.lower()
 
