@@ -114,6 +114,8 @@ td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(-
 .grid tr.uncrow td{background:transparent;border-top:2px dashed var(--line);padding-top:4px;padding-bottom:4px;color:var(--text-secondary)}
 .grid tr.uncrow td.unc .n{font-size:12px}
 .grid tr.uncrow .nm{font-weight:normal}
+.grid td.grpopen{background:transparent;color:var(--text-secondary);padding-top:4px;padding-bottom:4px}
+.grid td.grpopen .n{font-size:12px}
 .note{color:var(--text-secondary);font-size:11px;margin-top:10px;line-height:1.6}
 @media (max-width:760px){
   #menuBtn{display:inline-block}
@@ -305,6 +307,7 @@ function render(){
     if (isUnc) { let r = `<tr class="uncrow"><td class="rowcell"><div class="nm">未分類</div><div class="mt">テーマ辞書に当たらない記事（色なし・押すと一覧）</div></td>`; cols.forEach((c,i)=>{ const n=ts_.filter(s=>s.col===c).length; r += `<td class="unc ${!vis(i)?"hidecol":""}" data-t="UNC" data-l="未分類" data-c="${esc(c)}">${n?`<span class="n">${n}</span>`:""}</td>`; }); return r + "</tr>"; }
     let r = `<tr class="${kind}"><td class="rowcell"><div class="nm">${head}${flags.join("")}</div><div class="mt">${mt}</div></td>`;
     cols.forEach((c,i) => {
+      if (open) { const n = ts_.filter(s=>s.col===c).length; r += `<td class="grpopen ${!vis(i)?"hidecol":""}">${n?`<span class="n">${n}</span>`:""}</td>`; return; }  // 展開中は見出しを下の行にだけ出す
       const cell = ts_.filter(s=>s.col===c), cc = cs.filter(x=>x.col===c);
       const na = S.a ? cell.filter(s=>s.org===S.a).length : 0, nb = S.b ? cell.filter(s=>s.org===S.b).length : 0;
       r += `<td class="${!vis(i)?"hidecol":""} ${allNosrc?"nosrc":""}" style="${cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:""}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
