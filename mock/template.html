@@ -262,7 +262,7 @@ function render(){
   document.getElementById("legend").innerHTML =
     `<span>記事件数</span>` + ["seq-1","seq-2","seq-3","seq-4","seq-5"].map((c,i)=>`<span><span class="sw" style="background:var(--${c})"></span>${["1","2","3–4","5–7","8+"][i]}</span>`).join("") +
     (S.a||S.b ? `<span><span class="sw" style="background:var(--a)"></span>A: ${esc(S.a||"-")}</span><span><span class="sw" style="background:var(--b)"></span>B: ${esc(S.b||"-")}</span>` : "") +
-    (ti.Y0 < 2024 ? `<span>※実記事は2024年以降のみ。それより前は資料の事例</span>` : "");
+    (ti.Y0 < 2024 ? `<span>※実記事は主に2024年以降（ミライズの論文のみ2020年から）。それより前は主に資料の事例</span>` : "");
   // tabs (mobile)
   const st = Math.max(0, Math.min(S.tab, cols.length-2)), vis = i => i===st || i===st+1;  // スマホは隣り合う2列を表示
   document.getElementById("colTabs").innerHTML = cols.map((c,i)=>`<button class="${vis(i)?"on":""}" data-tab="${i}">${c}</button>`).join("");
