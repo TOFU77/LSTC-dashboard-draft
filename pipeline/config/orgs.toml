@@ -295,3 +295,13 @@ list_urls = ["https://sumitomoelectric.com/jp/pr-news-articles"]
 date_after = true   # 日付（10 December 2026）は見出しの後ろにある
 link_pattern = "/jp/(press|news)/20\\d{2}/\\d{2}/[^/]+$"
 exclude_title = ["人事", "役員", "決算", "配当", "株主", "自己株式", "業績", "説明会", "年頭", "入社", "陸上", "選手", "地震", "支援について", "キャラクター", "電線の日", "視察", "自然共生", "グッドデザイン"]
+
+[[org]]
+id = "パナソニック コネクト"
+# ニュース一覧（プレスリリース＋トピックス、1ページ15件）。記事本体は news.panasonic.com、Blue Yonder の日本語発表は ja.blueyonder.com にリンクされる
+list_urls = ["https://connect.panasonic.com/jp-ja/news"]
+page_url = "https://connect.panasonic.com/jp-ja/news?page={n}"   # 2024年まで遡ると18ページ前後
+link_pattern = "^https://(news\\.panasonic\\.com/jp/(press|topics)/|ja\\.blueyonder\\.com/media/)"
+# リンク文字は「日付 区分 タグ… 見出し」の順。区分とタグを頭から消す
+strip_title = ["^(プレスリリース|トピックス|特集|お知らせ)\\s+", "^(経営・ESG|ハードウェア|ソフトウェア|インフラ|テクノロジー|製造|サプライチェーン|エンタメ|サステナビリティ|流通|物流|公共|教育|モビリティ|エンターテインメント)\\s+"]
+exclude_title = ["人事", "役員", "社長", "CEO", "決算", "配当", "株主", "IR", "セミナー", "ウェビナー", "出展", "展示会", "登壇", "イベント", "受賞", "AWARD", "ホワイト企業", "ホワイト500", "健康経営", "PRIDE", "レインボー", "寄付", "寄贈", "協賛"]
