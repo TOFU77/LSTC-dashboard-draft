@@ -367,7 +367,7 @@ function render(){
       if (ti.year && !everByTheme[t.id] && t.id!=="UNC") nosrc++;
       else if (ti.year && t.id!=="UNC" && !m.length) quiet++;  // 扱う機関はあるのに、期間内に記事が無い
     });
-    const many = members.length>1, cnt = n => many ? ` ${n}/${members.length}` : "";
+    const many = members.length>1, cnt = n => "";  // 束ねた行でも「1/3」などの分数は出さない（分かりにくいため。toru）
     const flags = [];
     if (gap && !CONN) flags.push(`<span class="flag gap">未接続候補${cnt(gap)}</span>`);
     if (nojp) flags.push(`<span class="flag nojp">国内の担い手なし${cnt(nojp)}</span>`);
