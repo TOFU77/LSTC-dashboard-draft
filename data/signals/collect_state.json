@@ -183,5 +183,40 @@
   "latest": "2026-12-07",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-13"
+ },
+ "ASML": {
+  "latest": "2026-10-14",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "AMD": {
+  "latest": "2026-12-08",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "NVIDIA": {
+  "latest": "2026-12-01",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "STMicro": {
+  "latest": "2026-12-10",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "TSMC": {
+  "latest": "2026-12-10",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "Infineon": {
+  "latest": "2026-12-10",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "imec": {
+  "latest": "2026-11-18",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
  }
 }

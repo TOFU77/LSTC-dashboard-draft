@@ -42,11 +42,11 @@ Preferred Networks,株式会社Preferred Networks,JP,https://www.preferred.jp/ja
 レゾナック,株式会社レゾナック,JP,https://www.resonac.com/jp/news/,常設,技術側,SiCエピウェハ・後工程材料（T01・T02・T08）
 住友電気工業,住友電気工業株式会社,JP,https://sumitomoelectric.com/jp/pr-news-articles,常設,技術側,GaN基板・化合物半導体・光デバイス（T01・T16・T20）
 パナソニック コネクト,パナソニック コネクト株式会社,JP,https://connect.panasonic.com/jp-ja/news,常設,応用側,フィジカルAI・現場ソリューション。Blue Yonder（子会社）の日本語発表も含む
-imec,imec（Interuniversity Microelectronics Centre）,BE,https://www.imec-int.com/en/press,常設,海外,先端プロセス・デバイス研究のコンソーシアム
-ASML,ASML Holding N.V.,NL,https://www.asml.com/en/news/press-releases,常設,海外,EUV露光装置（T03）
-Infineon,Infineon Technologies AG,DE,https://www.infineon.com/cms/en/about-infineon/press/,常設,海外,パワー・車載半導体（T17・T15）
-STMicro,STMicroelectronics N.V.,CH,https://newsroom.st.com/,常設,海外,車載・産業・MEMS・SiC（T17・T19）
-TSMC,Taiwan Semiconductor Manufacturing Company,TW,https://pr.tsmc.com/english/latest-news,常設,海外,ファウンドリ・先端パッケージ（T06・T07・T08）
-Intel,Intel Corporation,US,https://newsroom.intel.com/,常設,海外,プロセッサ・ファウンドリ（T06・T10）
-NVIDIA,NVIDIA Corporation,US,https://nvidianews.nvidia.com/,常設,海外,AI演算・GPU（T11）・フィジカルAI
-AMD,"Advanced Micro Devices, Inc.",US,https://www.amd.com/en/newsroom.html,常設,海外,プロセッサ・AI演算・FPGA（T10・T11・T14）
+imec,imec（Interuniversity Microelectronics Centre）,BE,https://www.imec-int.com/en/reading-room?type=press,常設,海外,先端プロセス・デバイス研究のコンソーシアム
+ASML,ASML Holding N.V.,NL,https://investor.asml.com/news/press-releases-and-announcements,常設,海外,EUV露光装置（T03）
+Infineon,Infineon Technologies AG,DE,https://www.infineon.com/about/press/press-releases,常設,海外,パワー・車載半導体（T17・T15）
+STMicro,STMicroelectronics N.V.,CH,https://newsroom.st.com/all-news/browse,常設,海外,車載・産業・MEMS・SiC（T17・T19）
+TSMC,Taiwan Semiconductor Manufacturing Company,TW,https://pr.tsmc.com/english/latest-news,常設,海外,ファウンドリ・先端パッケージ（T06・T07・T08）。直近9件の一覧のみ（アーカイブは年の切替がJavaScriptで、続けて読むと403のため遡り無し）
+Intel,Intel Corporation,US,https://www.intel.com/content/www/us/en/newsroom/home.html,常設,海外,プロセッサ・ファウンドリ（T06・T10）。ニュースルームが自動取得を拒否（403）するため未収集
+NVIDIA,NVIDIA Corporation,US,https://nvidianews.nvidia.com/news?c=21926,常設,海外,AI演算・GPU（T11）・フィジカルAI
+AMD,"Advanced Micro Devices, Inc.",US,https://newsroom.amd.com/news-types/news/,常設,海外,プロセッサ・AI演算・FPGA（T10・T11・T14）。一覧は2024年末以降のみ
