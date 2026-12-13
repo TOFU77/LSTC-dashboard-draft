@@ -1,0 +1,145 @@
+# 学会の収集設定（collect_conf.py）。招待講演（プレナリー・基調を含む）と Best Paper だけを拾う。一般の発表は入れない。
+# 毎年、新しい回のプログラム（PDF / HTML）が出たら [[conf.source]] を1つ足し、events に初日を足す。
+#
+# events: 回ごとの初日（date に使う）。受賞は、その論文が発表された回の初日にする
+# [[conf.source]]
+#   kind = "招待講演" | "Best Paper"
+#   url  = プログラムや受賞ページ（PDF も可）
+#   year = この資料が扱う回（受賞ページで pattern に year が無いとき・プログラムのとき）
+#   mode = "marker"（既定。(Invited) などの印の付いた講演）| "class"（HTML の class 名）| "regex"（pattern の title / year）
+#   section = mode="regex" で、年の見出し行（例 "^(20\d\d)$"）。続く項目をその年とみなす
+#   skip_title = 題に当たれば入れない
+since = "2024-01-01"
+
+[[conf]]
+id = "ISSCC"
+events = { 2024 = "2024-02-18", 2025 = "2025-02-16", 2026 = "2026-02-15" }
+
+[[conf.source]]   # プレナリー講演（年ごとの見出しの下に「題」「話者, 所属」が並ぶ）
+kind = "招待講演"
+url = "https://www.isscc.org/isscc-plenary-videos"
+mode = "regex"
+section = "^(20\\d\\d)$"
+pattern = "^(?P<title>[^\\n\"]{12,160})\\n(?=[A-Z][\\w.'-]+(?: [A-Z][\\w.'-]+){1,3}[.,] )"
+
+[[conf.source]]   # 受賞（翌年の回で表彰。「2025 Lewis Winner Award for Outstanding Paper」の次の行に題）。Forum Presenter は論文でないので除く
+kind = "Best Paper"
+url = "https://www.isscc.org/s/ISSCC2026-AwardsHandout.pdf"
+mode = "regex"
+pattern = "^(?P<year>20\\d\\d) (?!ISSCC Award for Outstanding Forum)[^\\n]*Award for [^\\n]*Paper\\s*\\n\\s*[“\"](?P<title>[^”\"]+)[”\"]"
+
+[[conf.source]]
+kind = "Best Paper"
+url = "https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf"
+mode = "regex"
+pattern = "^(?P<year>20\\d\\d) (?!ISSCC Award for Outstanding Forum)[^\\n]*Award for [^\\n]*Paper\\s*\\n\\s*[“\"](?P<title>[^”\"]+)[”\"]"
+
+[[conf]]
+id = "IEDM"
+events = { 2024 = "2024-12-07", 2025 = "2025-12-06", 2026 = "2026-12-12" }
+
+[[conf.source]]
+kind = "招待講演"
+year = 2024
+url = "https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2025
+url = "https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2026
+url = "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf"
+
+[[conf.source]]   # IEDM 自身の論文賞は Roger A. Haken Best Student Paper Award（翌年の回で表彰）
+kind = "Best Paper"
+url = "https://ieee-iedm.org/roger-a-haken-best-student-paper-award/"
+mode = "regex"
+pattern = "(?P<year>20\\d\\d)(?::| IEEE IEDM Best Student Paper Award Winner)[^“\"]{0,200}?paper entitled:?\\s*[“\"](?P<title>[^”\"]+)[”\"]"
+
+[[conf]]
+id = "VLSI"
+events = { 2024 = "2024-06-16", 2025 = "2025-06-08", 2026 = "2026-06-14" }
+
+[[conf.source]]
+kind = "招待講演"
+year = 2024
+url = "https://archive.vlsisymposium.org/24web/wp-content/uploads/2022/05/AdvanceProgram-6-14-combined.pdf"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2025
+url = "https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2026
+url = "https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf"
+marker = "\\((?:Invited|Plenary)\\)|^P\\d\\.\\d\\s*[–-]\\s*\\d{1,2}:\\d{2}\\s*(?:AM|PM)?\\s*$"   # 2026 はプレナリー2の講演に印が無い
+
+[[conf.source]]   # VLSI の論文賞は Best Student Paper Award（技術・回路の両部門）
+kind = "Best Paper"
+url = "https://www.vlsisymposium.org/best-student.html"
+mode = "regex"
+pattern = "^(?P<year>20\\d\\d)\\nRecipient:[^\\n]*\\nPaper(?: Title)?:\\s*(?P<title>[^\\n]+)"
+
+[[conf]]
+id = "SSDM"
+events = { 2024 = "2024-09-01", 2025 = "2025-09-15", 2026 = "2026-09-14" }
+
+[[conf.source]]
+kind = "招待講演"
+year = 2024
+url = "https://www.ssdm.jp/2024/invitedspeakers.html"
+mode = "class"
+class = "isTitle"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2024
+url = "https://www.ssdm.jp/2024/plenarysession.html"
+mode = "class"
+class = "plenaryTitle"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2025
+url = "https://www.ssdm.jp/2025/invitedspeakers.html"
+mode = "class"
+class = "isTitle"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2025
+url = "https://www.ssdm.jp/2025/plenarysession.html"
+mode = "class"
+class = "plenaryTitle"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2026
+url = "https://www.ssdm.jp/2026/invitedspeakers.html"
+mode = "class"
+class = "isTitle"
+
+[[conf.source]]
+kind = "招待講演"
+year = 2026
+url = "https://www.ssdm.jp/2026/plenarysession.html"
+mode = "class"
+class = "plenaryTitle"
+
+[[conf.source]]   # SSDM Paper Award の歴代（表彰年・発表年・番号・題・著者 の順）
+kind = "Best Paper"
+url = "https://www.ssdm.jp/SSDM_PaperAward_history.html"
+mode = "regex"
+pattern = "^SSDM20\\d\\d\\n\\d+(?:st|nd|rd|th)\\n(?P<year>20\\d\\d)\\n[A-Z]{1,2}-\\d+-\\d+\\n(?P<title>[^\\n]+(?:\\n[^\\n,]+(?=\\n[^\\n]*,))?)"
+
+[[conf.source]]   # 最新の SSDM Paper Award（歴代表に載る前）。year は「前回の SSDM」= 発表された回
+kind = "Best Paper"
+year = 2025
+url = "https://www.ssdm.jp/awards.html"
+mode = "regex"
+pattern = "Paper Award is awarded to the best paper presented at the last SSDM\\.\\nPresentation No\\.[^\\n]*\\n(?P<title>[^\\n]+)"

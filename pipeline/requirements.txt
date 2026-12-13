@@ -1,3 +1,5 @@
 requests
 # 富士通など JavaScript で一覧を描くサイト用（任意）: pip install playwright && playwright install chromium
 playwright
+# 学会のプログラム（PDF）から招待講演・受賞論文を拾う（collect_conf.py）
+pypdf

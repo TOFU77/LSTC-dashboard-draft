@@ -37,6 +37,7 @@ git add … && git commit && git push          # 公開ページは1〜2分で�
 ```
 pipeline/            処理（すべて Python。AIは使わない）
   collect.py           段1 収集：各機関の一覧ページから見出し・日付・URL（続きのページも。前回の最新日付で打ち切り）
+  collect_conf.py      段1 学会：ISSCC・IEDM・VLSI・SSDM の招待講演と Best Paper だけ（config/conferences.toml）
   sift_and_tag.py      段2・3 ふるい分けと大テーマの振り分け（同義語辞書）
   build_signals.py     画面用の記事表：列・記事の性格・応用領域を付ける
   extract_targets.py   記事本文から実装・量産の目標年（年と一文だけ保存）

@@ -22,8 +22,8 @@ LEAD_JUNK = [
     EN_DATE and re.compile(r"^\s*" + EN_DATE.pattern + r"\s*", re.I),
 ]
 DATE_RES = [
-    re.compile(r"(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})"),
-    re.compile(r"/(20\d{2})/(\d{2})/(\d{2})"),          # /2026/12/09
+    re.compile(r"(20\d{2})[./年-](\d{1,2})[./月-](\d{1,2})(?!\d)"),  # /2026/11/20261127 の「2026/11/20」は拾わない（JAXA）
+    re.compile(r"/(20\d{2})/(\d{2})/(\d{2})(?!\d)"),          # /2026/12/09
     re.compile(r"/(20\d{2})/(\d{2})(\d{2})(?:_\d+)?\.html"),  # /2026/1203.html（NTTドコモビジネス）
     re.compile(r"(20\d{2})(\d{2})(\d{2})"),            # 20261209
 ]
@@ -97,7 +97,7 @@ def fetch(url, render=None, more=None):
             if more:
                 more["capped"] = True; size = -1
                 for _ in range(more["max_clicks"]):
-                    html = pg.content(); btn = pg.get_by_text(more["label"], exact=True)
+                    html = pg.content(); btn = pg.get_by_text(more["label"], exact=True).locator("visible=true")  # 隠れた同名ボタン（トヨタ）を避ける
                     # ボタンが無い／floor に届いた／押しても増えない（＝一覧の終わり）なら止める
                     n = more["count"](html)
                     if not btn.count() or not more["want"](html) or n == size: more["capped"] = False; break

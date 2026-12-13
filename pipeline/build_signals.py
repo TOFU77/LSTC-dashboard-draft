@@ -41,6 +41,8 @@ def main():
     cf = tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "classify.toml"), "rb"))
     theme_cols = {r["id"]: r["main_columns"].split("/")[0] for r in csv.DictReader(open(os.path.join(ROOT, "data", "master", "big_themes.csv"), encoding="utf-8-sig"))}
     ov = load_overrides()
+    conf_fp = os.path.join(ROOT, "data", "signals", "conf_raw.csv")  # 学会：記事の性格は collect_conf.py が付けた kind（招待講演／Best Paper）
+    conf_kind = {r["url"]: r["kind"] for r in csv.DictReader(open(conf_fp, encoding="utf-8-sig"))} if os.path.exists(conf_fp) else {}
     out, n_manual, n_rule, n_off = [], 0, 0, 0
     for r in csv.DictReader(open(a.tagged, encoding="utf-8-sig")):
         if r["status"] == "除外": continue
@@ -58,7 +60,7 @@ def main():
         else:
             col = first_hit(cf["column"], t) or cf["org_column"].get(r["org"], "") or theme_cols.get(themes[0] if themes else "", "") or "サービス"
             doms = [d for d, ws in cf["domain"].items() if any(hit(w, t) for w in ws)]
-            row.update(column=col, article_type=first_hit(cf["type"], t) or "その他", domain="/".join(doms), label_source="規則")
+            row.update(column=col, article_type=conf_kind.get(r["url"]) or first_hit(cf["type"], t) or "その他", domain="/".join(doms), label_source="規則")
             n_rule += 1
         out.append(row)
     with open(a.out, "w", newline="", encoding="utf-8-sig") as f:

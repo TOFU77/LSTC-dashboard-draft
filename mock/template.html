@@ -251,7 +251,7 @@ new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const 
 const DEC = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s"];
 const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
 const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","投資・拠点","標準化"]);
-const RES_TYPES = new Set(["研究発表","論文"]);
+const RES_TYPES = new Set(["研究発表","論文","招待講演","Best Paper"]);  // 学会の招待講演・受賞論文も研究側
 const PH = {"共同研究":1,"国プロ":1,"標準化":1,"実証":2,"製品発表":3,"投資・拠点":4}, PHN = ["","共同研究","実証","製品発表","量産・拠点"];  // 接続済みダッシュボードのフェーズ
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const country = Object.fromEntries(D.players.map(p=>[p.id,p.country]));
@@ -284,11 +284,22 @@ function chk(group, key, label, meta){
   return `<label class="chk"><input type="checkbox" data-g="${group}" data-k="${esc(key)}" ${on(S[group],key)?"checked":""}> ${esc(label)}<span class="meta">${meta||""}</span></label>`;
 }
 function buildSide(){
-  document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + D.players.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("");
+  // プレイヤーは区分（技術側・応用側・コンソーシアム・学会）ごとに折りたたむ。区分ごとに全ON／全OFF
+  const SIDES = ["技術側","応用側","コンソーシアム","学会"];
+  const sides = [...SIDES.filter(x=>D.players.some(p=>p.side===x)), ...[...new Set(D.players.map(p=>p.side))].filter(x=>!SIDES.includes(x))];
+  document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + sides.map(sd => {
+    const ps = D.players.filter(p=>p.side===sd);
+    return `<details class="sub plside" open><summary>${esc(sd)} <span class="meta">${ps.length}</span></summary>`
+      + `<div class="row-btns"><button data-side="${esc(sd)}" data-v="1">全ON</button><button data-side="${esc(sd)}" data-v="0">全OFF</button></div>`
+      + ps.map(p => chk("pl", p.id, p.id, (p.mode==="一時追加"?"一時追加・":"")+p.country)).join("") + `</details>`;
+  }).join("");
+  document.querySelectorAll("[data-side]").forEach(b => b.onclick = () => {
+    const ids = new Set(D.players.filter(p=>p.side===b.dataset.side).map(p=>p.id)), v = b.dataset.v==="1";
+    document.querySelectorAll(`input[data-g="pl"]`).forEach(i=>{ if(ids.has(i.dataset.k)){ i.checked=v; S.pl[i.dataset.k]=v; } }); save(); render(); });
   document.getElementById("dmList").innerHTML = D.domains.map(d => `<div style="display:flex;align-items:center">${ICON("dom_"+d) ? chk("dm", d, d).replace(`> ${esc(d)}<span`, `> <button class="dmicon" style="margin:0 4px 0 2px" data-l2="${esc(d)}" title="${esc(d)}の過去・現在・未来（第2階層）"><img alt="${esc(d)}" src="${ICON("dom_"+d)}"></button>${esc(d)}<span`) : chk("dm", d, d)}<button class="dmgo" data-l2="${esc(d)}" title="この分野の過去・現在・未来（第2階層）">開く ›</button></div>`).join("") + chk("dm","(その他)","その他・未設定");
   document.getElementById("stList").innerHTML = D.themes.filter(t=>subs[t.id]).map(t =>
     `<details class="sub"><summary>${esc(t.id+" "+t.name)}</summary>${[...subs[t.id]].map(s=>chk("st", s, s)).join("")}</details>`).join("");
-  const opts = `<option value="">（なし）</option>` + D.players.map(p=>`<option>${esc(p.id)}</option>`).join("");
+  const opts = `<option value="">（なし）</option>` + sides.map(sd=>`<optgroup label="${esc(sd)}">`+D.players.filter(p=>p.side===sd).map(p=>`<option>${esc(p.id)}</option>`).join("")+`</optgroup>`).join("");
   ["cmpA","cmpB"].forEach((id,i)=>{ const el=document.getElementById(id); el.innerHTML=opts; el.value = i?S.b:S.a;
     el.onchange=()=>{ S[i?"b":"a"]=el.value; save(); render(); }; });
 }
