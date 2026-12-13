@@ -1,6 +1,7 @@
 """月次更新を一括で回す：収集 → ふるい分け・振り分け → 画面用の記事表 → 段5の入力 → 段5の要約（Claude）→ 画面の作り直し。
 
-使い方: python pipeline/run_all.py [--skip-collect] [--no-ai]
+使い方: python pipeline/run_all.py [--skip-collect] [--no-ai] [--no-pull]
+- 最初に GitHub の main を git pull で取り込む（未コミットの変更があるときは取り込まない）。
 - 段5（今月の動き byAI）は PC の Claude Code を claude -p で呼んで書き直す（指示は pipeline/config/summary_prompt.md）。--no-ai で飛ばす。
 最後に機関ごとの累計と今回の追加件数を出し、0件・追加なしの機関に印を付ける。
 """
@@ -19,6 +20,20 @@ def run(*args, cwd=ROOT):
 def org_counts(path):
     if not os.path.exists(path): return collections.Counter()
     return collections.Counter(r["org"] for r in csv.DictReader(open(path, encoding="utf-8-sig")))
+
+
+def git_sync():
+    """最初に GitHub の main を取り込む（Claude が GitHub 側で直した分を手元に揃える）。
+    手元に未コミットの変更があるとき・main 以外のときは何もしない（変更を消さないため）。"""
+    git = shutil.which("git")
+    if not git or not os.path.isdir(os.path.join(ROOT, ".git")): return
+    q = lambda *a: subprocess.run([git, *a], cwd=ROOT, capture_output=True, text=True)
+    branch = q("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    dirty = [l for l in q("status", "--porcelain").stdout.splitlines() if l.strip()]
+    if branch != "main" or dirty:
+        print(f"  [skip] git pull：{'main 以外のブランチ（' + branch + '）' if branch != 'main' else '未コミットの変更あり'}のため取り込みません", file=sys.stderr); return
+    r = q("pull", "--ff-only", "origin", "main")
+    print("▶ git pull：" + ((r.stdout.strip().splitlines() or ["最新"])[-1] if r.returncode == 0 else "失敗（" + r.stderr.strip()[:200] + "）"), flush=True)
 
 
 def summarize():
@@ -44,7 +59,9 @@ def summarize():
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--skip-collect", action="store_true")
     ap.add_argument("--no-ai", action="store_true", help="今月の動き（byAI）を書き直さない")
+    ap.add_argument("--no-pull", action="store_true", help="最初の git pull をしない")
     a = ap.parse_args()
+    if not a.no_pull: git_sync()
     before = org_counts(os.path.join(SIG, "raw.csv")) + org_counts(os.path.join(SIG, "conf_raw.csv"))
     if not a.skip_collect:
         run(os.path.join(ROOT, "pipeline", "collect.py"))
