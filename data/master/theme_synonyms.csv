@@ -321,3 +321,88 @@ Si-Cap,T15|T20
 AI Memory,T12
 液晶プロジェクター,
 液晶レーザープロジェクター,
+High-NA,T03
+High NA,T03
+lithography,T03
+photomask,T03
+18A,T06
+14A,T06
+A16,T06
+A14,T06
+3nm,T06
+transistor,T06
+interconnect,T06
+fab,T07
+advanced packaging,T08
+CoWoS,T08
+SoIC,T08
+interposer,T08
+Foveros,T08
+EMIB,T08
+CPU,T10
+processor,T10
+microcontroller,T10
+STM32,T10
+EPYC,T10
+Ryzen,T10
+Xeon,T10
+x86,T10
+RISC-V,T10
+accelerator,T11
+NPU,T11
+AI inference,T11
+Instinct,T11
+data center,T11
+datacenter,T11
+AI factory,T11
+AI factories,T11
+AI infrastructure,T11
+supercomputer,T11
+NVLink,T11
+Blackwell,T11
+Rubin,T11
+rack-scale,T11
+rackscale,T11
+analog,T15
+mixed-signal,T15
+amplifier,T15
+power management,T15
+wireless,T16
+silicon carbide,T17
+gallium nitride,T17
+IGBT,T17
+power semiconductor,T17
+power module,T17
+800 VDC,T17
+Time-of-Flight,T18
+ToF,T18
+photodiode,T18
+sensor,T19
+optics,T20
+telecom,T22
+networking,T22
+Ethernet,T22
+5G,T22
+6G,T22
+software-defined vehicle,T23
+robotics,T24
+humanoid robot,T24
+autonomous driving,T25
+automated driving,T25
+self-driving,T25
+robotaxi,T25
+computer vision,T25
+energy storage,T26
+solar,T26
+healthcare,T27
+drug discovery,T27
+medical,T27
+Omniverse,T28
+simulation,T28
+security,T29
+cybersecurity,T29
+post-quantum,T29
+export control,T29
+supply chain,T29
+supercomputing,T11
+AI compute,T11

@@ -305,3 +305,72 @@ link_pattern = "^https://(news\\.panasonic\\.com/jp/(press|topics)/|ja\\.blueyon
 # リンク文字は「日付 区分 タグ… 見出し」の順。区分とタグを頭から消す
 strip_title = ["^(プレスリリース|トピックス|特集|お知らせ)\\s+", "^(経営・ESG|ハードウェア|ソフトウェア|インフラ|テクノロジー|製造|サプライチェーン|エンタメ|サステナビリティ|流通|物流|公共|教育|モビリティ|エンターテインメント)\\s+"]
 exclude_title = ["人事", "役員", "社長", "CEO", "決算", "配当", "株主", "IR", "セミナー", "ウェビナー", "出展", "展示会", "登壇", "イベント", "受賞", "AWARD", "ホワイト企業", "ホワイト500", "健康経営", "PRIDE", "レインボー", "寄付", "寄贈", "協賛"]
+
+# ---- 2026-12 追加（3）海外 ----
+# 英語の一覧。除外語は決算・IR・人事・イベント告知など技術でないものを広めに入れる
+# （英字だけの短い略語 CEO・ESG などは大文字小文字を区別、それ以外は区別しない）
+# Intel はニュースルーム（newsroom.intel.com → intel.com/…/newsroom）が自動取得を拒否（403）するため未登録
+[[org]]
+id = "imec"
+# プレスリリースだけの一覧（reading room の type=press）。JavaScript の「SHOW MORE」で続きを出す
+list_urls = ["https://www.imec-int.com/en/reading-room?type=press"]
+render = "js"
+more_button = "SHOW MORE"
+max_clicks = 25
+link_pattern = "/en/press/[a-z0-9-]+$"   # 「SHOW MORE」の件数数えは相対リンクで見るため、ドメインを含めない
+strip_title = ["^Press release\\s+\\d{1,2}\\s+[A-Z][a-z]+\\s+20\\d{2}\\s*$"]   # 日付だけのリンク（同じ記事の2本目）は消して捨てる
+exclude_title = ["investor", "executive", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "webinar", "annual report", "ITF", "Future Summits"]
+
+[[org]]
+id = "ASML"
+# asml.com のプレスリリース一覧は投資家サイト（investor.asml.com）へ転送される。1ページ10件
+list_urls = ["https://investor.asml.com/news/press-releases-and-announcements"]
+page_url = "https://investor.asml.com/news/press-releases-and-announcements?page={m}"
+max_pages = 12
+link_pattern = "investor\\.asml\\.com/news-releases/news-release-details/"
+exclude_title = ["earnings", "financial results", "net sales", "net income", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board of management", "supervisory board", "appoint", "appointed", "appointment", "nominate", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "AGM", "general meeting", "share buyback", "buyback", "shareholder", "annual report", "opinion piece", "interim", "transaction", "bonds", "notes offering"]
+
+[[org]]
+id = "Infineon"
+# プレスリリースの一覧（技術ニュース /technology-news は別一覧で、ここには含めない）。
+# 一覧ページ（/about/press/press-releases）は JavaScript で描画し、中身はこの JSON（全件、約250件）から来る
+list_urls = ["https://www.infineon.com/content/ifx/en/about/press/press-releases/jcr:content/root/ifxcontainer_1087892422/insightsarticlenewsl.pagelisting.json"]
+json_fields = ["articleTitle", "articleUrl", "articlePublishFormattedDate"]
+link_pattern = "infineon\\.com/press-release/20\\d{2}/[a-z]+\\d{6}-\\d+$"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "FY", "guidance", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "management board", "supervisory board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability", "ESG", "event", "trade show", "to present at", "to participate", "to host", "share buyback", "buyback", "AGM", "annual general meeting", "shareholder", "annual report", "Startup Challenge", "convertible", "bond", "electronica", "embedded world", "PCIM"]
+
+[[org]]
+id = "STMicro"
+# ニュースルームの全記事一覧（プレスリリースと特集記事 Feature が混ざる。区分での絞り込みは URL でできない）。?pn=n で続き
+list_urls = ["https://newsroom.st.com/all-news/browse"]
+page_url = "https://newsroom.st.com/all-news/browse?pn={n}"
+max_pages = 25
+link_pattern = "newsroom\\.st\\.com/media-center/press-item\\.html/"
+strip_title = ["\\s+(Product & technology|Corporate|Manufacturing|Share Repurchase|Feature|Events?|Financial|Sustainability)\\s*$"]   # 末尾の区分
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "reappointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "to speak", "share repurchase", "share buy-back", "buyback", "AGM", "general meeting", "shareholder", "annual report", "20-F", "bonds", "notes offering", "convertible", "IFRS", "accounts"]
+
+[[org]]
+id = "TSMC"
+# 最新の一覧（直近9件）だけを毎月読む（遡りは無し）。ニュースアーカイブ（/english/news-archives）は
+# 年・ページの切り替えが JavaScript のフォームで URL では選べず、続けて読むと 403 を返すため使わない
+list_urls = ["https://pr.tsmc.com/english/latest-news"]
+link_pattern = "pr\\.tsmc\\.com/english/news/\\d+$"
+exclude_title = ["revenue", "EPS", "earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "executive", "board of directors", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "to present at", "to participate", "to host", "shareholder", "annual report", "20-F", "AGM", "bonds", "carbon"]
+
+[[org]]
+id = "NVIDIA"
+# プレスリリースだけの一覧（c=21926。ブログ記事は含まない）。1ページ10件、?page=n で続き
+list_urls = ["https://nvidianews.nvidia.com/news?c=21926"]
+page_url = "https://nvidianews.nvidia.com/news?c=21926&page={n}"
+max_pages = 45
+link_pattern = "nvidianews\\.nvidia\\.com/news/[a-z0-9-]+$"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "financial community", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "GTC", "Computex", "CES", "shareholder", "annual meeting", "stock split", "notes offering", "share repurchase"]
+
+[[org]]
+id = "AMD"
+# ニュースルームのニュース（プレスリリース）一覧。ブログ（news-blogs）は含まない。1ページ24件、?page=n で続き
+list_urls = ["https://newsroom.amd.com/news-types/news/"]
+page_url = "https://newsroom.amd.com/news-types/news/?page={n}"
+max_pages = 10
+link_pattern = "newsroom\\.amd\\.com/news/[a-z0-9-]+/?$"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "financial analyst", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "partner quotes", "shareholder", "annual meeting", "notes offering", "share repurchase"]

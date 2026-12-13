@@ -85,7 +85,7 @@ def find_date(*texts):
 def find_date_last(text):
     """直前のテキストからは、いちばん後ろ（＝リンクに最も近い）日付を取る。前の記事の日付を拾わないため。"""
     best = None
-    for r in [EN_DATE] + DATE_RES:
+    for r in [EN_DATE, EN_DATE_DMY] + DATE_RES:
         for m in r.finditer(text or ""):
             if best is None or m.start() > best.start(): best = m
     return find_date(best.group(0)) if best else ""
@@ -108,7 +108,10 @@ def fetch(url, render=None, more=None):
                     # ボタンが無い／floor に届いた／押しても増えない（＝一覧の終わり）なら止める
                     n = more["count"](html)
                     if not btn.count() or not more["want"](html) or n == size: more["capped"] = False; break
-                    size = n; btn.first.click(); pg.wait_for_timeout(2000)
+                    size = n
+                    try: btn.first.click(timeout=10000)
+                    except Exception: btn.first.evaluate("e => e.click()")  # クッキー同意の帯などに隠れて押せないとき（imec）
+                    pg.wait_for_timeout(2000)
             html = pg.content(); b.close(); return html
     import requests
     r = requests.get(url, headers={"User-Agent": UA}, timeout=30); r.raise_for_status()
@@ -160,8 +163,25 @@ def page_urls(org, floor):
             y, m = (y, m - 1) if m > 1 else (y - 1, 12)
 
 
+def collect_json(org):
+    """一覧が JSON で返る機関（Infineon）。json_fields = [見出し, URL, 日付] のキー名。全件が1回で返る前提。"""
+    import requests
+    kt, ku, kd = org["json_fields"]; pat = re.compile(org["link_pattern"]); rows, seen = [], set()
+    strips = [re.compile(s) for s in org.get("strip_title", [])]
+    for lu in org["list_urls"]:
+        print(f"  {org['id']}: {lu}")
+        items = requests.get(lu, headers={"User-Agent": UA}, timeout=30).json()
+        for it in items:
+            url = urljoin(lu, it.get(ku) or ""); title = clean_title(re.sub(r"\s+", " ", it.get(kt) or ""), strips)
+            if not pat.search(url) or url in seen or len(title) < org.get("min_title_len", 8): continue
+            seen.add(url); rows.append({"org": org["id"], "date": find_date(it.get(kd) or "", url), "title": title[:300], "url": url})
+        time.sleep(1.5)
+    return [r for r in rows if not r["date"] or r["date"] >= BACKFILL_SINCE], True
+
+
 def collect_org(org, floor):
     """一覧の先頭ページ → 続きのページ の順に読み、floor（この日付より古い記事）に届いたら打ち切る。"""
+    if org.get("json_fields"): return collect_json(org)
     seen, rows = set(), []
     more = None
     if org.get("more_button"):
