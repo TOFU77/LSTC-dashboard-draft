@@ -4,6 +4,7 @@
 # render: "js" ならブラウザ描画（Playwright）が必要
 # strip_title: 見出しの頭に付く社名・分類などを消す正規表現（日付・UPDATE: は共通処理で消す）
 # min_title_len: これより短いリンク文字は記事ではないとみなす（既定 8）
+# date_after: true なら日付をリンクの直後の文字から拾う（既定はリンクの直前）
 
 # page_url: 続きのページ。{n} にページ番号（2〜max_pages）。year_url: 年ごとの一覧。{year} に年。
 # more_button: JavaScript の「もっとみる」ボタンの文字（render="js" のとき）
@@ -269,3 +270,28 @@ id = "安川電機"
 list_urls = ["https://www.yaskawa.co.jp/newsrelease"]
 link_pattern = "/newsrelease/news/\\d+$"
 exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "ガールズデー", "子会社"]
+
+# ---- 2026-12 追加（2）----
+[[org]]
+id = "Preferred Networks"
+list_urls = ["https://www.preferred.jp/ja/news/"]
+page_url = "https://www.preferred.jp/ja/news/page/{n}"   # 1ページ10件。2024年まで遡ると十数ページ
+link_pattern = "/ja/news/pr20\\d+(_\\d+)?$"
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "採用", "インターン", "不正アクセス", "出展", "登壇", "セミナー", "ウェビナー", "イベント"]
+
+[[org]]
+id = "レゾナック"
+list_urls = ["https://www.resonac.com/jp/news/{year}"]
+year_url = "https://www.resonac.com/jp/news/{year}"
+# 年ごとの一覧は中身を返すのに状態コードが 404 のため、requests ではなくブラウザ描画で読む
+render = "js"
+link_pattern = "/jp/news/20\\d{2}/\\d{2}/\\d{2}/\\d+\\.html$"
+exclude_title = ["人事", "役員", "取締役", "決算", "配当", "株主", "自己株式", "業績", "説明会", "価格改定", "寄付", "義援金", "地震", "統合報告書", "CM", "ラジオ", "年頭", "入社式", "健康経営", "SX銘柄", "子ども", "ドリル", "ウォーキング", "出展", "事業撤退", "事業の譲渡"]
+
+[[org]]
+id = "住友電気工業"
+# プレスリリースとお知らせの一覧（2021年以降が1ページに全部載る）
+list_urls = ["https://sumitomoelectric.com/jp/pr-news-articles"]
+date_after = true   # 日付（10 December 2026）は見出しの後ろにある
+link_pattern = "/jp/(press|news)/20\\d{2}/\\d{2}/[^/]+$"
+exclude_title = ["人事", "役員", "決算", "配当", "株主", "自己株式", "業績", "説明会", "年頭", "入社", "陸上", "選手", "地震", "支援について", "キャラクター", "電線の日", "視察", "自然共生", "グッドデザイン"]
