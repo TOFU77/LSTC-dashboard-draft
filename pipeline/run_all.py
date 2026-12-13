@@ -1,9 +1,10 @@
-"""月次更新を一括で回す：収集 → ふるい分け・振り分け → 画面用の記事表 → 段5の入力 → 画面の作り直し。
+"""月次更新を一括で回す：収集 → ふるい分け・振り分け → 画面用の記事表 → 段5の入力 → 段5の要約（Claude）→ 画面の作り直し。
 
-使い方: python pipeline/run_all.py [--skip-collect]
+使い方: python pipeline/run_all.py [--skip-collect] [--no-ai]
+- 段5（今月の動き byAI）は PC の Claude Code を claude -p で呼んで書き直す（指示は pipeline/config/summary_prompt.md）。--no-ai で飛ばす。
 最後に機関ごとの累計と今回の追加件数を出し、0件・追加なしの機関に印を付ける。
 """
-import argparse, csv, collections, os, subprocess, sys
+import argparse, csv, collections, json, os, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
@@ -20,8 +21,30 @@ def org_counts(path):
     return collections.Counter(r["org"] for r in csv.DictReader(open(path, encoding="utf-8-sig")))
 
 
+def summarize():
+    """段5：PC の Claude Code を非対話（claude -p）で呼び、summary_input.md から summaries.json を書かせる。
+    claude が無い・失敗した・JSON が壊れた場合は前回の summaries.json に戻して先へ進む（画面は前回の要約のまま）。"""
+    exe = shutil.which("claude")
+    if not exe:
+        print("  [skip] claude コマンドが見つからないため、今月の動き（byAI）は前回のまま", file=sys.stderr); return
+    path = os.path.join(SIG, "summaries.json"); backup = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    prompt = open(os.path.join(ROOT, "pipeline", "config", "summary_prompt.md"), encoding="utf-8").read()
+    print("▶ claude -p（今月の動き byAI）", flush=True)
+    try:
+        r = subprocess.run([exe, "-p", "--allowedTools", "Read", "Write", "Edit", "--permission-mode", "acceptEdits"],
+                           input=prompt, text=True, encoding="utf-8", capture_output=True, cwd=ROOT, timeout=1800)
+        print("  " + (r.stdout.strip().splitlines() or [""])[-1])
+        d = json.load(open(path, encoding="utf-8"))
+        assert r.returncode == 0 and d.get("themes") and d.get("period"), "出力が不完全"
+    except Exception as e:
+        print(f"  [warn] 要約に失敗したため前回の summaries.json に戻しました：{e}", file=sys.stderr)
+        if backup is not None: open(path, "w", encoding="utf-8").write(backup)
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--skip-collect", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--skip-collect", action="store_true")
+    ap.add_argument("--no-ai", action="store_true", help="今月の動き（byAI）を書き直さない")
+    a = ap.parse_args()
     before = org_counts(os.path.join(SIG, "raw.csv")) + org_counts(os.path.join(SIG, "conf_raw.csv"))
     if not a.skip_collect:
         run(os.path.join(ROOT, "pipeline", "collect.py"))
@@ -31,6 +54,7 @@ def main():
     run(os.path.join(ROOT, "pipeline", "build_signals.py"))
     if not a.skip_collect: run(os.path.join(ROOT, "pipeline", "extract_targets.py"))  # 新しい採用記事の本文から目標年（1件1.5秒）
     run(os.path.join(ROOT, "pipeline", "prep_summary.py"))  # 段5の入力。Claude が読んで data/signals/summaries.json を書く
+    if not a.no_ai: summarize()  # 段5：今月の動き（byAI）を Claude Code で書き直す
     tmp = os.path.join(SIG, "_dashboard_data.json")
     run("build_data.py", os.path.join(ROOT, "data"), tmp, cwd=os.path.join(ROOT, "mock"))
     run("assemble.py", "template.html", tmp, "dashboard_mock.html", cwd=os.path.join(ROOT, "mock"))
@@ -45,7 +69,7 @@ def main():
         new = after[o] - before[o]
         mark = "  ← 0件：未収集か、一覧ページの形が変わった可能性" if after[o] == 0 else ("  ← 今回の追加なし（1か月以上なら確認）" if new == 0 else "")
         print(f"  {o}: 累計 {after[o]}（今回追加 {new}）{mark}")
-    print("\n次に：data/signals/summary_input.md を Claude に読ませ、data/signals/summaries.json（今月の動き）を書き直してから、もう一度 --skip-collect で画面を作り直す。")
+    if a.no_ai: print("\n今月の動き（byAI）は書き直していません。書き直すときは --skip-collect だけを付けてもう一度実行する。")
 
 
 if __name__ == "__main__":
