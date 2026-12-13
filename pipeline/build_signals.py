@@ -58,7 +58,9 @@ def main():
             if m.get("headline_summary"): row["headline"] = m["headline_summary"]
             n_manual += 1
         else:
-            col = first_hit(cf["column"], t) or cf["org_column"].get(r["org"], "") or theme_cols.get(themes[0] if themes else "", "") or "サービス"
+            tc = t
+            for w in cf.get("column_ignore", []): tc = tc.replace(unicodedata.normalize("NFKC", w), "")
+            col = first_hit(cf["column"], tc) or cf["org_column"].get(r["org"], "") or theme_cols.get(themes[0] if themes else "", "") or "サービス"
             doms = [d for d, ws in cf["domain"].items() if any(hit(w, t) for w in ws)]
             row.update(column=col, article_type=conf_kind.get(r["url"]) or first_hit(cf["type"], t) or "その他", domain="/".join(doms), label_source="規則")
             n_rule += 1
