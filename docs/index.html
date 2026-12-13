@@ -259,6 +259,8 @@ const D = {"themes": [{"id": "T01", "name": "結晶・ウェハ・基板材料",
 const KEY = "rnd-dash-mock-v3";
 const S = Object.assign({lo:11, hi:13, pl:{}, dm:{}, st:{}, a:"", b:"", tab:2, bundle:true, open:{}, view:"all", l2:""}, JSON.parse(localStorage.getItem(KEY)||"{}"));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+// 海外勢は初期状態でOFF（一度でも切り替えた人の選択はそのまま。toru 2026-12-13）
+(D.players||[]).forEach(p => { if (p.side==="海外" && !(p.id in S.pl)) S.pl[p.id] = false; });
 const SLOTS = ["1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020","2021","2022","2023","2024","2025","2026"].map(l=>l.endsWith("s")?{l, y0:+l.slice(0,4), y1:+l.slice(0,4)+9, name:l.replace("s","年代")}:{l, y0:+l, y1:+l, name:l+"年"});
 const slotIdx = l => SLOTS.findIndex(x=>x.l===l);
 new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{ if(k==="t"){ const [a,b]=v.split("-"); if(a==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else { const i=slotIdx(a), j=slotIdx(b||a); if(i>=0){S.lo=i; S.hi=j>=0?j:i;} } } if(k==="a") S.a=v; if(k==="b") S.b=v; if(k==="d"){ S.l2=v; S.l2t=null; } if(k==="tech"){ const ids=v.split(","); S.l2t={ids, label: ids.map(i=>{ const t=D.themes.find(x=>x.id===i); return t?`${i} ${t.name}`:i; }).join("・")}; S.l2=""; } });
