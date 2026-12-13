@@ -30,7 +30,7 @@ for c in cases:
     ids = syn.get(c["theme"], [])
     for col in c["column"].split("/"):
         for i in ids:
-            out_cases.append({"theme": i, "col": col, "decade": c["decade"], "app": c["driving_application"],
+            out_cases.append({"id": c.get("case_id", ""), "theme": i, "col": col, "decade": c["decade"], "app": c["driving_application"],
                 "domain": c["domain"], "req": c["requirement"], "event": c["event"], "status": c["status"], "src": c["source"]})
 # 実装の目標年：見出しに書かれた将来の年（例「2027年の量産」）。無ければ data/master/targets.csv の推定ルール
 TGT_RE = re.compile(r"(?<!\d)(20[2-4]\d)\s*(?:年度|年)(?!\d*月期)(?!\s*\d+月\d+日)|(?:FY|by|in|toward|until)\s?(20[2-4]\d)", re.I)
@@ -78,6 +78,9 @@ import base64 as _b64, glob as _glob
 _IC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icons")
 data["icons"] = {os.path.basename(f)[:-4]: "data:image/png;base64," + _b64.b64encode(open(f, "rb").read()).decode()
                  for f in sorted(_glob.glob(os.path.join(_IC, "*.png")))}
+# 資料の事例の根拠段落（pipeline/extract_case_texts.py）。URL の無い事例だけ、本文の段落を持つ
+CT = os.path.join(base, "initial", "case_texts.json")
+data["caseTexts"] = json.load(open(CT, encoding="utf-8")) if os.path.exists(CT) else {}
 data["groups"] = [{"id": g["group_id"], "name": g["group_name"], "ids": g["theme_ids"].split("|")} for g in rd("master/theme_groups.csv")]
 # 段5：Claude が書いた「今月の動き」（pipeline/prep_summary.py → data/signals/summaries.json）
 SUM = os.path.join(base, "signals", "summaries.json")
