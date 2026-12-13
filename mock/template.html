@@ -108,6 +108,15 @@ tr.member .rowcell .nm{font-weight:500}
 .cmp i.a{background:var(--a)} .cmp i.b{background:var(--b)}
 td.nosrc{background:repeating-linear-gradient(45deg,var(--surface-1) 0 4px,var(--seq-0) 4px 8px)}
 #tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:280px;z-index:20}
+#casePop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+#casePop.open{display:flex}
+#casePop .box{width:640px;max-width:100%;max-height:min(80vh,720px);overflow:auto;background:var(--surface-2);border:2px solid var(--accent);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.4);padding:12px 16px}
+#casePop .ph{position:sticky;top:-12px;background:var(--surface-2);margin:-12px -16px 6px;padding:10px 16px 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+#casePop .box h2{font-size:15px;margin:0;flex:1}
+#casePop .mt{color:var(--text-secondary);font-size:11px}
+#casePop .para{line-height:1.85;margin:10px 0;font-size:13.5px}
+#casePop .where{font-size:11px;opacity:.75;margin-top:-4px}
+a.casepop{color:var(--text-primary);font-weight:600;text-decoration:underline dotted}
 #panel{position:fixed;width:380px;max-width:92vw;max-height:min(420px,60vh);background:var(--surface-2);border:2px solid var(--accent);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);overflow:auto;padding:10px 12px;z-index:30;display:none}
 #panel.open{display:block}
 #panel .ph{position:sticky;top:-10px;background:var(--surface-2);margin:-10px -12px 6px;padding:8px 12px 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
@@ -243,6 +252,7 @@ body.inl2 .timebar{display:none}
 </div>
 <div id="tip"></div>
 <div id="panel" role="dialog" aria-label="記事リスト"></div>
+<div id="casePop" role="dialog" aria-modal="true" aria-label="資料の本文"><div class="box"></div></div>
 </div>
 <script>
 const D = __DATA__;
@@ -258,6 +268,23 @@ const LINK_TYPES = new Set(["共同研究","実証","製品発表","国プロ","
 const RES_TYPES = new Set(["研究発表","論文","招待講演","Best Paper"]);  // 学会の招待講演・受賞論文も研究側
 const PH = {"共同研究":1,"国プロ":1,"標準化":1,"実証":2,"製品発表":3,"投資・拠点":4}, PHN = ["","共同研究","実証","製品発表","量産・拠点"];  // 接続済みダッシュボードのフェーズ
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 資料の事例：URL が無いので、出来事の名前から資料の該当段落をポップアップで開く
+const CT = D.caseTexts || {};
+const caseTitle = x => CT[x.id] ? `<a href="#" class="casepop" data-case="${esc(x.id)}" title="資料の該当段落を読む">${esc(x.event)}</a>` : `<b>${esc(x.event)}</b>`;
+function openCasePop(id){
+  const t = CT[id], c = D.cases.find(x=>x.id===id); if (!t || !c) return;
+  const pop = document.getElementById("casePop");
+  pop.querySelector(".box").innerHTML = `<div class="ph"><h2>${esc(c.event)}（${esc(c.status)}）</h2><button id="cpClose" aria-label="閉じる">×</button></div>
+    <div class="mt">${esc(c.decade)}｜牽引：${esc(c.app)}｜求められたもの：${esc(c.req)}</div>
+    ${t.paras.map(p=>`<p class="para">${esc(p.text)}</p><div class="where">― ${esc(t.doc)}${p.sec&&!p.sec.startsWith("序")?" "+esc(p.sec):""}${p.page?" p."+esc(p.page):""}</div>`).join("")}
+    <div class="note">資料（${esc(t.source)}）から、この事例の根拠となる段落を抜き出したものです。</div>`;
+  pop.classList.add("open"); pop.querySelector(".box").scrollTop = 0;
+  document.getElementById("cpClose").onclick = closeCasePop;
+}
+function closeCasePop(){ document.getElementById("casePop").classList.remove("open"); }
+document.addEventListener("click", e => { const a=e.target.closest("a.casepop"); if(!a) return; e.preventDefault(); e.stopPropagation(); openCasePop(a.dataset.case); }, true);
+document.getElementById("casePop").addEventListener("click", e => { e.stopPropagation(); if (e.target.id==="casePop") closeCasePop(); });
+window.addEventListener("keydown", e => { if (e.key==="Escape" && document.getElementById("casePop").classList.contains("open")) { closeCasePop(); e.stopPropagation(); } }, true);
 const country = Object.fromEntries(D.players.map(p=>[p.id,p.country]));
 // subtags
 const subs = {};
@@ -475,7 +502,7 @@ function renderL2(){
   g.querySelectorAll("td[data-l2t]").forEach(td => td.onclick = e => { e.stopPropagation();
     const tid=td.dataset.l2t, k=td.dataset.l2k, it=cellItems(tid,k), col=L2COLS.find(c=>c.k===k).name;
     if (!it.length) return;
-    const body = k==="past" ? it.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.decade)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join("")
+    const body = k==="past" ? it.map(x=>`<div class="it">${caseTitle(x)}（${esc(x.status)}）<div class="mt">${esc(x.decade)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join("")
       : it.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="it"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="mt">${esc(x.date)}｜${esc(x.org)}｜${esc(x.type)}｜${esc(x.col)}${x.target?`｜目標 ${x.target}年（${esc(x.targetSrc)}${x.targetBasis?"："+esc(x.targetBasis):""}）`:""}</div></div>`).join("");
     showPanel(`<div class="ph"><h2>${esc(dom)}｜${esc(tid)} ${esc(TNAME[tid]||"")} × ${esc(col)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${k.startsWith("t")?`<div class="note" style="margin-top:0">この年を実装・量産の目標とする記事。「見出し」は見出しに書かれた年、「本文」は記事本文の一文から拾った年（下に抜粋）、「推定」は data/master/targets.csv のルールによる推定（例：Rapidusの2nmは2027年量産の公表目標）。</div>`:""}${body}`, td);
   });
@@ -565,7 +592,7 @@ function renderL2T(){
   g.querySelectorAll("td[data-l2r]").forEach(td => td.onclick = e => { e.stopPropagation();
     const dom=td.dataset.l2r, k=td.dataset.l2k, it=items(dom,k), col=L2COLS.find(c=>c.k===k).name;
     if (!it.length) return;
-    const body = k==="past" ? it.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.decade)}｜${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join("")
+    const body = k==="past" ? it.map(x=>`<div class="it">${caseTitle(x)}（${esc(x.status)}）<div class="mt">${esc(x.decade)}｜${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join("")
       : it.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="it"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="mt">${esc(x.date)}｜${esc(x.org)}｜${esc(x.type)}｜${esc(x.themes.join("・"))}｜${esc(x.col)}${x.target?`｜目標 ${x.target}年（${esc(x.targetSrc)}${x.targetBasis?"："+esc(x.targetBasis):""}）`:""}</div></div>`).join("");
     showPanel(`<div class="ph"><h2>${esc(label)}｜${esc(dom)} × ${esc(col)}</h2><button id="pClose" aria-label="閉じる">×</button></div>${body}`, td);
   });
@@ -666,7 +693,7 @@ function openPanel(ids, label, c, sigs, ti, anchor){
   panel.innerHTML = `<div class="ph"><h2>${esc(label)} × ${esc(c)}</h2><button id="pClose" aria-label="閉じる">×</button></div>
    <div class="note" style="margin-top:0">${esc(document.getElementById("tbLabel").textContent.replace("表示期間：",""))}｜記事の見出しから元記事が開きます。</div>
    ${sumInPeriod(ti)&&sumHtml(ids)?`<h3 style="font-size:13px">今月の動き（byAI）</h3>${sumHtml(ids)}`:""}
-   ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it"><b>${esc(x.event)}</b>（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
+   ${cc.length?`<h3 style="font-size:13px">資料の事例</h3>`+cc.map(x=>`<div class="it">${caseTitle(x)}（${esc(x.status)}）<div class="mt">${esc(x.theme)}｜牽引：${esc(x.app)}｜求められたもの：${esc(x.req)}｜${esc(x.src)}</div></div>`).join(""):""}
    <h3 style="font-size:13px">記事 ${n.length}件</h3>
    ${n.map(s=>`<div class="it"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><div class="mt">${esc(s.date)}｜<a href="#" class="jump" data-org="${esc(s.org)}" title="このプレイヤーを2者比較に入れる">${esc(s.org)}</a>｜${esc(s.type)}｜${esc(s.themes.join("・"))} ${esc(s.sub)}${s.domains.length?"｜"+s.domains.map(esc).join("・"):""}</div></div>`).join("")||`<div class="mt">該当なし</div>`}
    ${seeds.length?`<h3 style="font-size:13px">貢献研究室（学統の地図より）</h3>`+seeds.map(u=>`<div class="it">${esc(u.lineage||"―")}<div class="mt">${esc(u.unit)}｜<a href="#" class="jump" data-time="${esc(u.decade)}">${esc(u.decade.replace("s","年代"))}へ移動</a></div></div>`).join(""):""}`;
