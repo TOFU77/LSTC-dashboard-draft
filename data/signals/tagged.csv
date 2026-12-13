@@ -58,7 +58,7 @@ AMD,2026-12-07,AMD Acquires Robotec.ai to Advance Physical AI and Robotics Simul
 三菱電機,2026-12-04,「S帯200W GaN増幅器」「L／S帯20W GaN増幅器」サンプル提供開始,https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/,2026-12-13,採用,GaN,T17
 レーザーテック,2026-12-04,SEMICON JAPAN 2026出展のお知らせ,https://www.lasertec.co.jp/news/2026/20261204_3951.html,2026-12-13,除外,,
 レーザーテック,2026-12-04,TSMC社より2026 TSMC Excellent Performance Awardを受賞,https://www.lasertec.co.jp/news/2026/20261204_3949.html,2026-12-13,未分類,,
-キオクシア,2026-12-04,高精度な視覚認識と高い説明可能性を両立する「視野特化型視覚AIモデル技術」を開発,https://www.kioxia.com/ja-jp/about/news/2026/20261204-1.html,2026-12-12,未分類,,
+キオクシア,2026-12-04,高精度な視覚認識と高い説明可能性を両立する「視野特化型視覚AIモデル技術」を開発,https://www.kioxia.com/ja-jp/about/news/2026/20261204-1.html,2026-12-12,採用,視覚AI,T25
 TSMC,2026-12-04,TSMC Celebrates Continued U.S. Expansion,https://pr.tsmc.com/english/news/3358,2026-12-13,未分類,,
 AMD,2026-12-04,AMD and TSMC: Building the Future of Advanced Computing in America,https://newsroom.amd.com/news/amd-tsmc-build-future-advanced-computing-america/,2026-12-13,未分類,,
 富士通,2026-12-03,富士通、ガートナー社の2026年11月の「Gartner® Emerging Market Quadrant for Physical AI Services - Established Vendors」レポートでMarket Shapersの１社として評価,https://global.fujitsu/ja-jp/pr/news/2026/12/03-01,2026-12-12,採用,Physical AI,T24
@@ -74,7 +74,7 @@ AMD,2026-12-04,AMD and TSMC: Building the Future of Advanced Computing in Americ
 SUMCO,2026-12-03,CDP水セキュリティ・気候変動 最高評価の「Aリスト企業」に選定,https://ssl4.eir-parts.net/doc/3436/ir_material3/291524/00.pdf,2026-12-13,除外,,
 STMicro,2026-12-03,STMicroelectronics to expand silicon-photonics design and development capabilities with the acquisition of PICadvanced,https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html,2026-12-13,採用,photonic,T20
 NTTドコモビジネス,2026-12-03,NTTドコモビジネス、タニウム社の2026年「Global Partner Award」で日本市場の成長への貢献が評価され「Japan Growth Partner of the Year」を受賞,https://www.ntt.com/about-us/press-releases/news/article/2026/1203.html,2026-12-12,未分類,,
-NIMS,2026-12-03,データ駆動型材料研究で次世代HDD材料を効率探索 — 研究データ基盤「RDE」と材料探索ソフトウェア「NIMO」の連携 —,https://www.nims.go.jp/press/2026/12/202612030.html,2026-12-12,未分類,,
+NIMS,2026-12-03,データ駆動型材料研究で次世代HDD材料を効率探索 — 研究データ基盤「RDE」と材料探索ソフトウェア「NIMO」の連携 —,https://www.nims.go.jp/press/2026/12/202612030.html,2026-12-12,採用,材料探索,T28
 JAXA,2026-12-03,JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始,https://www.jaxa.jp/press/2026/12/20261203-1_j.html,2026-12-13,未分類,,
 DNP,2026-12-03,2027年3月期第3四半期 決算発表日は2月12日です。,https://www.dnp.co.jp/news/detail/20178848_1587.html,2026-12-12,除外,,
 DNP,2026-12-03,CDPの「気候変動」と「水セキュリティ」の2つの分野で最高評価「Aリスト」に認定,https://www.dnp.co.jp/news/detail/20178835_1587.html,2026-12-12,除外,,
@@ -130,7 +130,7 @@ DNP,2026-12-01,多様な人材の力を活かす組織づくりに向けて経�
 テルモ,2026-11-30,テルモ、呼吸数も測定できるパルスオキシメータ「ファインパルス RR」を発売 血中酸素飽和度・脈拍数・呼吸数の測定から電子カルテへの記録までをサポート,https://www.terumo.co.jp/newsrelease/detail/20261130/11706,2026-12-13,採用,パルスオキシメータ,T27|T19
 キオクシア,2026-11-30,当社技術者が2026年度「JWEF女性技術者に贈る奨励賞」を受賞,https://www.kioxia.com/ja-jp/about/news/2026/20261130-1.html,2026-12-12,除外,,
 STMicro,2026-11-30,STMicroelectronics Announces Status of Common Share Repurchase Program,https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-announces-status-of-common-share-repurchase-program-c3428.html,2026-12-13,除外,,
-Preferred Networks,2026-11-30,PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業,https://www.preferred.jp/ja/news/pr20261130,2026-12-13,未分類,,
+Preferred Networks,2026-11-30,PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業,https://www.preferred.jp/ja/news/pr20261130,2026-12-13,採用,核融合,T26
 NVIDIA,2026-11-30,NVIDIA and Partners Power Israel’s AI Infrastructure Buildout,https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout,2026-12-13,採用,AI infrastructure,T11
 NVIDIA,2026-11-30,NVIDIA Announces Expanded National Security and Export Controls Compliance Programs,https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs,2026-12-13,採用,export control|security,T29
 NIMS,2026-11-30,高温で磁化の動きを捉え、次世代HDD材料設計に新指針 — ネオジム添加で磁化の動き方を制御、書き込み信頼性の向上に期待 —,https://www.nims.go.jp/press/2026/11/202611300.html,2026-12-12,未分類,,
@@ -209,7 +209,7 @@ AMD,2026-11-19,AMD and Unsloth Bring NPU Support to 100+ Agentic AI Applications
 三菱電機,2026-11-18,令和8年 秋の「黄綬褒章」を受章,https://www.mitsubishielectric.co.jp/ja/pr/2026/1118_ei/,2026-12-13,除外,,
 ソフトバンク,2026-11-18,スマホで撮影したバスケの試合映像をAIで解析する技術を実証～ハイライト動画やスタッツの自動生成を通して、競技環境の向上と次世代育成を推進～,https://www.softbank.jp/corp/news/press/sbkk/2026/20261118_01/,2026-12-12,未分類,,
 imec,2026-11-18,"Opening of imec Finland, Espoo R&D center",https://www.imec-int.com/en/press/imec-finland-espoo-rd-center-opens-accelerate-integrated-photonics-and-optical-system,2026-12-13,未分類,,
-Preferred Networks,2026-11-18,PFN、MangoBoostとAI推論基盤の高速化に向け基本合意,https://www.preferred.jp/ja/news/pr2026117,2026-12-13,未分類,,
+Preferred Networks,2026-11-18,PFN、MangoBoostとAI推論基盤の高速化に向け基本合意,https://www.preferred.jp/ja/news/pr2026117,2026-12-13,採用,AI推論,T11
 NTTドコモビジネス,2026-11-18,令和8年熊本地震の復旧・復興支援として総額2.5億円を寄付,https://www.ntt.com/about-us/press-releases/news/article/2026/1118.html,2026-12-12,未分類,,
 産総研,2026-11-17,溶液を塗って作れる「分子の磁石」を開発,https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261117/pr20261117.html,2026-12-12,未分類,,
 理研,2026-11-17,溶液を塗って作れる「分子の磁石」を開発,https://www.riken.jp/press/2026/20261117_1/index.html,2026-12-12,未分類,,
@@ -234,7 +234,7 @@ AMD,2026-11-17,AMD Completes Acquisition of Taalas to Advance AI Inference Innov
 ソフトバンク,2026-11-16,5～18歳のお客さまとその家族がお得になる「ワイモバ親子割」を提供開始～「PayPayカード ゴールド」でお支払いの場合、「おうち割 光セット（A）」との併用で、毎月30GBが月額780円（税込み858円）で1年間利用可能～,https://www.softbank.jp/corp/news/press/sbkk/2026/20261116_01/,2026-12-12,除外,,
 imec,2026-11-16,Imec sets up R&D activities in Hokkaido,https://www.imec-int.com/en/press/imec-sets-rd-activities-hokkaido-strengthen-japans-next-generation-semiconductor-and,2026-12-13,未分類,,
 STMicro,2026-11-16,STMicroelectronics Announces Status of Common Share Repurchase Program,https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-announces-status-of-common-share-repurchase-program-c3425.html,2026-12-13,除外,,
-Preferred Networks,2026-11-16,PFNとSEMIFIVE、AI推論向け次世代半導体 MN-Core L2000シリーズ の開発で協業,https://www.preferred.jp/ja/news/pr20261116,2026-12-13,未分類,,
+Preferred Networks,2026-11-16,PFNとSEMIFIVE、AI推論向け次世代半導体 MN-Core L2000シリーズ の開発で協業,https://www.preferred.jp/ja/news/pr20261116,2026-12-13,採用,MN-Core|AI推論,T11|T10
 NVIDIA,2026-11-16,"NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing",https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing,2026-12-13,採用,accelerator|quantum,T11|T21
 NVIDIA,2026-11-16,NVIDIA Expands Vera CPU Platform to Accelerate Scientific Discovery,https://nvidianews.nvidia.com/news/nvidia-expands-vera-cpu-platform-to-accelerate-scientific-discovery,2026-12-13,採用,CPU,T10
 NVIDIA,2026-11-16,NVIDIA Introduces Nemotron for Science to Accelerate Discoveries With Agents,https://nvidianews.nvidia.com/news/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents,2026-12-13,未分類,,
@@ -675,7 +675,7 @@ AMD,2026-09-21,Media Alert: AMD to Showcase Physical AI and Robotics Innovation 
 富士通,2026-09-18,社用車のEV導入の意思決定を支援するサービスを開発,https://global.fujitsu/ja-jp/pr/news/2026/09/18-01,2026-12-12,未分類,,
 レゾナック,2026-09-18,米国ハードテック領域特化ベンチャーキャピタル「Matter Venture Partners Fund II」に出資 ～Matter VPとの連携を通じて最先端のトレンドを把握し、研究開発・新規事業機会創出に生かす～,https://www.resonac.com/jp/news/2026/09/18/4047.html,2026-12-13,未分類,,
 パナソニック コネクト,2026-09-18,パナソニック コネクト、成田国際空港に共同キオスクを177台納入,https://news.panasonic.com/jp/press/jn260918-2,2026-12-13,未分類,,
-Preferred Networks,2026-09-18,PFNとPFCI、独自開発AI半導体MN-Core 2による高速な計算資源を材料探索用シミュレーターMatlantis向けに年内に提供開始,https://www.preferred.jp/ja/news/pr20260918,2026-12-13,未分類,,
+Preferred Networks,2026-09-18,PFNとPFCI、独自開発AI半導体MN-Core 2による高速な計算資源を材料探索用シミュレーターMatlantis向けに年内に提供開始,https://www.preferred.jp/ja/news/pr20260918,2026-12-13,採用,MN-Core|材料探索,T11|T10|T28
 NTTドコモビジネス,2026-09-18,分散DCにおけるAIの分散処理やワークロードシフトによりAI処理と電力の最適化の社会実装をめざす「ワット・ビット連携」の実証を開始,https://www.ntt.com/about-us/press-releases/news/article/2026/0918.html,2026-12-12,未分類,,
 JSR,2026-09-18,JSR、IBMとの共同研究成果がNature Computational Scienceに採択,https://www.jsr.co.jp/news/2026/20260918.html,2026-12-13,未分類,,
 理研,2026-09-17,ゲノムの構造と動きをコンピュータ上に再現,https://www.riken.jp/press/2026/20260917_2/index.html,2026-12-12,未分類,,
@@ -714,7 +714,7 @@ NTTドコモビジネス,2026-09-15,IPA「サイバーセキュリティお助�
 NTTドコモビジネス,2026-09-15,NTTドコモビジネス、早稲田大学競走部駅伝部門の共創パートナーに,https://www.ntt.com/about-us/press-releases/news/article/2026/0915.html,2026-12-12,未分類,,
 理研,2026-09-14,酵母が放出するグルタチオンが微生物の相互作用を支える,https://www.riken.jp/press/2026/20260914_2/index.html,2026-12-12,未分類,,
 理研,2026-09-14,見た目はそっくりでも細胞への侵入経路は違う,https://www.riken.jp/press/2026/20260914_1/index.html,2026-12-12,未分類,,
-富士通,2026-09-14,世界トップレベルのAI推論性能を実現する国産次世代CPU「FUJITSU-MONAKA」とソブリンAI基盤を実現する国産サーバ「Fujitsu MONAKA Server」販売開始について,https://global.fujitsu/ja-jp/pr/news/2026/09/14-02,2026-12-12,採用,CPU,T10
+富士通,2026-09-14,世界トップレベルのAI推論性能を実現する国産次世代CPU「FUJITSU-MONAKA」とソブリンAI基盤を実現する国産サーバ「Fujitsu MONAKA Server」販売開始について,https://global.fujitsu/ja-jp/pr/news/2026/09/14-02,2026-12-12,採用,AI推論|CPU,T11|T10
 富士通,2026-09-14,ソニー銀行と富士通、勘定系システムの実開発に生成AIを本格適用,https://global.fujitsu/ja-jp/pr/news/2026/09/14-01,2026-12-12,未分類,,
 住友電気工業,2026-09-14,最大100拠点の系統用蓄電所を一元管理 エネルギーマネジメントシステム 「sEMSA®-ESS」を販売開始,https://sumitomoelectric.com/jp/press/2026/09/prs102,2026-12-13,未分類,,
 パナソニック コネクト,2026-09-14,パナソニック コネクトの公式エバンジェリスト関口 昭如が日本マーケティング協会「マーケティング・マイスター」代表に就任,https://news.panasonic.com/jp/topics/206862,2026-12-13,未分類,,
@@ -1347,7 +1347,7 @@ JAXA,2026-06-10,H3ロケット6号機（30形態試験機）の打上げ時刻�
 ファナック,2026-06-09,ファナック、CDP「サプライヤー・エンゲージメント評価」で最高評価「サプライヤー・エンゲージメント・リーダー」に選定,https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260609.html,2026-12-13,除外,,
 ソニーセミコン,2026-06-09,Sony Semiconductor Solutions to Release X-ray CMOS Sensor with Industry’s Fastest *1 Imaging and Low-Noise Performance for Inspection and Measurement Instrumentation High-accuracy energy measurements and photon-level data acquisition on a single chip,https://www.sony-semicon.com/en/news/2026/2026060901.html,2026-12-12,採用,sensor|CMOS,T19|T18
 imec,2026-06-09,Imec unlocks fourfold UWB range extension,https://www.imec-int.com/en/press/imec-unlocks-fourfold-uwb-range-extension-using-world-first-narrowband-receiver-chip,2026-12-13,未分類,,
-Preferred Networks,2026-06-09,Interop Tokyo 2026 ShowNetの先進的ネットワーク運用実証でAIプロセッサーMN-Core 2の水冷サーバと国産生成AI基盤モデルPLaMo 3.0 Prime βを動態展示,https://www.preferred.jp/ja/news/pr20260609,2026-12-13,未分類,,
+Preferred Networks,2026-06-09,Interop Tokyo 2026 ShowNetの先進的ネットワーク運用実証でAIプロセッサーMN-Core 2の水冷サーバと国産生成AI基盤モデルPLaMo 3.0 Prime βを動態展示,https://www.preferred.jp/ja/news/pr20260609,2026-12-13,採用,MN-Core,T11|T10
 LSTC,2026-06-09,【研究成果発表】先端ロジック半導体のゲート絶縁膜の新技術を開発,https://www.lstc.jp/assets/pdf/先端ロジック半導体のゲート絶縁膜の新技術を開発_20260609.pdf,2026-12-12,採用,先端ロジック,T06
 JAXA,2026-06-09,H3ロケット6号機（30形態試験機）の打上げ［再設定］,https://www.jaxa.jp/press/2026/06/20260609-3_j.html,2026-12-13,未分類,,
 JAXA,2026-06-09,小惑星探査機「はやぶさ２」による小惑星「トリフネ」フライバイの時刻決定,https://www.jaxa.jp/press/2026/06/20260609-1_j.html,2026-12-13,未分類,,
@@ -1399,7 +1399,7 @@ AMD,2026-06-03,"OQC, JPMorganChase and AMD Commence Research Collaboration to De
 レゾナック,2026-06-02,滋賀大学と株式会社レゾナック、データサイエンス分野に関する連携協定を締結 ～産学連携で、人材育成、課題解決に資する解析技術構築を推進～,https://www.resonac.com/jp/news/2026/06/02/3841.html,2026-12-13,未分類,,
 ルネサス,2026-06-02,ルネサス、エンジニアリング組織におけるリーダーシップ体制の変更を発表,https://www.renesas.com/ja/about/newsroom/renesas-announces-leadership-transition-engineering-organization,2026-12-12,未分類,,
 パナソニック コネクト,2026-06-02,中型有機ELパネル向け実装機FPX107CG/FPを発売,https://news.panasonic.com/jp/press/jn260602-2,2026-12-13,未分類,,
-キオクシア,2026-06-02,「AI推論時代」における成長戦略をInvestor Dayにて発表,https://www.kioxia-holdings.com/ja-jp/news/2026/20260602-1.html,2026-12-12,未分類,,
+キオクシア,2026-06-02,「AI推論時代」における成長戦略をInvestor Dayにて発表,https://www.kioxia-holdings.com/ja-jp/news/2026/20260602-1.html,2026-12-12,採用,AI推論,T11
 STMicro,2026-06-02,STMicroelectronics raises its revenue ambition for Data Centers amidst continued strong demand for AI infrastructure,https://newsroom.st.com/media-center/press-item.html/c3396.html,2026-12-13,採用,AI infrastructure|data center,T11
 Preferred Networks,2026-06-02,三菱重工とPreferred Networks、ミッションクリティカル領域における国産AI技術の共同開発で業務提携,https://www.preferred.jp/ja/news/pr20260602,2026-12-13,未分類,,
 NTTドコモビジネス,2026-06-02,NTTジャパンラグビー リーグワン2025-26 プレーオフトーナメント決勝の舞台でIOWN®を活用したリモートによるTMOを実施,https://www.ntt.com/about-us/press-releases/news/article/2026/0602.html,2026-12-12,未分類,,
@@ -1412,7 +1412,7 @@ JAXA,2026-06-02,JAXAと株式会社IHIエアロスペースの間における契
 パナソニック コネクト,2026-06-01,プライド月間における「Pride Action30」プロジェクト、 賛同パートナーが100社を突破,https://news.panasonic.com/jp/press/jn260601-1,2026-12-13,未分類,,
 STMicro,2026-06-01,Water stewardship in action,https://newsroom.st.com/media-center/press-item.html/f0020.html,2026-12-13,未分類,,
 Rapidus,2026-06-01,Rapidus株式会社 代表取締役社長兼CEO・小池 淳義が北海道大学客員教授に就任,https://www.rapidus.inc/news_topics/news-info/rapidus%e6%a0%aa%e5%bc%8f%e4%bc%9a%e7%a4%be%e4%bb%a3%e8%a1%a8%e5%8f%96%e7%b7%a0%e5%bd%b9%e7%a4%be%e9%95%b7%e5%85%bcceo%e3%83%bb%e5%b0%8f%e6%b1%a0-%e6%b7%b3%e7%be%a9%e3%81%8c%e5%8c%97%e6%b5%b7%e9%81%93/,2026-12-12,除外,,
-Preferred Networks,2026-06-01,PFN、トヨタ未来創生センターとAI半導体MN-Core Lシリーズを活用したフィジカルAIの高速化に関する共同研究を開始,https://www.preferred.jp/ja/news/pr20260601,2026-12-13,採用,フィジカルAI,T24
+Preferred Networks,2026-06-01,PFN、トヨタ未来創生センターとAI半導体MN-Core Lシリーズを活用したフィジカルAIの高速化に関する共同研究を開始,https://www.preferred.jp/ja/news/pr20260601,2026-12-13,採用,フィジカルAI|MN-Core,T24|T11|T10
 NTTドコモビジネス,2026-06-01,フィジカルAI × IOWN® APN × 60GHz帯無線LANによる、コンビナート設備点検の高度化を国内で初めて実証,https://www.ntt.com/about-us/press-releases/news/article/2026/0601_2.html,2026-12-12,採用,フィジカルAI,T24
 NTTドコモビジネス,2026-06-01,アパレル製品にDPP(デジタルプロダクトパスポート)を導入する共同PoCを開始,https://www.ntt.com/about-us/press-releases/news/article/2026/0601.html,2026-12-12,未分類,,
 NIMS,2026-06-01,硬い酸化物が大きく膨張する新現象を発見 — 結晶の基本骨格と化学組成を保ったまま、原子の並び方が変わることで「戻らない巨大膨張」を実現 —,https://www.nims.go.jp/press/2026/06/202606010.html,2026-12-12,未分類,,
@@ -1692,7 +1692,7 @@ Preferred Networks,2026-04-21,プロネクサスとPFN、国産生成AI基盤モ
 ソフトバンク,2026-04-17,LDHとソフトバンクが協力し、生成AIでダンスの上達を支援する「AI DANCE LAB Supported by SoftBank」を提供開始～骨格推定×生成AIで、“差分を可視化”して上達へのアドバイスを提供するアプリ～,https://www.softbank.jp/corp/news/press/sbkk/2026/20260417_01/,2026-12-12,未分類,,
 NTTドコモビジネス,2026-04-17,地域の物語を作る新幹線旅 車内でショートショートの書き方講座を実施します,https://www.ntt.com/about-us/press-releases/news/article/2026/0417.html,2026-12-12,未分類,,
 JAXA,2026-04-17,北極の冬季海氷域面積が広がりにくく、昨年に続き衛星観測史上最小を更新,https://www.jaxa.jp/press/2026/04/20260417-1_j.html,2026-12-13,未分類,,
-理研,2026-04-16,ミュオン触媒核融合を駆動するミュオン分子の直接観測に世界で初めて成功,https://www.riken.jp/press/2026/20260416_3/index.html,2026-12-12,未分類,,
+理研,2026-04-16,ミュオン触媒核融合を駆動するミュオン分子の直接観測に世界で初めて成功,https://www.riken.jp/press/2026/20260416_3/index.html,2026-12-12,採用,核融合,T26
 理研,2026-04-16,攻撃相手をロックオンする脳神経回路の同定,https://www.riken.jp/press/2026/20260416_2/index.html,2026-12-12,未分類,,
 理研,2026-04-16,脳の若返りで認知症モデルマウスの機能回復,https://www.riken.jp/press/2026/20260416_1/index.html,2026-12-12,未分類,,
 東京エレクトロン,2026-04-16,デバイスプローバ Prexa™ SDP販売開始のお知らせ,https://www.tel.co.jp/news/product/2026/20260416_001.html,2026-12-12,採用,プローバ,T05
@@ -2326,7 +2326,7 @@ AMD,2026-01-05,"AMD Introduces Ryzen AI Embedded Processor Portfolio, Powering A
 AMD,2026-01-05,"AMD Expands AI Leadership Across Client, Graphics, and Software with New Ryzen, Ryzen AI, and AMD ROCm Announcements at CES 2026",https://newsroom.amd.com/news/amd-expands-ai-leadership-across-client-graphics/,2026-12-13,採用,Ryzen,T10
 AMD,2026-01-05,"AMD and its Partners Share Their Vision for 'AI Everywhere, for Everyone'",https://newsroom.amd.com/news/amd-and-its-partners-share-their-vision-for-ai-ev/,2026-12-13,未分類,,
 富士フイルム,2025-12-27,「お正月を写そう♪2026 “チェキ ™ ”運命のもちつき」篇 2025年12月27日（土）より全国で放映開始,https://www.fujifilm.com/jp/ja/news/list/13224,2026-12-12,除外,,
-住友電気工業,2025-12-26,核融合実験炉ITER向けダイバータ内側垂直ターゲット用 タングステンモノブロック13基分納品完了,https://sumitomoelectric.com/jp/press/2025/12/prs164,2026-12-13,未分類,,
+住友電気工業,2025-12-26,核融合実験炉ITER向けダイバータ内側垂直ターゲット用 タングステンモノブロック13基分納品完了,https://sumitomoelectric.com/jp/press/2025/12/prs164,2026-12-13,採用,核融合,T26
 ミライズ,2025-12-25,日本ロボット学会詩に論文「量子インスパイアード最適化技術を組込んだ自律移動ロボットの実証-混雑環境における動的障害物の回避」が掲載されました,https://www.rsj.or.jp/pub/jrsj/advpub/251225-07.html,2026-12-12,採用,ロボット|量子,T24|T21
 ソフトバンク,2025-12-25,完全子会社である株式会社IDCフロンティアとの吸収分割（簡易吸収分割）に関するお知らせ,https://www.softbank.jp/corp/news/press/sbkk/2025/20251225_02/,2026-12-12,未分類,,
 ソフトバンク,2025-12-25,「NVIDIA GB200 NVL72」を搭載したAI計算基盤が稼働開始～安定した性能と優れた電力効率を実現する液冷構造のAI計算基盤を、GPUリソースを提供するサービスや国産LLM「Sarashina」の開発などに活用～,https://www.softbank.jp/corp/news/press/sbkk/2025/20251225_01/,2026-12-12,採用,GPU|LLM,T11
@@ -2486,7 +2486,7 @@ NTTドコモビジネス,2025-12-05,NTTデータ北陸、NTTドコモビジネ�
 理研,2025-12-04,哺乳類の気管上皮細胞と嗅神経細胞が持つ繊毛の方向性と膜の独立性を保つ仕組みを解明,https://www.riken.jp/press/2025/20251204_3/index.html,2026-12-12,未分類,,
 理研,2025-12-04,イヌを飼育する児童の幸福度の上昇には細菌叢の変化が関与,https://www.riken.jp/press/2025/20251204_2/index.html,2026-12-12,未分類,,
 理研,2025-12-04,精子形成に伴う細胞小器官の構造変化,https://www.riken.jp/press/2025/20251204_1/index.html,2026-12-12,未分類,,
-富士通,2025-12-04,富士通とScaleway、「FUJITSU-MONAKA」CPUベースのAI推論で欧州のGXとデータ主権を加速する戦略的協業を開始,https://global.fujitsu/ja-jp/pr/news/2025/12/04-01,2026-12-12,採用,CPU,T10
+富士通,2025-12-04,富士通とScaleway、「FUJITSU-MONAKA」CPUベースのAI推論で欧州のGXとデータ主権を加速する戦略的協業を開始,https://global.fujitsu/ja-jp/pr/news/2025/12/04-01,2026-12-12,採用,AI推論|CPU,T11|T10
 STMicro,2025-12-04,"Lorenzo Grandi, STMicroelectronics’ President and CFO to speak at Barclays investor conference",https://newsroom.st.com/media-center/press-item.html/c3374.html,2026-12-13,除外,,
 NTTドコモビジネス,2025-12-04,NTTドコモビジネスとダッソー・システムズ、IOWN®を活用し世界で初めて3DCADを用いた遠隔共同作業の実証に成功,https://www.ntt.com/about-us/press-releases/news/article/2025/1204.html,2026-12-12,未分類,,
 Infineon,2025-12-04,Infineon enhances Electreon's electric road charging with high-power silicon carbide technology,https://www.infineon.com/press-release/2025/infgip202512-033,2026-12-13,採用,silicon carbide,T17
@@ -2578,7 +2578,7 @@ Rapidus,2025-11-21,Rapidus、政府「情報処理の促進に関する法律に
 富士フイルム,2025-11-20,「FUJIFILM GFX100RF FRAGMENT EDITION」限定発売,https://www.fujifilm.com/jp/ja/news/list/13087,2026-12-12,未分類,,
 STMicro,2025-11-20,Renewable power: STMicroelectronics and TSE sign 15-Year PPA to power French sites with solar energy,https://newsroom.st.com/media-center/press-item.html/c3372.html,2026-12-13,採用,solar,T26
 NVIDIA,2025-11-20,NVIDIA Announces Upcoming Event for Financial Community,https://nvidianews.nvidia.com/news/nvidia-announces-upcoming-event-for-financial-community-6914936,2026-12-13,除外,,
-NIMS,2025-11-20,組成傾斜薄膜に対応したAIベース自律材料探索システムを開発 〜 最高性能を示す新しい磁気機能材料薄膜の高効率な開拓に成功 〜,https://www.nims.go.jp/press/2025/11/202511200.html,2026-12-12,未分類,,
+NIMS,2025-11-20,組成傾斜薄膜に対応したAIベース自律材料探索システムを開発 〜 最高性能を示す新しい磁気機能材料薄膜の高効率な開拓に成功 〜,https://www.nims.go.jp/press/2025/11/202511200.html,2026-12-12,採用,材料探索,T28
 ASML,2025-11-20,Statement relating to recent book publication,https://investor.asml.com/news-releases/news-release-details/statement-relating-to-recent-book-publication,2026-12-13,未分類,,
 富士通,2025-11-19,ガートナー社の「Gartner® Emerging Market Quadrant for Generative AI Engineering」レポートで日本に本店を置く企業で唯一、Emerging Leaderの1社として評価,https://global.fujitsu/ja-jp/pr/news/2025/11/19-01,2026-12-12,未分類,,
 ソフトバンク,2025-11-19,ソフトバンクのAI計算基盤がスーパーコンピューターの性能ランキングにおいてAIの計算性能を評価する指標で国内1位を獲得,https://www.softbank.jp/corp/news/press/sbkk/2025/20251119_02/,2026-12-12,未分類,,
@@ -2731,7 +2731,7 @@ JAXA,2025-10-26,H3ロケット7号機による新型宇宙ステーション補�
 住友電気工業,2025-10-24,高能率加工ラジアスカッタ 「SEC-ウェーブラジアスミルRSC 型」を開発、販売開始,https://sumitomoelectric.com/jp/press/2025/10/prs140,2026-12-13,未分類,,
 ソフトバンク,2025-10-24,ソフトバンクとサムスン電子、AI-RAN領域での協業に合意,https://www.softbank.jp/corp/news/press/sbkk/2025/20251024_01/,2026-12-12,未分類,,
 アドバンテスト,2025-10-24,トピックス ゴールデンステート・ウォリアーズとの公式パートナーシップを締結,https://www.advantest.com/ja/news/2025/20251022.html,2026-12-12,未分類,,
-Preferred Networks,2025-10-24,MN-Core Technology Conference 25を12/16に都内で開催,https://www.preferred.jp/ja/news/pr20251024,2026-12-13,未分類,,
+Preferred Networks,2025-10-24,MN-Core Technology Conference 25を12/16に都内で開催,https://www.preferred.jp/ja/news/pr20251024,2026-12-13,採用,MN-Core,T11|T10
 NTTドコモビジネス,2025-10-24,NTTドコモビジネスとNTT Com Asia、香港にて「APN InterLink」サービスを提供開始,https://www.ntt.com/about-us/press-releases/news/article/2025/1024.html,2026-12-12,未分類,,
 JAXA,2025-10-24,H3ロケット7号機による新型宇宙ステーション補給機1号機（HTV-X1）の打上げ時刻[再設定],https://www.jaxa.jp/press/2025/10/20251024-1_j.html,2026-12-13,除外,,
 理研,2025-10-23,病気を「起こす細胞」を「抑える細胞」に変換して、抗原特異的に治療,https://www.riken.jp/press/2025/20251023_2/index.html,2026-12-12,未分類,,
@@ -3329,7 +3329,7 @@ Preferred Networks,2025-06-30,エクステンションラウンドで資金調�
 NIMS,2025-06-30,「疲労」が材料を強くする 〜 き裂“発生”の抑制がカギ 高強度鋼の疲労限度を2倍化する新手法を開発 〜,https://www.nims.go.jp/press/2025/06/202506300.html,2026-12-12,未分類,,
 JSR,2025-06-30,JSRグループのテクノUMGと伊藤忠エネクス、バーチャルPPAを締結！,https://www.jsr.co.jp/news/2025/20250630.html,2026-12-13,未分類,,
 JAXA,2025-06-29,温室効果ガス・水循環観測技術衛星「いぶきGW」（GOSAT-GW）の衛星状態,https://www.jaxa.jp/press/2025/06/20250629-1_j.html,2026-12-13,未分類,,
-理研,2025-06-27,中性子星表面の核融合「スーパーバースト」を観測,https://www.riken.jp/press/2025/20250627_1/index.html,2026-12-12,未分類,,
+理研,2025-06-27,中性子星表面の核融合「スーパーバースト」を観測,https://www.riken.jp/press/2025/20250627_1/index.html,2026-12-12,採用,核融合,T26
 富士通,2025-06-27,ファミリーマートの新デジタルコマース事業「ファミマオンライン」を富士通のヘッドレスコマースが実現,https://global.fujitsu/ja-jp/pr/news/2025/06/27-01,2026-12-12,未分類,,
 富士フイルム,2025-06-27,富士フイルム 新役員体制および人事異動のお知らせ,https://www.fujifilm.com/jp/ja/news/list/12506,2026-12-12,除外,,
 レゾナック,2025-06-27,レゾナックとPulseForge、次世代半導体パッケージ向け光剝離プロセスで提携,https://www.resonac.com/jp/news/2025/06/27/3537.html,2026-12-13,採用,パッケージ,T08
@@ -4486,13 +4486,13 @@ NTTドコモビジネス,2024-11-18,生成AIを活用したセキュリティ運
 ルネサス,2024-11-15,リストリクテッド・ストック・ユニット（RSU）に基づく自己株式の処分に関するお知らせ,https://www.renesas.com/ja/about/newsroom/notice-regarding-disposal-treasury-shares-under-stock-compensation-plan-2024-11-15,2026-12-12,除外,,
 テルモ,2024-11-15,テルモ、子育てサポート企業として厚生労働大臣より「くるみん認定」を取得 一人ひとりが能力を発揮できるように、仕事と子育ての両立支援,https://www.terumo.co.jp/newsrelease/detail/20241115/10551,2026-12-13,未分類,,
 テルモ,2024-11-15,テルモ、中国・杭州工場で血液・細胞テクノロジーカンパニー製品を新たに生産へ 現地生産を通じてより多くの患者さんに血液・細胞治療関連製品を提供,https://www.terumo.co.jp/newsrelease/detail/20241115/10556,2026-12-13,未分類,,
-Preferred Networks,2024-11-15,生成AI向けプロセッサーMN-Core L1000の開発を開始,https://www.preferred.jp/ja/news/pr20241115,2026-12-13,未分類,,
+Preferred Networks,2024-11-15,生成AI向けプロセッサーMN-Core L1000の開発を開始,https://www.preferred.jp/ja/news/pr20241115,2026-12-13,採用,MN-Core,T11|T10
 NTTドコモビジネス,2024-11-15,路線バスの運転手不足に対応するIOWNや5Gワイドなどを活用した路線バス自動運転実証を千歳市で実施,https://www.ntt.com/about-us/press-releases/news/article/2024/1115.html,2026-12-12,採用,自動運転|5G,T25|T22
 NIMS,2024-11-15,増殖しない「冬眠状態」のバクテリアを調べる新しい技術 ~低エネルギー状態の病原細菌を理解し、難治性感染症の新しい治療法の開発へ~,https://www.nims.go.jp/press/2024/11/202411150.html,2026-12-12,未分類,,
 JAXA,2024-11-15,宇宙戦略基金事業 技術開発テーマの実施機関を決定,https://www.jaxa.jp/press/2024/11/20241115-1_j.html,2026-12-13,未分類,,
 理研,2024-11-14,GFAP 遺伝子の変異が認知症の発症に関わる大脳白質病変に影響,https://www.riken.jp/press/2024/20241114_1/index.html,2026-12-12,未分類,,
 富士フイルム,2024-11-14,サムスン電子社より「Best in Value賞」を受賞,https://www.fujifilm.com/jp/ja/news/list/11897,2026-12-12,未分類,,
-レゾナック,2024-11-14,AIを活用した材料探索ツールを開発 ～最適組成を従来の1/5の時間で探索し、高解像度を実現する半導体パッケージ用レジストのポリマーを発見～,https://www.resonac.com/jp/news/2024/11/14/3342.html,2026-12-13,採用,パッケージ|レジスト,T08|T02
+レゾナック,2024-11-14,AIを活用した材料探索ツールを開発 ～最適組成を従来の1/5の時間で探索し、高解像度を実現する半導体パッケージ用レジストのポリマーを発見～,https://www.resonac.com/jp/news/2024/11/14/3342.html,2026-12-13,採用,パッケージ|レジスト|材料探索,T08|T02|T28
 NIMS,2024-11-14,構造デザインで磁性材料の横型熱電変換性能を大幅に向上 ~磁性材料を用いた熱電応用に新たな光~,https://www.nims.go.jp/press/2024/11/202411140.html,2026-12-12,採用,熱電変換,T26
 JSR,2024-11-14,2025年３月期 上期事業状況説明会資料,https://www.jsr.co.jp/news/2024/20241114.html,2026-12-13,除外,,
 JAXA,2024-11-14,観測ロケットS-520-34号機実験の実施結果,https://www.jaxa.jp/press/2024/11/20241114-1_j.html,2026-12-13,未分類,,
@@ -4648,7 +4648,7 @@ JAXA,2024-10-22,米田あゆ・諏訪理の宇宙飛行士認定について,htt
 オリンパス,2024-10-21,【お知らせ】オリンパス社員による過敏性腸症候群と大腸ポリープの体験談を取り上げた新たな「True to Life ストーリー」を公開,https://www.olympus.co.jp/news/2024/nr02762.html,2026-12-13,除外,,
 STMicro,2024-10-21,STMicroelectronics adds network-ready convenience and dual-wireless resilience to IoT module for metering and asset tracking,https://newsroom.st.com/media-center/press-item.html/n4651.html,2026-12-13,採用,tracking|wireless,T25|T16
 STMicro,2024-10-21,STMicroelectronics Announces Status of Common Share Repurchase Program,https://newsroom.st.com/media-center/press-item.html/c3288.html,2026-12-13,除外,,
-Preferred Networks,2024-10-21,AIプロセッサーMN-Core 2を計算資源とした AI向けクラウドサービスPreferred Computing Platformを提供開始,https://www.preferred.jp/ja/news/pr20241021,2026-12-13,未分類,,
+Preferred Networks,2024-10-21,AIプロセッサーMN-Core 2を計算資源とした AI向けクラウドサービスPreferred Computing Platformを提供開始,https://www.preferred.jp/ja/news/pr20241021,2026-12-13,採用,MN-Core,T11|T10
 理研,2024-10-18,水に溶ける炭素のナノベルト,https://www.riken.jp/press/2024/20241018_1/index.html,2026-12-12,未分類,,
 テルモ,2024-10-18,テルモ、愛鷹工場の工場着を30年ぶりに全面リニューアル 現場の声を取り入れ多様な人財の働きやすい環境づくりを目指す,https://www.terumo.co.jp/newsrelease/detail/20241018/10486,2026-12-13,未分類,,
 ソフトバンク,2024-10-18,妊婦のQOLの改善に向けて、栄養状態のモニタリング方法や適切な食事方法などに関する検証を開始～熊本県の「令和6年度（2024年度）UXプロジェクト実証実験サポート事業」の実施事業者に採択～,https://www.softbank.jp/corp/news/press/sbkk/2024/20241018_01/,2026-12-12,未分類,,
@@ -4850,7 +4850,7 @@ Infineon,2024-09-11,Infineon pioneers world’s first 300 mm power gallium nitri
 住友電気工業,2024-09-10,㈱アライドマテリアル 精密ダイヤモンド工具の大手メーカー Estevesグループを買収,https://sumitomoelectric.com/jp/press/2024/09/prs091,2026-12-13,採用,ダイヤモンド,T17
 ソフトバンク,2024-09-10,「iPhone 16」「iPhone 16 Plus」「iPhone 16 Pro」「iPhone 16 Pro Max」「Apple Watch Series 10」「Apple Watch Ultra 2 ブラックチタニウム」「AirPods 4」「ANC搭載のAirPods 4」「AirPods Max」を“ソフトバンク”で発売～iPhone 16と新しいApple Watchの各ラインアップの予約受け付けを9月13日に開始～,https://www.softbank.jp/corp/news/press/sbkk/2024/20240910_01/,2026-12-12,除外,,
 アドバンテスト,2024-09-10,「SEMICON India 2024」に出展,https://www.advantest.com/ja/news/2024/20240910.html,2026-12-12,除外,,
-Preferred Networks,2024-09-10,PFNと計算科学振興財団、 AIプロセッサーMN-Core 2搭載システムの導入に合意,https://www.preferred.jp/ja/news/pr20240910,2026-12-13,未分類,,
+Preferred Networks,2024-09-10,PFNと計算科学振興財団、 AIプロセッサーMN-Core 2搭載システムの導入に合意,https://www.preferred.jp/ja/news/pr20240910,2026-12-13,採用,MN-Core,T11|T10
 理研,2024-09-09,レーストラックアンチスキルミオンの動作実証に成功,https://www.riken.jp/press/2024/20240909_1/index.html,2026-12-12,未分類,,
 STMicro,2024-09-09,"STMicroelectronics launches integrated high-voltage power stage with space-efficient evaluation board for smaller, tougher motor drives",https://newsroom.st.com/media-center/press-item.html/n4645.html,2026-12-13,除外,,
 JSR,2024-09-09,役員の異動に関するお知らせ,https://www.jsr.co.jp/news/2024/20240909.html,2026-12-13,除外,,
@@ -4927,7 +4927,7 @@ JAXA,2024-08-26,小型月着陸実証機（SLIM）の月面活動の終了,https
 理研,2024-08-24,他人の選択を考慮する意思決定の脳回路,https://www.riken.jp/press/2024/20240824_1/index.html,2026-12-12,未分類,,
 住友電気工業,2024-08-23,アイルランドー英国間 国際連系送電システム建設プロジェクト 高圧直流送電ケーブル敷設を完工,https://sumitomoelectric.com/jp/press/2024/08/prs088,2026-12-13,未分類,,
 ソフトバンク,2024-08-23,ソフトバンク、生成AIエージェント「satto」のベータ版を提供開始～限定先行ユーザーを8月23日から募集開始～,https://www.softbank.jp/corp/news/press/sbkk/2024/20240823_01/,2026-12-12,未分類,,
-Preferred Networks,2024-08-23,PFNのAIプロセッサーMN-Core 2が高性能チップの 国際学会Hot Chips 2024に採択,https://www.preferred.jp/ja/news/pr20240823,2026-12-13,未分類,,
+Preferred Networks,2024-08-23,PFNのAIプロセッサーMN-Core 2が高性能チップの 国際学会Hot Chips 2024に採択,https://www.preferred.jp/ja/news/pr20240823,2026-12-13,採用,MN-Core,T11|T10
 JAXA,2024-08-23,観測ロケットS-520-34号機実験の実施時期,https://www.jaxa.jp/press/2024/08/20240823-1_j.html,2026-12-13,未分類,,
 理研,2024-08-22,将来の位置の空間座標を示すニューロンを発見,https://www.riken.jp/press/2024/20240822_4/index.html,2026-12-12,未分類,,
 理研,2024-08-22,小さいナノカーボンで正孔を輸送できる,https://www.riken.jp/press/2024/20240822_3/index.html,2026-12-12,未分類,,
@@ -4987,7 +4987,7 @@ Preferred Networks,2024-08-07,PFEが開発する大規模言語モデルPLaMo β
 ソフトバンク,2024-08-05,国際会議「ACL 2024」で論文が採択～画像キャプショニングモデルの学習に必要な計算コストを大幅に削減する新手法を開発～,https://www.softbank.jp/corp/news/press/sbkk/2024/20240805_01/,2026-12-12,未分類,,
 imec,2024-08-05,Next-generation sensor for multi- and hyperspectral imaging,https://www.imec-int.com/en/press/next-generation-sensor-multi-and-hyperspectral-imaging-space-sets-new-standard-light,2026-12-13,採用,sensor,T19
 STMicro,2024-08-05,STMicroelectronics Announces Status of Common Share Repurchase Program,https://newsroom.st.com/media-center/press-item.html/c3275.html,2026-12-13,除外,,
-Preferred Networks,2024-08-05,賞金付きプログラミングコンテストMN-Core Challengeを初開催,https://www.preferred.jp/ja/news/pr20240805,2026-12-13,未分類,,
+Preferred Networks,2024-08-05,賞金付きプログラミングコンテストMN-Core Challengeを初開催,https://www.preferred.jp/ja/news/pr20240805,2026-12-13,採用,MN-Core,T11|T10
 Infineon,2024-08-05,Slight increase in revenue and earnings in Q3 FY 2024. Further improvement expected in Q4 FY 2024. Full-year forecast well within the previously guided range,https://www.infineon.com/press-release/2024/infxx202408-130,2026-12-13,除外,,
 東京エレクトロン,2024-08-02,ALD/ALE2024,https://www.tel.co.jp/news/event/2024/20240802_001.html,2026-12-12,未分類,,
 パナソニック コネクト,2024-08-02,"Blue Yonder、米国One Network社を約8億3,900万ドルで買収完了 複数企業間サプライチェーンエコシステムを実現",https://news.panasonic.com/jp/press/jn240802-4,2026-12-13,未分類,,

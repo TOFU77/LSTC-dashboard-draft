@@ -1,6 +1,6 @@
 # 段5 要約の入力（2026-11-12〜2026-12-12）
 
-採用 81 件・未分類 99 件（前の期間 2026-10-13〜：採用 69 件）
+採用 86 件・未分類 94 件（前の期間 2026-10-13〜：採用 69 件）
 
 ## 書いてほしいもの
 data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。
@@ -26,7 +26,7 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 
 ## 大テーマごとの採用記事
 
-### T11 AI演算・アクセラレータ（15件、前の期間 10件）
+### T11 AI演算・アクセラレータ（17件、前の期間 10件）
 - 2026-12-12｜IEDM｜Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91
 - 2026-12-04｜富士通｜計算資源制約を打破するAIアーキテクチャ「Fujitsu Kozuchi PHOTON」とモデル変換技術でTransformerのLLMを10倍高速化｜https://global.fujitsu/ja-jp/pr/news/2026/12/04-02
 - 2026-12-01｜NVIDIA｜NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX｜https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex
@@ -35,9 +35,11 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-26｜キオクシア｜GPUとのダイレクトアクセスによってAIシステムの実効メモリ容量を拡張可能なSuper High IOPS SSD「KIOXIA GP2シリーズ」の開発について｜https://www.kioxia.com/ja-jp/business/news/2026/20261126-2.html
 - 2026-11-23｜AMD｜Microsoft Running Workload Validation with AMD Helios Rackscale Solution｜https://newsroom.amd.com/news/microsoft-running-workload-validation-amd-helios-rackscale-solution/
 - 2026-11-19｜AMD｜AMD and Unsloth Bring NPU Support to 100+ Agentic AI Applications｜https://newsroom.amd.com/news/amd-unsloth-bring-npu-support-agentic-ai-applications/
+- 2026-11-18｜Preferred Networks｜PFN、MangoBoostとAI推論基盤の高速化に向け基本合意｜https://www.preferred.jp/ja/news/pr2026117
 - 2026-11-17｜NVIDIA｜NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout｜https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout
 - 2026-11-17｜AMD｜Neysa Scales AI Infrastructure in India with AMD Instinct MI350X GPUs on Tytan｜https://newsroom.amd.com/news/neysa-scales-ai-infrastructure-india/
 - 2026-11-17｜AMD｜AMD Completes Acquisition of Taalas to Advance AI Inference Innovation｜https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation/
+- 2026-11-16｜Preferred Networks｜PFNとSEMIFIVE、AI推論向け次世代半導体 MN-Core L2000シリーズ の開発で協業｜https://www.preferred.jp/ja/news/pr20261116
 - 2026-11-16｜NVIDIA｜NVIDIA Announces Collaboration With IBM and Fermi National Accelerator Laboratory to Launch Quantum-Classical Codesign Platform, Plus Error-Correction Breakthrough to Advance Practical Quantum Computing｜https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing
 - 2026-11-16｜AMD｜AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission｜https://newsroom.amd.com/news/amd-powered-lux-supercomputer-opens-scientific-users/
 - 2026-11-12｜imec｜ASRA and imec release joint architectural requirements｜https://www.imec-int.com/en/press/asra-and-imec-release-joint-architectural-requirements-interoperable-automotive-chiplets
@@ -79,6 +81,13 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-14｜理研｜少ない量子ビットで多くの量子情報を守る｜https://www.riken.jp/press/2026/20261114_2/index.html
 - 2026-11-12｜理研｜量子もつれの「隠れた構造」に普遍的な速度限界｜https://www.riken.jp/press/2026/20261112_1/index.html
 
+### T10 プロセッサ・ISA・SoC（5件、前の期間 14件）
+- 2026-12-10｜STMicro｜STM32 pioneering the convergence era｜https://newsroom.st.com/media-center/press-item.html/stm32-pioneering-the-convergence-era-2026.html
+- 2026-11-30｜AMD｜6th Gen AMD EPYC CPUs Power New Amazon EC2 C9a Instance Preview｜https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview/
+- 2026-11-16｜Preferred Networks｜PFNとSEMIFIVE、AI推論向け次世代半導体 MN-Core L2000シリーズ の開発で協業｜https://www.preferred.jp/ja/news/pr20261116
+- 2026-11-16｜NVIDIA｜NVIDIA Expands Vera CPU Platform to Accelerate Scientific Discovery｜https://nvidianews.nvidia.com/news/nvidia-expands-vera-cpu-platform-to-accelerate-scientific-discovery
+- 2026-11-12｜imec｜ASRA and imec release joint architectural requirements｜https://www.imec-int.com/en/press/asra-and-imec-release-joint-architectural-requirements-interoperable-automotive-chiplets
+
 ### T27 医療・バイオ計測（5件、前の期間 2件）
 - 2026-12-08｜産総研｜スマートELISA、企業向け供給を開始へ｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html
 - 2026-12-01｜テルモ｜テルモ、1本のカテーテルで超音波と近赤外光の2種類の画像を取得できる日本初の血管内画像診断用システムを発売 Dual Sensor System™により、カテーテル治療の意思決定をサポート｜https://www.terumo.co.jp/newsrelease/detail/20261201/11711
@@ -100,6 +109,20 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
 - 2026-11-17｜アドバンテスト｜次世代AI/HPCデバイス向けにV93000 EXA Scale用の新テストヘッド「EXA Scale QX」を発表｜https://www.advantest.com/ja/news/2026/20261117.html
 
+### T25 エッジAI・認識（5件、前の期間 4件）
+- 2026-12-04｜キオクシア｜高精度な視覚認識と高い説明可能性を両立する「視野特化型視覚AIモデル技術」を開発｜https://www.kioxia.com/ja-jp/about/news/2026/20261204-1.html
+- 2026-12-01｜産総研｜3D認識AIの識別能力と弱点を見極める検証方法を開発｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html
+- 2026-11-26｜ソフトバンク｜会話の内容をリアルタイムでレンズに表示するスマートグラスを従業員の情報保障として導入 〜外部のサーバーにデータを送らず端末内で音声の文字起こしが可能なアプリを約2カ月で独自開発して、セキュリティーを確保～｜https://www.softbank.jp/corp/news/press/sbkk/2026/20261126_02/
+- 2026-11-24｜パナソニック コネクト｜ローカル環境で利用可能な議事録作成AIアプリケーション 「Panasonic PC Edge AI Note Taker」を提供開始｜https://news.panasonic.com/jp/press/jn261124-2
+- 2026-11-18｜富士通｜日本スポーツ振興センターと富士通、体操選手の国際競技力向上に向けて、骨格認識AIを活用した先進的な共同研究を開始｜https://global.fujitsu/ja-jp/pr/news/2026/11/18-02
+
+### T26 エネルギー変換・蓄電・水素（5件、前の期間 1件）
+- 2026-11-30｜Preferred Networks｜PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業｜https://www.preferred.jp/ja/news/pr20261130
+- 2026-11-27｜産総研｜冬までに水素を貯めるビル運用の仕組みを確立｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html
+- 2026-11-26｜産総研｜高性能な熱電変換材料を安定して製造する鍵の一つはプロセス中の酸化制御｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261126/pr20261126.html
+- 2026-11-16｜産総研｜ミドリムシ由来材料で作るフッ素フリーのリチウムイオン電池正極用バインダー｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261116/pr20261116.html
+- 2026-11-16｜NIMS｜熱電材料「ZnSb」、低コストと発電性能の両立をデバイスで実証 — 最高性能だけでなく「性能対コスト」で熱電材料を再評価 —｜https://www.nims.go.jp/press/2026/11/202611160.html
+
 ### T17 パワー半導体（4件、前の期間 6件）
 - 2026-12-11｜ルネサス｜ルネサス、GaNおよび先進的なパワーモジュール技術の基盤となるイノベーションを保護するため、Navitasに対して反訴を提起｜https://www.renesas.com/ja/about/newsroom/renesas-files-counterclaims-against-navitas-protect-foundational-innovations-gan-and-advanced-power
 - 2026-12-10｜住友電気工業｜新規結晶の窒素極性GaNを用いた次世代基地局向けGaN HEMTの実用化技術を開発 ―信頼性・量産性を向上し、通信の高速化・大容量化に貢献―｜https://sumitomoelectric.com/jp/press/2026/12/prs146
@@ -111,18 +134,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-12｜IEDM｜Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91
 - 2026-12-10｜マイクロン｜Micron First to Ship Automotive-Grade LPDDR6, Accelerating AI at the Intelligent Edge｜https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx
 - 2026-11-26｜キオクシア｜キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始｜https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html
-
-### T10 プロセッサ・ISA・SoC（4件、前の期間 14件）
-- 2026-12-10｜STMicro｜STM32 pioneering the convergence era｜https://newsroom.st.com/media-center/press-item.html/stm32-pioneering-the-convergence-era-2026.html
-- 2026-11-30｜AMD｜6th Gen AMD EPYC CPUs Power New Amazon EC2 C9a Instance Preview｜https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview/
-- 2026-11-16｜NVIDIA｜NVIDIA Expands Vera CPU Platform to Accelerate Scientific Discovery｜https://nvidianews.nvidia.com/news/nvidia-expands-vera-cpu-platform-to-accelerate-scientific-discovery
-- 2026-11-12｜imec｜ASRA and imec release joint architectural requirements｜https://www.imec-int.com/en/press/asra-and-imec-release-joint-architectural-requirements-interoperable-automotive-chiplets
-
-### T25 エッジAI・認識（4件、前の期間 4件）
-- 2026-12-01｜産総研｜3D認識AIの識別能力と弱点を見極める検証方法を開発｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html
-- 2026-11-26｜ソフトバンク｜会話の内容をリアルタイムでレンズに表示するスマートグラスを従業員の情報保障として導入 〜外部のサーバーにデータを送らず端末内で音声の文字起こしが可能なアプリを約2カ月で独自開発して、セキュリティーを確保～｜https://www.softbank.jp/corp/news/press/sbkk/2026/20261126_02/
-- 2026-11-24｜パナソニック コネクト｜ローカル環境で利用可能な議事録作成AIアプリケーション 「Panasonic PC Edge AI Note Taker」を提供開始｜https://news.panasonic.com/jp/press/jn261124-2
-- 2026-11-18｜富士通｜日本スポーツ振興センターと富士通、体操選手の国際競技力向上に向けて、骨格認識AIを活用した先進的な共同研究を開始｜https://global.fujitsu/ja-jp/pr/news/2026/11/18-02
 
 ### T19 MEMS・センサ（4件、前の期間 1件）
 - 2026-12-01｜テルモ｜テルモ、1本のカテーテルで超音波と近赤外光の2種類の画像を取得できる日本初の血管内画像診断用システムを発売 Dual Sensor System™により、カテーテル治療の意思決定をサポート｜https://www.terumo.co.jp/newsrelease/detail/20261201/11711
@@ -136,12 +147,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-26｜キオクシア｜キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始｜https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html
 - 2026-11-25｜キオクシア｜AI向け次世代低遅延・高性能フラッシュメモリ「XL-FLASH™第3世代」の参考展示について｜https://www.kioxia.com/ja-jp/business/news/2026/20261125-1.html
 
-### T26 エネルギー変換・蓄電・水素（4件、前の期間 1件）
-- 2026-11-27｜産総研｜冬までに水素を貯めるビル運用の仕組みを確立｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html
-- 2026-11-26｜産総研｜高性能な熱電変換材料を安定して製造する鍵の一つはプロセス中の酸化制御｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261126/pr20261126.html
-- 2026-11-16｜産総研｜ミドリムシ由来材料で作るフッ素フリーのリチウムイオン電池正極用バインダー｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261116/pr20261116.html
-- 2026-11-16｜NIMS｜熱電材料「ZnSb」、低コストと発電性能の両立をデバイスで実証 — 最高性能だけでなく「性能対コスト」で熱電材料を再評価 —｜https://www.nims.go.jp/press/2026/11/202611160.html
-
 ### T04 成膜・エッチング・プロセス装置（3件、前の期間 2件）
 - 2026-12-08｜三菱電機｜半導体製造装置でナノメートル級の位置決めを実現するアクチュエーターを開発｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1208_rd/
 - 2026-12-07｜産総研｜半導体製造で使用されるガス・薬液のCO 2 排出原単位データセットを構築｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261207/pr20261207.html
@@ -151,6 +156,11 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
 - 2026-12-07｜レゾナック｜高密度化・大型化に対応する先端半導体パッケージの一体開発・評価を実現しました －高まるニーズに対応できる国内企業の競争力強化に貢献－｜https://www.resonac.com/jp/news/2026/12/07/4133.html
 - 2026-12-01｜富士フイルム｜台湾・新竹の先端半導体材料の新工場が竣工｜https://www.fujifilm.com/jp/ja/news/list/14244
+
+### T28 製造DX・デジタルツイン・材料探索（3件、前の期間 3件）
+- 2026-12-07｜AMD｜AMD Acquires Robotec.ai to Advance Physical AI and Robotics Simulation｜https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/
+- 2026-12-03｜NIMS｜データ駆動型材料研究で次世代HDD材料を効率探索 — 研究データ基盤「RDE」と材料探索ソフトウェア「NIMO」の連携 —｜https://www.nims.go.jp/press/2026/12/202612030.html
+- 2026-12-02｜富士通｜社会運営を最適化する「Intelligent Society」の実現に向けて、デジタルツインの自動組立を可能にするDigital Twin Intelligenceフレームワークを開発｜https://global.fujitsu/ja-jp/pr/news/2026/12/02-01
 
 ### T02 プロセス材料（レジスト・ガス・薬液・実装材料）（3件、前の期間 1件）
 - 2026-12-03｜富士フイルム｜フィルム型ポリイミドのサンプル試作を開始 製造・品質保証体制の構築を加速｜https://www.fujifilm.com/jp/ja/news/list/14262
@@ -168,10 +178,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 ### T03 リソグラフィ・EUV（2件、前の期間 0件）
 - 2026-12-08｜DNP｜半導体関連事業の生産基盤強化に向けて埼玉県・上福岡工場に新棟を建設｜https://www.dnp.co.jp/news/detail/20178857_1587.html
 - 2026-11-27｜レーザーテック｜新製品 EUV露光プロセス向けウェハ裏⾯異物検査装置DHIOSシリーズ「BS300」を発表｜https://www.lasertec.co.jp/news/2026/20261127_3941.html
-
-### T28 製造DX・デジタルツイン・材料探索（2件、前の期間 3件）
-- 2026-12-07｜AMD｜AMD Acquires Robotec.ai to Advance Physical AI and Robotics Simulation｜https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/
-- 2026-12-02｜富士通｜社会運営を最適化する「Intelligent Society」の実現に向けて、デジタルツインの自動組立を可能にするDigital Twin Intelligenceフレームワークを開発｜https://global.fujitsu/ja-jp/pr/news/2026/12/02-01
 
 ### T09 EDA・設計手法（1件、前の期間 0件）
 - 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
@@ -196,8 +202,8 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - T07 ファウンドリ・受託生産：期間 0件／全期間 20件（Rapidus6、Infineon5、NVIDIA3）
 - T08 先端パッケージ・チップレット：期間 8件／全期間 65件（レゾナック16、imec11、Rapidus7）
 - T09 EDA・設計手法：期間 1件／全期間 6件（Rapidus2、ミライズ2、LSTC1）
-- T10 プロセッサ・ISA・SoC：期間 4件／全期間 119件（ルネサス39、STMicro28、AMD21）
-- T11 AI演算・アクセラレータ：期間 15件／全期間 220件（NVIDIA86、AMD40、Infineon16）
+- T10 プロセッサ・ISA・SoC：期間 5件／全期間 129件（ルネサス39、STMicro28、AMD21）
+- T11 AI演算・アクセラレータ：期間 17件／全期間 234件（NVIDIA86、AMD40、Infineon16）
 - T12 DRAM・HBM：期間 4件／全期間 26件（IEDM5、SSDM5、マイクロン3）
 - T13 不揮発メモリ・記憶媒体：期間 4件／全期間 100件（キオクシア56、SSDM21、NIMS7）
 - T14 IP・FPGA（設計資産・再構成可能論理）：期間 0件／全期間 6件（Rapidus2、STMicro1、NTTドコモビジネス1）
@@ -211,13 +217,13 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - T22 通信・ネットワーク機器：期間 1件／全期間 83件（ソフトバンク41、NVIDIA14、NTTドコモビジネス13）
 - T23 システムソフト・組込み：期間 0件／全期間 6件（Infineon3、ルネサス1、STMicro1）
 - T24 ロボティクス・フィジカルAI：期間 7件／全期間 133件（NVIDIA30、ファナック12、パナソニック コネクト12）
-- T25 エッジAI・認識：期間 4件／全期間 79件（NTTドコモビジネス14、ソフトバンク13、NVIDIA10）
-- T26 エネルギー変換・蓄電・水素：期間 4件／全期間 88件（住友電気工業21、理研18、NIMS14）
+- T25 エッジAI・認識：期間 5件／全期間 80件（NTTドコモビジネス14、ソフトバンク13、NVIDIA10）
+- T26 エネルギー変換・蓄電・水素：期間 5件／全期間 92件（住友電気工業22、理研20、NIMS14）
 - T27 医療・バイオ計測：期間 5件／全期間 55件（オリンパス12、テルモ11、NVIDIA11）
-- T28 製造DX・デジタルツイン・材料探索：期間 2件／全期間 29件（NVIDIA17、ソフトバンク4、富士通3）
+- T28 製造DX・デジタルツイン・材料探索：期間 3件／全期間 33件（NVIDIA17、ソフトバンク4、NIMS3）
 - T29 セキュリティ・経済安保：期間 7件／全期間 99件（NTTドコモビジネス28、ソフトバンク11、富士通9）
 
-## 未分類の見出し（99件。新しいタグ候補を探す）
+## 未分類の見出し（94件。新しいタグ候補を探す）
 - 2026-12-12｜IEDM｜Technology Trends in the IDM Semiconductor Business
 - 2026-12-12｜IEDM｜AI Driven Semiconductor Paradigm Shift: Optimizing the Semiconductor Industry from Device Scaling to System Integration
 - 2026-12-11｜理研｜植物独自の二酸化炭素感知の分子機構を解明
@@ -240,11 +246,9 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-04｜理研｜遺伝子情報から細胞の特徴を予測
 - 2026-12-04｜富士通｜EUの炭素国境調整メカニズム（CBAM）対応に向け、国や地域、企業をまたぐCO2排出量データ連携の実証実験を実施
 - 2026-12-04｜レーザーテック｜TSMC社より2026 TSMC Excellent Performance Awardを受賞
-- 2026-12-04｜キオクシア｜高精度な視覚認識と高い説明可能性を両立する「視野特化型視覚AIモデル技術」を開発
 - 2026-12-04｜TSMC｜TSMC Celebrates Continued U.S. Expansion
 - 2026-12-04｜AMD｜AMD and TSMC: Building the Future of Advanced Computing in America
 - 2026-12-03｜NTTドコモビジネス｜NTTドコモビジネス、タニウム社の2026年「Global Partner Award」で日本市場の成長への貢献が評価され「Japan Growth Partner of the Year」を受賞
-- 2026-12-03｜NIMS｜データ駆動型材料研究で次世代HDD材料を効率探索 — 研究データ基盤「RDE」と材料探索ソフトウェア「NIMO」の連携 —
 - 2026-12-03｜JAXA｜JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始
 - 2026-12-02｜理研｜泳ぐは粒子、導くは渦
 - 2026-12-02｜理研｜人工冬眠で変わる腸内細菌のバランス
@@ -266,7 +270,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-30｜産総研｜小笠原諸島下のマグマ発生メカニズムに新たな知見
 - 2026-11-30｜理研｜深海鉱物がアミノ酸からHCNを生成
 - 2026-11-30｜パナソニック コネクト｜公的モバイルID認証サービス「VeriMe」、iPhoneのマイナンバーカードを利用したブラウザでの本人確認に対応
-- 2026-11-30｜Preferred Networks｜PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業
 - 2026-11-30｜NIMS｜高温で磁化の動きを捉え、次世代HDD材料設計に新指針 — ネオジム添加で磁化の動き方を制御、書き込み信頼性の向上に期待 —
 - 2026-11-30｜DNP｜店舗・イベント会場でオリジナルグッズを製作できるテキスタイルプリンターを発売
 - 2026-11-27｜産総研｜ヒト神経幹細胞の代謝と運命をつなぐ仕組みを解明
@@ -300,7 +303,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-18｜理研｜エクサスケールスパコンを用いた世界最高分解能の天の川銀河のシミュレーション
 - 2026-11-18｜ソフトバンク｜スマホで撮影したバスケの試合映像をAIで解析する技術を実証～ハイライト動画やスタッツの自動生成を通して、競技環境の向上と次世代育成を推進～
 - 2026-11-18｜imec｜Opening of imec Finland, Espoo R&D center
-- 2026-11-18｜Preferred Networks｜PFN、MangoBoostとAI推論基盤の高速化に向け基本合意
 - 2026-11-18｜NTTドコモビジネス｜令和8年熊本地震の復旧・復興支援として総額2.5億円を寄付
 - 2026-11-17｜産総研｜溶液を塗って作れる「分子の磁石」を開発
 - 2026-11-17｜理研｜溶液を塗って作れる「分子の磁石」を開発
@@ -308,7 +310,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-16｜理研｜「注意スイッチ」で環境変化に素早く適応
 - 2026-11-16｜富士通｜富士通、炭素除去クレジットとVPPAを活用し、事業拠点の2030年度GHG排出量実質ゼロに向けた取り組みを加速
 - 2026-11-16｜imec｜Imec sets up R&D activities in Hokkaido
-- 2026-11-16｜Preferred Networks｜PFNとSEMIFIVE、AI推論向け次世代半導体 MN-Core L2000シリーズ の開発で協業
 - 2026-11-16｜NVIDIA｜NVIDIA Introduces Nemotron for Science to Accelerate Discoveries With Agents
 - 2026-11-16｜JSR｜Crown Bioscience の株式譲渡契約、合意解約に関するお知らせ
 - 2026-11-16｜AMD｜AMD Expands Frontier of Scientific Computing at SC26
