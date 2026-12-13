@@ -23,7 +23,7 @@ NIMS,2026-12-09,次世代高周波デバイス材料ScAlNの結晶成長過程�
 富士フイルム,2026-12-08,ペニシリン系抗菌薬の原薬工場が富山県で竣工,https://www.fujifilm.com/jp/ja/news/list/14251,2026-12-12,未分類,,
 三菱電機,2026-12-08,半導体製造装置でナノメートル級の位置決めを実現するアクチュエーターを開発,https://www.mitsubishielectric.co.jp/ja/pr/2026/1208_rd/,2026-12-13,採用,半導体製造,T04
 三菱電機,2026-12-08,三菱電機と神鋼環境ソリューションが汚泥脱水設備の高度自律運転技術に関する共同開発契約を締結,https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/1208_pu.pdf,2026-12-13,未分類,,
-ローム,2026-12-08,AIサーバー光通信向け超小型Si-Capを開発,https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false,2026-12-12,未分類,,
+ローム,2026-12-08,AIサーバー光通信向け超小型Si-Capを開発,https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false,2026-12-12,採用,Si-Cap,T15|T20
 アドバンテスト,2026-12-08,「SEMICON Japan 2026」に出展,https://www.advantest.com/ja/news/2026/20261208_03.html,2026-12-12,除外,,
 アドバンテスト,2026-12-08,量産向けダイレベル・プローバ「HA1210」を発表,https://www.advantest.com/ja/news/2026/20261208_02.html,2026-12-12,採用,プローバ,T05
 アドバンテスト,2026-12-08,執行役員人事の件,https://www.advantest.com/ja/news/2026/20261208.html,2026-12-12,除外,,
@@ -86,7 +86,7 @@ DNP,2026-12-02,半導体関連の国際展示会「SEMICON Japan 2026」に出�
 信越化学,2026-12-01,コンプライアンス相談・通報制度の変更について,https://www.shinetsu.co.jp/wp-content/uploads/2026/12/コンプライアンス相談・通報制度の変更について-1.pdf,2026-12-12,除外,,
 三菱電機,2026-12-01,三菱電機の「パズルキューブを最速で解くロボット」ギネス世界記録™を更新,https://www.mitsubishielectric.co.jp/ja/pr/2026/1201_fa/,2026-12-13,採用,ロボット,T24
 トヨタ,2026-12-01,ランドクルーザー“FJ”を一部改良し、丸目ヘッドランプとアドベンチャーバンパーセットを外装オプションとして新規設定,https://global.toyota/jp/newsroom/toyota/45007445.html,2026-12-13,除外,,
-テルモ,2026-12-01,テルモ、1本のカテーテルで超音波と近赤外光の2種類の画像を取得できる日本初の血管内画像診断用システムを発売 Dual Sensor System™により、カテーテル治療の意思決定をサポート,https://www.terumo.co.jp/newsrelease/detail/20261201/11711,2026-12-13,未分類,,
+テルモ,2026-12-01,テルモ、1本のカテーテルで超音波と近赤外光の2種類の画像を取得できる日本初の血管内画像診断用システムを発売 Dual Sensor System™により、カテーテル治療の意思決定をサポート,https://www.terumo.co.jp/newsrelease/detail/20261201/11711,2026-12-13,採用,カテーテル,T27
 アドバンテスト,2026-12-01,T2000のアナログICテスト対応領域を拡大する新モジュール「MPVI128」を発表,https://www.advantest.com/ja/news/2026/20261201.html,2026-12-12,採用,アナログ,T15
 NTTドコモビジネス,2026-12-01,NTTワールドエンジニアリングマリン株式会社の帰属先変更について,https://www.ntt.com/about-us/press-releases/news/article/2026/1201_2.html,2026-12-12,未分類,,
 NTTドコモビジネス,2026-12-01,NTTドコモビジネス、米IDC社の「IDC MarketScape：Japan Enterprise Private 5G Solutions 2026 Vendor Assessment」でリーダーに選出,https://www.ntt.com/about-us/press-releases/news/article/2026/1201.html,2026-12-12,採用,Private 5G,T22
@@ -99,7 +99,7 @@ DNP,2026-12-01,多様な人材の力を活かす組織づくりに向けて経�
 理研,2026-11-30,深海鉱物がアミノ酸からHCNを生成,https://www.riken.jp/press/2026/20261130_1/index.html,2026-12-12,未分類,,
 富士フイルム,2026-11-30,抗体薬物複合体（ADC）の安定性向上に貢献する新コンジュゲーション技術を開発,https://www.fujifilm.com/jp/ja/news/list/14247,2026-12-12,採用,ADC,T15
 三菱電機,2026-11-30,中性原子型量子コンピューター向けに低遅延な量子測定制御システムを開発,https://www.mitsubishielectric.co.jp/ja/pr/2026/1130_rd/,2026-12-13,採用,量子,T21
-テルモ,2026-11-30,テルモ、呼吸数も測定できるパルスオキシメータ「ファインパルス RR」を発売 血中酸素飽和度・脈拍数・呼吸数の測定から電子カルテへの記録までをサポート,https://www.terumo.co.jp/newsrelease/detail/20261130/11706,2026-12-13,未分類,,
+テルモ,2026-11-30,テルモ、呼吸数も測定できるパルスオキシメータ「ファインパルス RR」を発売 血中酸素飽和度・脈拍数・呼吸数の測定から電子カルテへの記録までをサポート,https://www.terumo.co.jp/newsrelease/detail/20261130/11706,2026-12-13,採用,パルスオキシメータ,T27|T19
 キオクシア,2026-11-30,当社技術者が2026年度「JWEF女性技術者に贈る奨励賞」を受賞,https://www.kioxia.com/ja-jp/about/news/2026/20261130-1.html,2026-12-12,除外,,
 NIMS,2026-11-30,高温で磁化の動きを捉え、次世代HDD材料設計に新指針 — ネオジム添加で磁化の動き方を制御、書き込み信頼性の向上に期待 —,https://www.nims.go.jp/press/2026/11/202611300.html,2026-12-12,未分類,,
 DNP,2026-11-30,店舗・イベント会場でオリジナルグッズを製作できるテキスタイルプリンターを発売,https://www.dnp.co.jp/news/detail/20178823_1587.html,2026-12-12,未分類,,
@@ -111,7 +111,7 @@ NIMS,2026-11-28,物質中の「波の揺らぎ」を読む単純な回路で、�
 富士通,2026-11-27,富士通、TOTO様と横浜市立盲特別支援学校様との共創を通じて、触覚と視覚で空間を把握できる「未来のトイレ」体験のプロトタイプを開発,https://global.fujitsu/ja-jp/pr/news/2026/11/27-01,2026-12-12,未分類,,
 三菱電機,2026-11-27,所在不明株主の株式売却に関するお知らせ,https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/1127_hr.pdf,2026-12-13,除外,,
 三菱電機,2026-11-27,大気社とAIデータセンター向け冷却ソリューション分野における協業の覚書を締結,https://www.mitsubishielectric.co.jp/ja/pr/2026/1127_ld/,2026-12-13,未分類,,
-レーザーテック,2026-11-27,新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表,https://www.lasertec.co.jp/news/2026/20261127_3942.html,2026-12-13,未分類,,
+レーザーテック,2026-11-27,新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表,https://www.lasertec.co.jp/news/2026/20261127_3942.html,2026-12-13,採用,オーバーレイ,T05|T08
 レーザーテック,2026-11-27,新製品 EUV露光プロセス向けウェハ裏⾯異物検査装置DHIOSシリーズ「BS300」を発表,https://www.lasertec.co.jp/news/2026/20261127_3941.html,2026-12-13,採用,EUV,T03
 メガチップス,2026-11-27,自己株式の消却に関するお知らせ,https://pdf.irpocket.com/C6875/xoA3/Bj3y/zT4i/WnBx.pdf,2026-12-13,除外,,
 ソフトバンク,2026-11-27,日本初、「Infrinia AI Cloud OS」が「Kubernetes Conformance」と「Kubernetes AI Conformance」の二つの認証を取得～国際的な標準仕様への準拠により、AIワークロードの相互運用性の向上とグローバル展開を推進～,https://www.softbank.jp/corp/news/press/sbkk/2026/20261127_01/,2026-12-12,未分類,,
@@ -910,7 +910,7 @@ JAXA,2026-06-12,H3ロケット6号機（30形態試験機）の打上げ結果,h
 理研,2026-06-11,機械学習が解き明かす冠動脈疾患の「希少遺伝子変異」,https://www.riken.jp/press/2026/20260611_1/index.html,2026-12-12,未分類,,
 ローム,2026-06-11,600V耐圧Super Junction MOSFETに高放熱・表面実装パッケージが新登場,https://www.rohm.co.jp/news-detail?news-title=2026-06-11_news_super-junction-mosfet&defaultGroupId=false,2026-12-12,採用,MOSFET|パッケージ,T17|T08
 メガチップス,2026-06-11,自己株式立会外買付取引（ToSTNeT-3）による自己株式の取得結果 及び取得終了に関するお知らせ,https://pdf.irpocket.com/C6875/ccdN/o8L7/qeCX.pdf,2026-12-13,除外,,
-テルモ,2026-06-11,厚生労働省「令和8年度 医療技術等国際展開推進事業」に採択 テルモ、ケニアで培ったカテーテル治療人材育成モデルを高度化・東アフリカへ展開,https://www.terumo.co.jp/newsrelease/detail/20260611/11356,2026-12-13,未分類,,
+テルモ,2026-06-11,厚生労働省「令和8年度 医療技術等国際展開推進事業」に採択 テルモ、ケニアで培ったカテーテル治療人材育成モデルを高度化・東アフリカへ展開,https://www.terumo.co.jp/newsrelease/detail/20260611/11356,2026-12-13,採用,カテーテル,T27
 キオクシア,2026-06-11,キオクシアのAI向けSSDがInterop Tokyo 2026の「Best of Show Award」サーバー＆ストレージ部門で準グランプリと審査員特別賞を受賞,https://www.kioxia.com/ja-jp/business/news/2026/20260611-1.html,2026-12-12,採用,SSD,T13
 NTTドコモビジネス,2026-06-11,NTTドコモビジネス、衛星ブロードバンド通信サービス「Amazon Leo」の認定再販事業者契約を締結,https://www.ntt.com/about-us/press-releases/news/article/2026/0611_3.html,2026-12-12,未分類,,
 NTTドコモビジネス,2026-06-11,役員の人事について,https://www.ntt.com/about-us/press-releases/news/article/2026/0611_2.html,2026-12-12,除外,,
@@ -1225,7 +1225,7 @@ JSR,2026-04-06,臨時報告書（届出を要しない株券等又は新株予�
 理研,2026-04-03,放射光実験の大容量データの即時圧縮技術を開発,https://www.riken.jp/press/2026/20260403_1/index.html,2026-12-12,未分類,,
 メガチップス,2026-04-03,自己株式の取得状況に関するお知らせ,https://pdf.irpocket.com/C6875/LseR/rcCR/fab1.pdf,2026-12-13,除外,,
 ソフトバンク,2026-04-03,マイクロソフトとソフトバンクが国内AIインフラの選択肢拡大に向けて協業～「Microsoft Azure」でソフトバンクのAI計算基盤を活用できるソリューションの共同開発に向けて検討を開始～,https://www.softbank.jp/corp/news/press/sbkk/2026/20260403_01/,2026-12-12,未分類,,
-テルモ,2026-04-02,テルモ、遠位橈骨動脈用止血デバイス「TR Band™ Distal」を発売 カテーテル治療時の安全かつ確実な止血を目指すと共に、簡便な止血管理にも寄与,https://www.terumo.co.jp/newsrelease/detail/20260402/11256,2026-12-13,未分類,,
+テルモ,2026-04-02,テルモ、遠位橈骨動脈用止血デバイス「TR Band™ Distal」を発売 カテーテル治療時の安全かつ確実な止血を目指すと共に、簡便な止血管理にも寄与,https://www.terumo.co.jp/newsrelease/detail/20260402/11256,2026-12-13,採用,カテーテル,T27
 ソフトバンク,2026-04-02,「Starlink」を活用した衛星とスマートフォンとの直接通信サービスの提供について,https://www.softbank.jp/corp/news/press/sbkk/2026/20260402_01/,2026-12-12,除外,,
 キオクシア,2026-04-02,AI・GPU 主導のワークロードに最適化したSuper High IOPS SSD「KIOXIA GPシリーズ」が、CFMS 2026の「フラッシュメモリ＆SSD AIリーダーシップ賞」を受賞,https://www.kioxia.com/ja-jp/business/news/2026/20260402-1.html,2026-12-12,採用,フラッシュメモリ|GPU|SSD,T13|T11
 NTTドコモビジネス,2026-04-02,Starlink衛星とスマートフォンの直接通信サービス「docomo Starlink Direct」を4月27日から提供開始,https://www.ntt.com/about-us/press-releases/news/article/2026/0402.html,2026-12-12,未分類,,
@@ -1540,7 +1540,7 @@ NTTドコモビジネス,2026-01-26,NTT版LLM(大規模言語モデル)「tsuzum
 東京エレクトロン,2026-01-22,「Clarivate Top 100 グローバル・イノベーター 2026」を受賞,https://www.tel.co.jp/news/topics/2026/20260122_001.html,2026-12-12,未分類,,
 富士通,2026-01-22,みずほ銀行と富士通、受発注・決済領域における中堅・中小企業向け新サービス創出に向けた企画・開発を開始,https://global.fujitsu/ja-jp/pr/news/2026/01/22-01,2026-12-12,未分類,,
 ファナック,2026-01-22,「Clarivate Top 100 グローバル・イノベーター2026」を受賞 技術革新と知財戦略で世界のトップ100社に5年連続で選出,https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260122.html,2026-12-13,未分類,,
-テルモ,2026-01-22,テルモ、下肢動脈用の薬剤塗布バルーンカテーテル「Kanshas」を日本で発売,https://www.terumo.co.jp/newsrelease/detail/20260122/11106,2026-12-13,未分類,,
+テルモ,2026-01-22,テルモ、下肢動脈用の薬剤塗布バルーンカテーテル「Kanshas」を日本で発売,https://www.terumo.co.jp/newsrelease/detail/20260122/11106,2026-12-13,採用,カテーテル,T27
 キオクシア,2026-01-22,第15回「Clarivate Top 100 グローバル・イノベーター2026」を受賞,https://www.kioxia.com/ja-jp/about/news/2026/20260122-1.html,2026-12-12,未分類,,
 理研,2026-01-21,廃棄高機能プラスチックの再資源化技術を開発,https://www.riken.jp/press/2026/20260121_4/index.html,2026-12-12,未分類,,
 理研,2026-01-21,ナノスケールらせん型デバイスでダイオード効果を観測,https://www.riken.jp/press/2026/20260121_3/index.html,2026-12-12,未分類,,
@@ -2033,7 +2033,7 @@ NTTドコモビジネス,2025-09-26,「docomo business RINK®」において、�
 富士フイルム,2025-09-25,米国ノースカロライナ州にバイオ医薬品の大型製造工場を開設,https://www.fujifilm.com/jp/ja/news/list/12994,2026-12-12,未分類,,
 ルネサス,2025-09-25,モータ制御用マイコンとして最高性能となる1GHz動作の産業イーサネット対応32ビットマイコン「RA8T2」を発売,https://www.renesas.com/ja/about/newsroom/renesas-delivers-new-motor-control-mcus-industry-leading-performance-and-high-speed-networking,2026-12-12,採用,マイコン,T10
 ミライズ,2025-09-25,EuMC/EuRAD2025に論文「76.5 GHz Hybrid Phased Array Radar with Grating-lobes-free Array Distribution for Automotive Radar Applications」が掲載されました,https://ieeexplore.ieee.org/document/11235203,2026-12-12,採用,radar,T16
-テルモ,2025-09-25,テルモ、日本初の留置針型ミッドラインカテーテル「サーフローMidela」を発売 患者さんと医療従事者の負担軽減に貢献,https://www.terumo.co.jp/newsrelease/detail/20250925/10931,2026-12-13,未分類,,
+テルモ,2025-09-25,テルモ、日本初の留置針型ミッドラインカテーテル「サーフローMidela」を発売 患者さんと医療従事者の負担軽減に貢献,https://www.terumo.co.jp/newsrelease/detail/20250925/10931,2026-12-13,採用,カテーテル,T27
 ソフトバンク,2025-09-25,「日本語コピーライティング特化型生成AI」の開発に向けた共同研究を開始～“心を動かす日本語の広告コピー”を生成して、広告マーケティング領域でのさまざまな活用を目指す～,https://www.softbank.jp/corp/news/press/sbkk/2025/20250925_01/,2026-12-12,未分類,,
 理研,2025-09-24,根本的な治療法のないシェーグレン病、自己抗体の違いで病態が異なることを解明,https://www.riken.jp/press/2025/20250924_2/index.html,2026-12-12,未分類,,
 理研,2025-09-24,極限環境紅藻 Cyanidium caldarium NIES-551 における光化学系I–集光性色素タンパク質複合体の系統特異的特徴を解明,https://www.riken.jp/press/2025/20250924_1/index.html,2026-12-12,未分類,,
@@ -2274,7 +2274,7 @@ JAXA,2025-07-11,国際宇宙ステーション長期滞在クルー油井亀美�
 キオクシア,2025-07-10,「TECHNO-FRONTIER 2025」での講演と展示について,https://www.kioxia.com/ja-jp/business/news/2025/20250710-1.html,2026-12-12,未分類,,
 理研,2025-07-09,デンプン貯蔵器官アミロプラストの増殖の仕組み,https://www.riken.jp/press/2025/20250709_1/index.html,2026-12-12,未分類,,
 ルネサス,2025-07-09,RAファミリを拡充し、電動工具や家電などのシングルモータ制御用に最適化した「RA2T1」を発売,https://www.renesas.com/ja/about/newsroom/renesas-debuts-best-class-mcus-optimized-single-motor-applications-including-power-tools-home,2026-12-12,未分類,,
-テルモ,2025-07-09,テルモ、ケニアでカテーテル治療技術の普及に向けたトレーニング事業を実施 厚生労働省「令和7年度 医療技術等国際展開推進事業」に採択,https://www.terumo.co.jp/newsrelease/detail/20250709/10851,2026-12-13,未分類,,
+テルモ,2025-07-09,テルモ、ケニアでカテーテル治療技術の普及に向けたトレーニング事業を実施 厚生労働省「令和7年度 医療技術等国際展開推進事業」に採択,https://www.terumo.co.jp/newsrelease/detail/20250709/10851,2026-12-13,採用,カテーテル,T27
 ソフトバンク,2025-07-09,"「ワイモバ 超！感謝祭」を8月1日に開始～家族や友人に紹介すると、紹介された方1人につき2,500円相当のPayPayポイントをプレゼントする紹介キャンペーンなどを実施！～",https://www.softbank.jp/corp/news/press/sbkk/2025/20250709_01/,2026-12-12,除外,,
 キオクシア,2025-07-09,次世代モバイル機器向けUFS 4.1対応組み込み式フラッシュメモリ製品のサンプル出荷について,https://www.kioxia.com/ja-jp/business/news/2025/20250709-1.html,2026-12-12,採用,フラッシュメモリ,T13
 NIMS,2025-07-09,高エントロピー酸化物で低抵抗・高性能TMR素子を実現 〜 大容量磁気ストレージでスマート社会を支える新材料 〜,https://www.nims.go.jp/press/2025/07/202507090.html,2026-12-12,未分類,,
@@ -2375,7 +2375,7 @@ NIMS,2025-06-18,トンネル磁気抵抗 (TMR) に対する新理論を提案 �
 理研,2025-06-17,クローン性造血・遺伝要因・環境要因の複雑な関係を解明,https://www.riken.jp/press/2025/20250617_2/index.html,2026-12-12,未分類,,
 理研,2025-06-17,1光子で2原子を同時励起する現象を観測,https://www.riken.jp/press/2025/20250617_1/index.html,2026-12-12,未分類,,
 東京エレクトロン,2025-06-17,株式報酬型ストックオプション（新株予約権）の発行に関するお知らせ,https://www.tel.co.jp/news/ir/2025/vhv2qd00000000ie-att/20250617_001.pdf,2026-12-12,未分類,,
-テルモ,2025-06-17,テルモとMedHub-AI、プログラム医療機器AutocathFFR™の販売契約を締結 AI技術によるデジタルソリューションで、低侵襲かつ短時間での心臓カテーテル検査の提供を目指す,https://www.terumo.co.jp/newsrelease/detail/20250617/10726,2026-12-13,未分類,,
+テルモ,2025-06-17,テルモとMedHub-AI、プログラム医療機器AutocathFFR™の販売契約を締結 AI技術によるデジタルソリューションで、低侵襲かつ短時間での心臓カテーテル検査の提供を目指す,https://www.terumo.co.jp/newsrelease/detail/20250617/10726,2026-12-13,採用,カテーテル,T27
 キオクシア,2025-06-17,執行役員人事に関するお知らせ,https://www.kioxia-holdings.com/ja-jp/news/2025/20250617-1.html,2026-12-12,除外,,
 NTTドコモビジネス,2025-06-17,手術支援ロボット「hinotori™ サージカルロボットシステム」を用いた欧州と日本間で初となる遠隔手術の実証実験に成功,https://www.ntt.com/about-us/press-releases/news/article/2025/0617_2.html,2026-12-12,採用,ロボット,T24
 理研,2025-06-16,初期発生における遺伝子発現の仕組みを解明,https://www.riken.jp/press/2025/20250616_2/index.html,2026-12-12,未分類,,
@@ -3432,7 +3432,7 @@ JAXA,2024-08-09,観測ロケットS-520-34号機実験の延期,https://www.jaxa
 キオクシア,2024-08-08,キオクシアのSSD向けRAIDオフロード技術が「FMS: the Future of Memory and Storage」の「Best of Show Award」を受賞,https://www.kioxia.com/ja-jp/business/news/2024/20240808-1.html,2026-12-12,採用,SSD,T13
 アドバンテスト,2024-08-08,トピックス SoCテスト・システムV93000が発売から25周年,https://www.advantest.com/ja/news/2024/20240808.html,2026-12-12,採用,SoC,T10
 理研,2024-08-07,ドーパミンによるアミロイドβ分解機構の発見,https://www.riken.jp/press/2024/20240807_1/index.html,2026-12-12,未分類,,
-テルモ,2024-08-07,テルモ、ケニアでの心臓カテーテル治療（PCI）の普及と定着に貢献 厚生労働省「令和6年度医療技術等国際展開推進事業」に採択,https://www.terumo.co.jp/newsrelease/detail/20240807/10386,2026-12-13,未分類,,
+テルモ,2024-08-07,テルモ、ケニアでの心臓カテーテル治療（PCI）の普及と定着に貢献 厚生労働省「令和6年度医療技術等国際展開推進事業」に採択,https://www.terumo.co.jp/newsrelease/detail/20240807/10386,2026-12-13,採用,カテーテル,T27
 キオクシア,2024-08-07,次世代グリーンデータセンター向け光インターフェース採用の広帯域SSDの開発について,https://www.kioxia.com/ja-jp/business/news/2024/20240807-1.html,2026-12-12,採用,SSD,T13
 オリンパス,2024-08-07,オリンパス株式会社 役員人事,https://www.olympus.co.jp/news/2024/nr02730.html,2026-12-13,除外,,
 理研,2024-08-06,結婚によるつながりと競合が親族構造を生む,https://www.riken.jp/press/2024/20240806_1/index.html,2026-12-12,未分類,,
@@ -3922,7 +3922,7 @@ NTTドコモビジネス,2024-03-22,ドローンを活用した完全無人巡�
 ルネサス,2024-03-21,産業用センサや計測機器、スマートメータ向けに豊富な周辺機能を搭載したマイコン「RA2A2」を発売,https://www.renesas.com/ja/about/newsroom/new-renesas-mcus-high-resolution-analog-and-over-air-update-support-help-customer-systems-conserve,2026-12-12,採用,マイコン|計測,T10
 ファナック,2024-03-21,FANUC Robot M-2000 i A 第70回「大河内記念生産特賞」受賞,https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2024/news20240321.html,2026-12-13,採用,robot,T24
 テルモ,2024-03-21,テルモ、「Nextなでしこ 共働き・共育て支援企業」に選定 共働き・共育て支援の取り組みが優れた企業として、経済産業省と東京証券取引所から評価,https://www.terumo.co.jp/newsrelease/detail/20240321/10261,2026-12-13,未分類,,
-テルモ,2024-03-21,テルモ山口工場、開発製造受託(CDMO)の増設生産設備が本格稼働 新たなカテーテル関連製品の生産設備増設の決定と、将来の工場拡張に向けた土地も取得,https://www.terumo.co.jp/newsrelease/detail/20240321/10256,2026-12-13,未分類,,
+テルモ,2024-03-21,テルモ山口工場、開発製造受託(CDMO)の増設生産設備が本格稼働 新たなカテーテル関連製品の生産設備増設の決定と、将来の工場拡張に向けた土地も取得,https://www.terumo.co.jp/newsrelease/detail/20240321/10256,2026-12-13,採用,カテーテル,T27
 ソフトバンク,2024-03-21,NEDO事業においてソフトバンクが遅延制約下でスループットを最大化するシステムを開発～エッジのみ処理に比べ2倍の実効スループット達成で、自動運転などへの応用に期待～,https://www.softbank.jp/corp/news/press/sbkk/2024/20240321_01/,2026-12-12,採用,自動運転,T25
 理研,2024-03-20,ガラクトースバイオセンサーの開発,https://www.riken.jp/press/2024/20240320_1/index.html,2026-12-12,未分類,,
 理研,2024-03-19,ゴルジ体の一生の時空間ダイナミクス,https://www.riken.jp/press/2024/20240319_1/index.html,2026-12-12,未分類,,
@@ -4244,8 +4244,8 @@ JSR,2024-01-01,2024年 年頭のご挨拶,https://www.jsr.co.jp/news/2024/202401
 富士フイルム,,クラス最高倍率 *1 30倍ズーム「FUJINON UA30x7.3BERD」 クラス最広角 *2 4mm・最高倍率 *2 16倍ズーム「FUJINON UA16x4BERD」新開発,https://www.fujifilm.com/jp/ja/news/list/13397,2026-12-12,未分類,,
 マイクロン,,"Micron Technology to Report Fiscal First Quarter Results on December 17, 2026",https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx,2026-12-12,除外,,
 IEDM,2026-12-12,Technology Trends in the IDM Semiconductor Business,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e,2026-12-13,未分類,,
-IEDM,2026-12-12,Driving AI Memory Innovation: From Device Technology to AI Memory Platform,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#4e2d8de8c5,2026-12-13,未分類,,
-IEDM,2026-12-12,Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91,2026-12-13,採用,PIM,T11
+IEDM,2026-12-12,Driving AI Memory Innovation: From Device Technology to AI Memory Platform,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#4e2d8de8c5,2026-12-13,採用,AI Memory,T12
+IEDM,2026-12-12,Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91,2026-12-13,採用,AI Memory|PIM,T12|T11
 IEDM,2026-12-12,AI Driven Semiconductor Paradigm Shift: Optimizing the Semiconductor Industry from Device Scaling to System Integration,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#5c90fc2a16,2026-12-13,未分類,,
 SSDM,2026-09-14,World first free-standing (111) heteroepitaxial diamondwithout twin grown on Sapphire substrate,https://www.ssdm.jp/2026/invitedspeakers.html#609635191a,2026-12-13,未分類,,
 SSDM,2026-09-14,"Vertical GaN devices, and implantation technology for vertical GaN",https://www.ssdm.jp/2026/invitedspeakers.html#86352f1c95,2026-12-13,採用,GaN,T17
@@ -4292,7 +4292,7 @@ SSDM,2026-09-14,Epitaxy growth of 2D p-type semiconductors with continuous cryst
 SSDM,2026-09-14,"Energy-Efficient MTJ-based Probabilistic Ising Processors: Device, Architecture, and Scaling",https://www.ssdm.jp/2026/invitedspeakers.html#fad25aa16f,2026-12-13,未分類,,
 SSDM,2026-09-14,Electrical Characteristics of Enhancement-mode Ultra-Thin InGaSnOx (IGTO) Channel Thin-Film Transistors,https://www.ssdm.jp/2026/invitedspeakers.html#e650648fd3,2026-12-13,未分類,,
 SSDM,2026-09-14,Efficient spin-charge conversion at room temperature with ferroelectrics: Enabling FESO,https://www.ssdm.jp/2026/invitedspeakers.html#68952d6104,2026-12-13,採用,ferroelectric,T13
-SSDM,2026-09-14,Device-to-Package Co-Design of Vertically Integrated FeRAM for Efficient AI Memory,https://www.ssdm.jp/2026/invitedspeakers.html#66a7c2e41c,2026-12-13,採用,FeRAM,T13
+SSDM,2026-09-14,Device-to-Package Co-Design of Vertically Integrated FeRAM for Efficient AI Memory,https://www.ssdm.jp/2026/invitedspeakers.html#66a7c2e41c,2026-12-13,採用,AI Memory|FeRAM,T12|T13
 SSDM,2026-09-14,Development of Solid-State Electrochemical Thermal Transistors,https://www.ssdm.jp/2026/invitedspeakers.html#6fbc2a6628,2026-12-13,未分類,,
 SSDM,2026-09-14,Development of Scalable Highly Integrated Quantum Bit Error Correction System,https://www.ssdm.jp/2026/invitedspeakers.html#1e73c00fe2,2026-12-13,採用,quantum,T21
 SSDM,2026-09-14,Development of Polymer-Blend Organic Electrochemical Transistors Based on Structure–Property Relationships,https://www.ssdm.jp/2026/invitedspeakers.html#f30535bbb0,2026-12-13,未分類,,
@@ -4330,7 +4330,7 @@ IEDM,2025-12-06,Progress Towards Demonstration of Ga2O3 based Power Modules,http
 IEDM,2025-12-06,Physical Computing with Coupled Oscillators - Current Progress and Future Directions,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#31b6536706,2026-12-13,未分類,,
 IEDM,2025-12-06,Photonic Interconnect for Next-Generation AI Systems,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#fc3b1d8ca5,2026-12-13,採用,photonic,T20
 IEDM,2025-12-06,Parallel Probabilistic Ising Architectures for Next Generation Computing,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#c5823ae1e8,2026-12-13,未分類,,
-IEDM,2025-12-06,Oxide-semiconductor Channel Transistor DRAM (OCTRAM) for High-density and Low-power AI memory,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#d97ca25108,2026-12-13,採用,DRAM,T12
+IEDM,2025-12-06,Oxide-semiconductor Channel Transistor DRAM (OCTRAM) for High-density and Low-power AI memory,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#d97ca25108,2026-12-13,採用,AI Memory|DRAM,T12
 IEDM,2025-12-06,Oxide Semiconductor: Technology and Applications,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#a093b5e370,2026-12-13,採用,oxide semiconductor,T04
 IEDM,2025-12-06,Monolithic 3D SRAMs using Thin-Film Transistors: Opportunities and Challenges,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#ea8d72211f,2026-12-13,未分類,,
 IEDM,2025-12-06,Modern YIG Micromachining Techniques for Tunable Microwave Components,https://ieee-iedm.org/wp-content/uploads/2026/11/IEDM-2025-Final-Program-v5.pdf#c8bcc500e7,2026-12-13,未分類,,

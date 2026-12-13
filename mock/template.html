@@ -14,23 +14,14 @@ aside>*{flex-shrink:0}
 .mascot .copy{font-size:11px;color:var(--text-secondary);margin-top:4px}
 .mascot .copy2{font-size:9.5px;color:var(--text-secondary);margin-top:2px;line-height:1.4;padding:0 6px}
 .viz-root{
-  color-scheme:light;
-  /* toru指定パレット：#1e1610 #d3ad8b #fcce8d #f3ede3 #f95142 #ff8f46 #f2bb4e #84a3a5 #4d7c71 #405987 #1f2f49 */
-  --surface-1:#f3ede3; --surface-2:#fbf8f3; --line:#d3ad8b;
-  --text-primary:#1e1610; --text-secondary:#7e776f;
-  --ph-1:#84a3a5; --ph-2:#4d7c71; --ph-3:#405987; --ph-4:#1f2f49; --seq-0:#ebe4d8; --seq-1:#dedbd8; --seq-2:#bdc1c7; --seq-3:#9aa3b5; --seq-4:#6d7e9e; --seq-5:#405987;
-  --a:#ff8f46; --b:#4d7c71; --accent:#1f2f49; --head:#1f2f49; --head-text:#f3ede3;
-  --ok:#4d7c71; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#d3ad8b; --gap-bg:#fcce8d;
-}
-@media (prefers-color-scheme: dark){
-  :root:where(:not([data-theme="light"])) .viz-root{
-    color-scheme:dark;
-    --surface-1:#1e1610; --surface-2:#2a221b; --line:#4a3d31;
-    --text-primary:#f3ede3; --text-secondary:#b3a899;
-    --seq-0:#2a221b; --seq-1:#2b3346; --seq-2:#33425f; --seq-3:#405987; --seq-4:#5f7f99; --seq-5:#84a3a5;
-    --a:#ff8f46; --b:#84a3a5; --accent:#fcce8d; --head:#1f2f49; --head-text:#f3ede3;
-    --ok:#84a3a5; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#5a4532; --gap-bg:#5a3a1c;
-  }
+  /* ダーク固定（目に優しいため。toru 2026-12-13）。toru指定パレット：#1e1610 #d3ad8b #fcce8d #f3ede3 #f95142 #ff8f46 #f2bb4e #84a3a5 #4d7c71 #405987 #1f2f49 */
+  color-scheme:dark;
+  --surface-1:#1e1610; --surface-2:#2a221b; --line:#4a3d31;
+  --text-primary:#f3ede3; --text-secondary:#b3a899;
+  --ph-1:#84a3a5; --ph-2:#4d7c71; --ph-3:#405987; --ph-4:#1f2f49;
+  --seq-0:#2a221b; --seq-1:#2b3346; --seq-2:#33425f; --seq-3:#405987; --seq-4:#5f7f99; --seq-5:#84a3a5;
+  --a:#ff8f46; --b:#84a3a5; --accent:#fcce8d; --head:#1f2f49; --head-text:#f3ede3;
+  --ok:#84a3a5; --sign:#f2bb4e; --gapc:#f95142; --warn-bg:#5a4532; --gap-bg:#5a3a1c;
 }
 *{box-sizing:border-box}
 .timebar{flex:none;position:relative;padding:8px 24px 18px;background:var(--surface-2);border-bottom:2px solid var(--line);display:grid;grid-template-columns:200px 1fr;column-gap:16px;align-items:center}

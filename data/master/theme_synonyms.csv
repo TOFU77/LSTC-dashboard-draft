@@ -314,3 +314,8 @@ transceiver,T16
 mm-wave,T16
 DTCO,T09
 edge AI,T25
+オーバーレイ,T05|T08
+カテーテル,T27
+パルスオキシメータ,T27|T19
+Si-Cap,T15|T20
+AI Memory,T12
