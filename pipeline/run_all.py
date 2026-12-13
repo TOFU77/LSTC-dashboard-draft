@@ -37,7 +37,7 @@ def git_sync():
 
 
 def find_claude():
-    """claude コマンドを探す。環境変数 CLAUDE_CMD → PATH → Windows でよく入る場所 の順。"""
+    """claude コマンドを探す。環境変数 CLAUDE_CMD → PATH → Windows でよく入る場所 → デスクトップアプリ同梱（最新版）の順。"""
     if os.environ.get("CLAUDE_CMD") and os.path.exists(os.environ["CLAUDE_CMD"]): return os.environ["CLAUDE_CMD"]
     exe = shutil.which("claude")
     if exe: return exe
@@ -46,7 +46,12 @@ def find_claude():
               os.path.join(appdata, "npm", "claude.cmd"), os.path.join(home, ".claude", "local", "claude.exe"),
               os.path.join(home, ".claude", "local", "claude")]:
         if os.path.exists(c): return c
-    return None
+    # デスクトップアプリ同梱の claude.exe（版ごとにフォルダが変わるので、いちばん新しい版を選ぶ）
+    import glob, re as _re
+    local = os.environ.get("LOCALAPPDATA", os.path.join(home, "AppData", "Local"))
+    found = glob.glob(os.path.join(local, "Claude-Data", "*", "claude-code", "*", "*", "claude.exe"))
+    ver = lambda p: [int(x) for x in _re.findall(r"\d+", os.path.basename(os.path.dirname(os.path.dirname(p))))]
+    return max(found, key=ver) if found else None
 
 
 def summarize():
