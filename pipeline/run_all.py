@@ -36,10 +36,23 @@ def git_sync():
     print("▶ git pull：" + ((r.stdout.strip().splitlines() or ["最新"])[-1] if r.returncode == 0 else "失敗（" + r.stderr.strip()[:200] + "）"), flush=True)
 
 
+def find_claude():
+    """claude コマンドを探す。環境変数 CLAUDE_CMD → PATH → Windows でよく入る場所 の順。"""
+    if os.environ.get("CLAUDE_CMD") and os.path.exists(os.environ["CLAUDE_CMD"]): return os.environ["CLAUDE_CMD"]
+    exe = shutil.which("claude")
+    if exe: return exe
+    home = os.path.expanduser("~"); appdata = os.environ.get("APPDATA", os.path.join(home, "AppData", "Roaming"))
+    for c in [os.path.join(home, ".local", "bin", "claude.exe"), os.path.join(home, ".local", "bin", "claude"),
+              os.path.join(appdata, "npm", "claude.cmd"), os.path.join(home, ".claude", "local", "claude.exe"),
+              os.path.join(home, ".claude", "local", "claude")]:
+        if os.path.exists(c): return c
+    return None
+
+
 def summarize():
     """段5：PC の Claude Code を非対話（claude -p）で呼び、summary_input.md から summaries.json を書かせる。
     claude が無い・失敗した・JSON が壊れた場合は前回の summaries.json に戻して先へ進む（画面は前回の要約のまま）。"""
-    exe = shutil.which("claude")
+    exe = find_claude()
     if not exe:
         print("  [skip] claude コマンドが見つからないため、今月の動き（byAI）は前回のまま", file=sys.stderr); return
     path = os.path.join(SIG, "summaries.json"); backup = open(path, encoding="utf-8").read() if os.path.exists(path) else None
