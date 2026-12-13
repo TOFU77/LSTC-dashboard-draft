@@ -41,12 +41,17 @@ def main():
     sift = tomllib.load(open(os.path.join(ROOT, "pipeline", "config", "sift.toml"), "rb"))
     syn = load_synonyms()
     out, stat = [], {"除外": 0, "採用": 0, "未分類": 0}
-    for r in csv.DictReader(open(a.raw, encoding="utf-8-sig")):
+    rows = list(csv.DictReader(open(a.raw, encoding="utf-8-sig")))
+    conf = os.path.join(ROOT, "data", "signals", "conf_raw.csv")  # 学会の招待講演・受賞論文（collect_conf.py）。選び済みなので除外語は当てない
+    if os.path.exists(conf) and os.path.abspath(a.raw) == os.path.join(ROOT, "data", "signals", "raw.csv"):
+        rows += [dict(r, _conf=1) for r in csv.DictReader(open(conf, encoding="utf-8-sig"))]
+    for r in rows:
         t = unicodedata.normalize("NFKC", r["title"])  # 全角英数（ＳｏＣ）を半角に
         t_nospace = re.sub(r"(?<=(?<![A-Za-z])[A-Za-z]) (?=[A-Za-z](?![A-Za-z]))", "", t) if re.search(r"[ぁ-んァ-ン一-龥]", t) else t  # 日本語見出し中の「Ｓ ｏ Ｃ」の字間空白
         t = t_nospace
         org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
-        if any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"])):
+        if r.pop("_conf", None): pass
+        elif any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"])):
             r["status"] = "除外"; r["subtags"] = ""; r["themes"] = ""
         else:
             subs, themes = [], []
@@ -57,7 +62,7 @@ def main():
             r["status"] = "採用" if themes else "未分類"
         stat[r["status"]] += 1; out.append(r)
     with open(a.out, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=["org", "date", "title", "url", "collected", "status", "subtags", "themes"]); w.writeheader(); w.writerows(out)
+        w = csv.DictWriter(f, fieldnames=["org", "date", "title", "url", "collected", "status", "subtags", "themes"], extrasaction="ignore"); w.writeheader(); w.writerows(out)
     print(f"採用 {stat['採用']} / 未分類 {stat['未分類']} / 除外 {stat['除外']} → {a.out}")
 
 

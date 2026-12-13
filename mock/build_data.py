@@ -69,7 +69,7 @@ for s in sig:
     out_sig.append({"org": s["org"], "date": s["date"], "title": s["headline_summary"], "url": s["url"],
         "col": s["column"], "type": s["article_type"], "domains": [d for d in s["domain"].split("/") if d],
         "themes": ids, "sub": sub})
-pl = [{"id": p["player"], "name": p["official_name"], "country": p["country"], "mode": p["mode"]} for p in players]
+pl = [{"id": p["player"], "name": p["official_name"], "country": p["country"], "mode": p["mode"], "side": p.get("side") or "技術側"} for p in players]
 data = {"themes": out_themes + [{"id": "UNC", "name": "未分類", "cols": [], "first": None, "firstLabel": "", "barriers": [], "seeds": []}],
         "cols": COLS, "cases": out_cases, "signals": out_sig, "players": pl,
         "domains": ["自動車","医療","フィジカルAI","記憶産業","防衛防災","航空宇宙","エネルギー"]}

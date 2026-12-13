@@ -22,8 +22,11 @@ def org_counts(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--skip-collect", action="store_true"); a = ap.parse_args()
-    before = org_counts(os.path.join(SIG, "raw.csv"))
-    if not a.skip_collect: run(os.path.join(ROOT, "pipeline", "collect.py"))
+    before = org_counts(os.path.join(SIG, "raw.csv")) + org_counts(os.path.join(SIG, "conf_raw.csv"))
+    if not a.skip_collect:
+        run(os.path.join(ROOT, "pipeline", "collect.py"))
+        if os.path.exists(os.path.join(ROOT, "pipeline", "collect_conf.py")):
+            run(os.path.join(ROOT, "pipeline", "collect_conf.py"))  # 学会の招待講演・Best Paper
     run(os.path.join(ROOT, "pipeline", "sift_and_tag.py"))
     run(os.path.join(ROOT, "pipeline", "build_signals.py"))
     if not a.skip_collect: run(os.path.join(ROOT, "pipeline", "extract_targets.py"))  # 新しい採用記事の本文から目標年（1件1.5秒）
@@ -35,7 +38,7 @@ def main():
     run("assemble.py", "template.html", tmp, os.path.join(ROOT, "docs", "index.html"), cwd=os.path.join(ROOT, "mock"))
     os.remove(tmp)
 
-    after = org_counts(os.path.join(SIG, "raw.csv"))
+    after = org_counts(os.path.join(SIG, "raw.csv")) + org_counts(os.path.join(SIG, "conf_raw.csv"))
     orgs = [r["player"] for r in csv.DictReader(open(os.path.join(ROOT, "data", "master", "players.csv"), encoding="utf-8-sig"))]
     print("\n機関ごとの件数（収集の累計）")
     for o in orgs:

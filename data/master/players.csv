@@ -1,21 +1,40 @@
-﻿player,official_name,country,source_url,mode,note
-産総研,国立研究開発法人産業技術総合研究所,JP,https://www.aist.go.jp/,常設,
-NIMS,国立研究開発法人物質・材料研究機構,JP,https://www.nims.go.jp/,常設,
-理研,国立研究開発法人理化学研究所,JP,https://www.riken.jp/,常設,
-NTTドコモビジネス,NTTドコモビジネス株式会社,JP,https://www.ntt.com/,常設,
-ソニーセミコン,ソニーセミコンダクタソリューションズ株式会社,JP,https://www.sony-semicon.com/,常設,一覧は英語版が主
-ソフトバンク,ソフトバンク株式会社,JP,https://www.softbank.jp/,常設,
-富士通,富士通株式会社,JP,https://global.fujitsu/ja-jp/,常設,一覧はJavaScript描画
-ミライズ,株式会社ミライズテクノロジーズ,JP,https://www.mirise-techs.com/,常設,外部論文リンク集
-Rapidus,Rapidus株式会社,JP,https://www.rapidus.inc/,常設,日英重複あり
-富士フイルム,富士フイルム株式会社,JP,https://www.fujifilm.com/jp/ja/news,常設,消費者製品が多い
-Menlo,Menlo Research,SG,https://menlo.ai/blog,一時追加,AI 21社資料に登場。LLMローカル実行Jan、OSSヒューマノイドAsimov
-LSTC,技術研究組合最先端半導体技術センター,JP,https://www.lstc.jp/,常設,国プロ（NEDO）の中核。記事の多くはPDF
-信越化学,信越化学工業株式会社,JP,https://www.shinetsu.co.jp/jp/,常設,シリコンウェハ・フォトレジスト（T01・T02）
-アドバンテスト,株式会社アドバンテスト,JP,https://www.advantest.com/ja/,常設,半導体テスタ（T05）
-マイクロン,Micron Technology（マイクロンメモリジャパン）,US,https://investors.micron.com/,常設,DRAM・HBM（T12）。一覧は英語
-キオクシア,キオクシア株式会社,JP,https://www.kioxia.com/ja-jp/,常設,NAND（T13）
-ルネサス,ルネサス エレクトロニクス株式会社,JP,https://www.renesas.com/ja,常設,マイコン・SoC・アナログ（T10・T15）
-ローム,ローム株式会社,JP,https://www.rohm.co.jp/,常設,パワー・アナログ（T15・T17）
-東京エレクトロン,東京エレクトロン株式会社,JP,https://www.tel.co.jp/,常設,成膜・エッチング・洗浄などの製造装置（T04）
-DNP,大日本印刷株式会社,JP,https://www.dnp.co.jp/,常設,フォトマスク・半導体パッケージ部材（T03・T08）
+﻿player,official_name,country,source_url,mode,side,note
+産総研,国立研究開発法人産業技術総合研究所,JP,https://www.aist.go.jp/,常設,技術側,
+NIMS,国立研究開発法人物質・材料研究機構,JP,https://www.nims.go.jp/,常設,技術側,
+理研,国立研究開発法人理化学研究所,JP,https://www.riken.jp/,常設,技術側,
+NTTドコモビジネス,NTTドコモビジネス株式会社,JP,https://www.ntt.com/,常設,応用側,
+ソニーセミコン,ソニーセミコンダクタソリューションズ株式会社,JP,https://www.sony-semicon.com/,常設,技術側,一覧は英語版が主
+ソフトバンク,ソフトバンク株式会社,JP,https://www.softbank.jp/,常設,応用側,
+富士通,富士通株式会社,JP,https://global.fujitsu/ja-jp/,常設,応用側,一覧はJavaScript描画
+ミライズ,株式会社ミライズテクノロジーズ,JP,https://www.mirise-techs.com/,常設,技術側,外部論文リンク集
+Rapidus,Rapidus株式会社,JP,https://www.rapidus.inc/,常設,技術側,日英重複あり
+富士フイルム,富士フイルム株式会社,JP,https://www.fujifilm.com/jp/ja/news,常設,技術側,消費者製品が多い
+Menlo,Menlo Research,SG,https://menlo.ai/blog,一時追加,応用側,AI 21社資料に登場。LLMローカル実行Jan、OSSヒューマノイドAsimov
+LSTC,技術研究組合最先端半導体技術センター,JP,https://www.lstc.jp/,常設,コンソーシアム,国プロ（NEDO）の中核。記事の多くはPDF
+信越化学,信越化学工業株式会社,JP,https://www.shinetsu.co.jp/jp/,常設,技術側,シリコンウェハ・フォトレジスト（T01・T02）
+アドバンテスト,株式会社アドバンテスト,JP,https://www.advantest.com/ja/,常設,技術側,半導体テスタ（T05）
+マイクロン,Micron Technology（マイクロンメモリジャパン）,US,https://investors.micron.com/,常設,技術側,DRAM・HBM（T12）。一覧は英語
+キオクシア,キオクシア株式会社,JP,https://www.kioxia.com/ja-jp/,常設,技術側,NAND（T13）
+ルネサス,ルネサス エレクトロニクス株式会社,JP,https://www.renesas.com/ja,常設,技術側,マイコン・SoC・アナログ（T10・T15）
+ローム,ローム株式会社,JP,https://www.rohm.co.jp/,常設,技術側,パワー・アナログ（T15・T17）
+東京エレクトロン,東京エレクトロン株式会社,JP,https://www.tel.co.jp/,常設,技術側,成膜・エッチング・洗浄などの製造装置（T04）
+DNP,大日本印刷株式会社,JP,https://www.dnp.co.jp/,常設,技術側,フォトマスク・半導体パッケージ部材（T03・T08）
+SUMCO,株式会社SUMCO,JP,https://www.sumcosi.com/press/,常設,技術側,シリコンウェハ（T01）
+東京応化,東京応化工業株式会社,JP,https://www.tok.co.jp/,常設,技術側,フォトレジスト（T02）
+JSR,JSR株式会社,JP,https://www.jsr.co.jp/,常設,技術側,フォトレジスト・EUV材料（T02・T03）
+レーザーテック,レーザーテック株式会社,JP,https://www.lasertec.co.jp/,常設,技術側,マスク・ウェハ検査（T05）
+日立ハイテク,株式会社日立ハイテク,JP,https://www.hitachi-hightech.com/jp/ja/,常設,技術側,計測・検査（T05）
+ソシオネクスト,株式会社ソシオネクスト,JP,https://www.socionext.com/jp/,常設,技術側,カスタムSoC・設計（T09・T10・T14）
+メガチップス,株式会社メガチップス,JP,https://www.megachips.co.jp/,常設,技術側,ASIC・IP（T14）
+デンソー,株式会社デンソー,JP,https://www.denso.com/jp/ja/,常設,応用側,自動車
+トヨタ,トヨタ自動車株式会社,JP,https://global.toyota/jp/,常設,応用側,自動車
+オリンパス,オリンパス株式会社,JP,https://www.olympus.co.jp/,常設,応用側,医療
+テルモ,テルモ株式会社,JP,https://www.terumo.co.jp/,常設,応用側,医療
+JAXA,国立研究開発法人宇宙航空研究開発機構,JP,https://www.jaxa.jp/,常設,応用側,航空宇宙
+三菱電機,三菱電機株式会社,JP,https://www.mitsubishielectric.co.jp/,常設,応用側,航空宇宙・防衛（パワー半導体も）
+ファナック,ファナック株式会社,JP,https://www.fanuc.co.jp/,常設,応用側,フィジカルAI（産業用ロボット）
+安川電機,株式会社安川電機,JP,https://www.yaskawa.co.jp/,常設,応用側,フィジカルAI（産業用ロボット）
+ISSCC,IEEE International Solid-State Circuits Conference,US,https://www.isscc.org/,常設,学会,回路。プレナリー＋受賞論文
+IEDM,IEEE International Electron Devices Meeting,US,https://ieee-iedm.org/,常設,学会,デバイス。招待講演＋Best Paper
+VLSI,Symposium on VLSI Technology and Circuits,JP/US,https://www.vlsisymposium.org/,常設,学会,技術・回路。招待講演＋Best Paper
+SSDM,International Conference on Solid State Devices and Materials,JP,https://www.ssdm.jp/,常設,学会,デバイス・材料。招待講演＋Award
