@@ -366,14 +366,13 @@ function render(){
   // legend
   document.getElementById("legend").innerHTML = CONN ?
     `<span>到達フェーズ（つながりの記事のうち最も進んだもの）</span>` + [1,2,3,4].map(k=>`<span><span class="sw" style="background:var(--ph-${k})"></span>${PHN[k]}</span>`).join("") + `<span>数字はつながりの記事の件数（共=共同研究・国プロ・標準化、実=実証、製=製品発表、量=量産・拠点）</span>` :
-    `<span>記事件数</span>` + ["seq-1","seq-2","seq-3","seq-4","seq-5"].map((c,i)=>`<span><span class="sw" style="background:var(--${c})"></span>${["1","2","3–4","5–7","8+"][i]}</span>`).join("") +
+    `<span>記事件数（表示中の最大に合わせて色の段階を変える）</span><span id="lgSeq"></span>` +
     (S.a||S.b ? `<span><span class="sw" style="background:var(--a)"></span>A: ${esc(S.a||"-")}</span><span><span class="sw" style="background:var(--b)"></span>B: ${esc(S.b||"-")}</span>` : "") +
     (ti.Y0 < 2024 ? `<span>※実記事は主に2024年以降（ミライズの論文のみ2020年から）。それより前は主に資料の事例</span>` : "");
   // tabs (mobile)
   const st = Math.max(0, Math.min(S.tab, cols.length-2)), vis = i => i===st || i===st+1;  // スマホは隣り合う2列を表示
   document.getElementById("colTabs").innerHTML = cols.map((c,i)=>`<button class="${vis(i)?"on":""}" data-tab="${i}">${c}</button>`).join("");
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab; save(); render();});
-  const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
   let h = `<thead><tr><th class="rowh">大テーマ</th>` + cols.map((c,i)=>`<th class="${!vis(i)?"hidecol":""}">${c}</th>`).join("") + `</tr></thead><tbody>`;
   const TH = Object.fromEntries(D.themes.map(t=>[t.id,t]));
   const hit = (s, ids) => s.themes.some(t=>ids.includes(t));
@@ -422,7 +421,7 @@ function render(){
       const phc = [0,0,0,0,0]; cell.forEach(x=>phc[PH[x.type]||0]++); const mx = CONN ? Math.max(0, ...cell.map(x=>PH[x.type]||0)) : 0;
       const na = S.a ? cell.filter(s=>s.org===S.a).length : 0, nb = S.b ? cell.filter(s=>s.org===S.b).length : 0;
       const empty = !cell.length && !cc.length;
-      r += `<td class="${!vis(i)?"hidecol":""} ${allNosrc?"nosrc":""} ${empty?"empty":""}" style="${CONN ? (mx?`background:var(--ph-${mx});${mx>=2?"color:#f3ede3":""}`:"") : (cell.length?`background:var(--${level(cell.length)});${cell.length>=5?"color:#f3ede3":""}`:"")}" data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
+      r += `<td class="${!vis(i)?"hidecol":""} ${allNosrc?"nosrc":""} ${empty?"empty":""}" style="${CONN ? (mx?`background:var(--ph-${mx});${mx>=2?"color:#f3ede3":""}`:"") : ""}" ${!CONN&&cell.length?`data-n="${cell.length}"`:""} data-t="${ids.join(",")}" data-l="${esc(label)}" data-c="${esc(c)}">
         ${cell.length?`<span class="n">${cell.length}</span>`:""}${CONN&&cell.length?`<div class="phs">${["","共","実","製","量"].map((k,j)=>j&&phc[j]?`${k}${phc[j]}`:"").filter(Boolean).join(" ")}</div>`:""}
         ${cell.length?(()=>{ const cnt={}; cell.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const k=Object.entries(cnt).sort((p,q)=>q[1]-p[1]); const top=k.slice(0,3);
           return `<div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}${k.length>3?`<span class="tag more">他${k.length-3}</span>`:""}</div>`; })():""}
@@ -442,6 +441,7 @@ function render(){
     D.themes.forEach(t => { h += rowHtml([t.id], t.id==="UNC"?"未分類":`${t.id} ${t.name}`, "single"); });
   }
   const g = document.getElementById("grid"); g.innerHTML = h + "</tbody>";
+  { const lg = shade(g), el = document.getElementById("lgSeq"); if (el) el.outerHTML = lg; }
   document.querySelector("main").style.setProperty("--mh", document.getElementById("mainHead").offsetHeight+"px");
   g.querySelectorAll("button.sumbtn").forEach(b => b.onclick = e => { e.stopPropagation(); openSummary(b.dataset.sum.split(","), b.dataset.l, b); });
   g.querySelectorAll("button.tog").forEach(b => b.onclick = e => { e.stopPropagation(); S.open[b.dataset.g] = !S.open[b.dataset.g]; save(); render(); });
@@ -462,6 +462,20 @@ let L2COLS = L2BASE.concat([{k:"t2027",name:"2027（目標）"}]);
 function l2Cols(sg){ const ys=[...new Set(sg.filter(s=>s.target).map(s=>Math.min(s.target,2031)))].filter(y=>y>=2027).sort();
   if(!ys.length) ys.push(2027); return L2BASE.concat(ys.map(y=>({k:"t"+y, y, name: y>=2031?"2031〜（目標）":y+"（目標）"}))); }
 
+// 色分けのしきい値：表示中のセルの最大件数に合わせて5段階を決める（最大5件以下は均等、それより多いと対数目盛）
+function seqThresholds(M){
+  if (M <= 0) return [];
+  if (M <= 5) return [1,2,3,4,5].map(k => Math.ceil(k*M/5)).filter((v,i,a)=>a.indexOf(v)===i);
+  const t = []; for (let k=1; k<=5; k++){ let v = k===5 ? M : Math.round(Math.pow(M, k/5)); if (t.length && v <= t[t.length-1]) v = t[t.length-1]+1; if (v >= M && k<5) v = Math.min(v, M-(5-k)); t.push(v); }
+  return t.filter((v,i,a)=>v>=1 && (i===0 || v>a[i-1]));
+}
+function shade(g){
+  const tds = [...g.querySelectorAll("td[data-n]")], M = Math.max(0, ...tds.map(td=>+td.dataset.n));
+  const thr = seqThresholds(M), off = 5 - thr.length;  // 段階が少ないときは濃い側に寄せる
+  const lv = n => { const i = thr.findIndex(v => n <= v); return i < 0 ? 5 : i + 1 + off; };
+  tds.forEach(td => { const k = lv(+td.dataset.n); td.style.background = `var(--seq-${k})`; if (k >= 4) td.style.color = "#f3ede3"; });
+  return thr.map((v,i) => { const lo = i ? thr[i-1]+1 : 1; return `<span><span class="sw" style="background:var(--seq-${i+1+off})"></span>${lo===v?v:`${lo}–${v}`}</span>`; }).join("");
+}
 function l2Sigs(dom){ return D.signals.filter(s => on(S.pl,s.org) && on(S.st,s.sub) && s.domains.includes(dom) && !s.themes.includes("UNC")); }
 function l2Cases(dom){ return on(S.pl,"資料") ? D.cases.filter(c => (c.domain||"").split("/").includes(dom)) : []; }
 function renderL2(){
@@ -472,7 +486,6 @@ function renderL2(){
   const sg = l2Sigs(dom), cs = l2Cases(dom);
   L2COLS = l2Cols(sg);
   const ids = D.themes.filter(t => t.id!=="UNC" && (sg.some(s=>s.themes.includes(t.id)) || cs.some(c=>c.theme===t.id))).map(t=>t.id);
-  const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
   const cellItems = (tid, k) => k==="past" ? cs.filter(c=>c.theme===tid) : k.startsWith("t") ? sg.filter(s=>s.themes.includes(tid) && s.target && Math.min(s.target,2031)===+k.slice(1)) : sg.filter(s=>s.themes.includes(tid) && s.date.startsWith(k));
   const st2 = Math.max(0, Math.min(S.l2tab??3, L2COLS.length-2)), hc = i => (i===st2||i===st2+1) ? "" : "hidecol";  // スマホは隣り合う2列
   document.getElementById("colTabs").innerHTML = L2COLS.map((c,i)=>`<button class="${hc(i)?"":"on"}" data-tab2="${i}">${c.k==="past"?"事例":c.k.startsWith("t")?c.name.replace("（目標）","目標"):c.name}</button>`).join("");
@@ -485,13 +498,13 @@ function renderL2(){
       if (c.k==="past") { h += `<td class="${hcls}" data-l2t="${tid}" data-l2k="past">${it.length?`<div class="cs">${[...new Map(it.map(x=>[x.event,x])).values()].slice(0,4).map(x=>`<span class="chip ${x.status.startsWith("接続")?"c":x.status.startsWith("兆し")?"s":"u"}" title="${esc(x.decade+" "+x.event)}">${esc(x.decade.replace("s","年代"))} ${esc(x.app.slice(0,8))}</span>`).join("")}</div>`:""}</td>`; return; }
       if (c.k.startsWith("t")) { h += `<td class="tgt ${hcls}" data-l2t="${tid}" data-l2k="${c.k}">${it.length?`<span class="tdot" title="この年を実装・量産の目標とする記事">◎ ${it.length}</span>${it.slice(0,2).map(x=>`<div class="fi">${esc(x.org)}：${esc(x.title.length>24?x.title.slice(0,24)+"…":x.title)}${x.targetSrc==="推定"?"（推定）":""}</div>`).join("")}`:""}</td>`; return; }
       const cnt={}; it.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
-      h += `<td class="${hcls}" data-l2t="${tid}" data-l2k="${c.k}" style="${it.length?`background:var(--${level(it.length)});${it.length>=5?"color:#f3ede3":""}`:""}">${it.length?`<span class="n">${it.length}</span><div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}</div>`:""}</td>`;
+      h += `<td class="${hcls}" data-l2t="${tid}" data-l2k="${c.k}" ${it.length?`data-n="${it.length}"`:""}>${it.length?`<span class="n">${it.length}</span><div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}</div>`:""}</td>`;
     });
     h += `</tr>`;
   });
   if (!ids.length) h += `<tr><td colspan="6" class="note">この分野に当たる記事・事例はまだありません。</td></tr>`;
   const g = document.getElementById("grid"); g.classList.add("l2");
-  g.innerHTML = h + "</tbody>";
+  g.innerHTML = h + "</tbody>"; shade(g);
   const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
   bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${ICON("dom_"+dom)?`<img alt="" src="${ICON("dom_"+dom)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""}${esc(dom)}：過去・現在・未来</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
   document.getElementById("l2Back").onclick = () => setL2("");
@@ -564,7 +577,6 @@ function renderL2T(){
   const cs = on(S.pl,"資料") ? D.cases.filter(c => ids.includes(c.theme)) : [];
   const rows = D.domains.concat([OTHER_DOM]);
   L2COLS = l2Cols(sg);
-  const level = n => n<=0?"seq-0":n===1?"seq-1":n===2?"seq-2":n<=4?"seq-3":n<=7?"seq-4":"seq-5";
   const items = (dom, k) => k==="past" ? cs.filter(c=>caseDom(c).includes(dom))
     : k.startsWith("t") ? sg.filter(s=>domOf(s).includes(dom) && s.target && Math.min(s.target,2031)===+k.slice(1))
     : sg.filter(s=>domOf(s).includes(dom) && s.date.startsWith(k));
@@ -581,11 +593,11 @@ function renderL2T(){
       if (c.k==="past") { h += `<td class="${hcls}" data-l2r="${esc(dom)}" data-l2k="past">${it.length?`<div class="cs">${[...new Map(it.map(x=>[x.event,x])).values()].slice(0,4).map(x=>`<span class="chip ${x.status.startsWith("接続")?"c":x.status.startsWith("兆し")?"s":"u"}" title="${esc(x.decade+" "+x.event)}">${esc(x.decade.replace("s","年代"))} ${esc(x.app.slice(0,8))}</span>`).join("")}</div>`:""}</td>`; return; }
       if (c.k.startsWith("t")) { h += `<td class="tgt ${hcls}" data-l2r="${esc(dom)}" data-l2k="${c.k}">${it.length?`<span class="tdot">◎ ${it.length}</span>${it.slice(0,2).map(x=>`<div class="fi">${esc(x.org)}：${esc(x.title.length>24?x.title.slice(0,24)+"…":x.title)}${x.targetSrc==="推定"?"（推定）":""}</div>`).join("")}`:""}</td>`; return; }
       const cnt={}; it.forEach(x=>cnt[x.sub]=(cnt[x.sub]||0)+1); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
-      h += `<td class="${hcls}" data-l2r="${esc(dom)}" data-l2k="${c.k}" style="${it.length?`background:var(--${level(it.length)});${it.length>=5?"color:#f3ede3":""}`:""}">${it.length?`<span class="n">${it.length}</span><div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}</div>`:""}</td>`;
+      h += `<td class="${hcls}" data-l2r="${esc(dom)}" data-l2k="${c.k}" ${it.length?`data-n="${it.length}"`:""}>${it.length?`<span class="n">${it.length}</span><div class="cs">${top.map(([t,n])=>`<span class="tag">${esc(t.length>12?t.slice(0,12)+"…":t)}${n>1?` ×${n}`:""}</span>`).join("")}</div>`:""}</td>`;
     });
     h += `</tr>`;
   });
-  const g = document.getElementById("grid"); g.classList.add("l2"); g.innerHTML = h + "</tbody>";
+  const g = document.getElementById("grid"); g.classList.add("l2"); g.innerHTML = h + "</tbody>"; shade(g);
   const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
   bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${(()=>{ const g=(D.groups||[]).find(g=>g.ids.join(",")===ids.join(",")); return g&&ICON("grp_"+g.id)?`<img alt="" src="${ICON("grp_"+g.id)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""; })()}${esc(label)}：どの応用に、いつ届いたか</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜${ids.map(esc).join("・")}｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
   document.getElementById("l2Back").onclick = () => setL2T(null);
