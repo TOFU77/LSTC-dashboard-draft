@@ -163,3 +163,109 @@ list_urls = ["https://www.dnp.co.jp/news/"]
 link_pattern = "/news/detail/\\d+_\\d+\\.html$"
 strip_title = ["\\s*\\(別ウィンドウで開く\\).*$", "\\s+(ニュース|IR\\s*\\S*|お知らせ)\\s*$"]
 exclude_title = ["人事", "役員", "決算", "配当", "株主", "自己株式", "業績", "説明会", "CDP", "出展"]
+
+# ---- 2026-12 追加（日立ハイテク・デンソーは自動取得を拒否（Access Denied）されるため未登録）----
+[[org]]
+id = "SUMCO"
+# ニュースルームは IR 開示（eir-parts の PDF）の一覧。直近1年ほどが載る。毎月読めば漏れない
+list_urls = ["https://www.sumcosi.com/press/"]
+render = "js"
+link_pattern = "eir-parts\\.net/doc/3436/(ir_material3|tdnet)/\\d+/"
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "有価証券", "CDP", "健康経営", "FTSE", "報告書", "異動"]
+
+[[org]]
+id = "東京応化"
+list_urls = ["https://www.tok.co.jp/news/{year}"]
+year_url = "https://www.tok.co.jp/news/{year}"
+link_pattern = "/news/20\\d{2}/\\d{6}"
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "障害", "社名変更", "投資家", "出展"]
+
+[[org]]
+id = "レーザーテック"
+list_urls = ["https://www.lasertec.co.jp/news/"]
+year_url = "https://www.lasertec.co.jp/news/{year}/"
+link_pattern = "/news/(20\\d{2}/20\\d{6}_\\d+\\.html|assets/pdf/)"
+strip_title = ["^(ニュース|イベント|製品|IR)\\s*(新製品)?\\s*", "\\s*\\[PDF[^\\]]*\\]\\s*$"]
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "出展", "義援金"]
+
+[[org]]
+id = "JSR"
+list_urls = ["https://www.jsr.co.jp/news/{year}/"]
+year_url = "https://www.jsr.co.jp/news/{year}/"
+render = "js"
+link_pattern = "/news/(20\\d{2}/20\\d{6}(_\\d+)?\\.html|assets/pdf/)"
+strip_title = ["^(企業情報|サステナビリティ|財務|製品|研究開発|お知らせ)\\s*", "\\s*（PDF[^）]*）\\s*$"]
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "報告書", "格付", "CDP", "出展", "統合報告", "TCFD"]
+
+[[org]]
+id = "ソシオネクスト"
+list_urls = ["https://www.socionext.com/jp/topics/"]
+# 一覧（/jp/pr/）は 403。新着一覧のプレスリリース欄（直近10件ほど）を毎月読む
+render = "js"   # requests では TLS の握手が通らない
+link_pattern = "/jp/pr/[^/]+(/|\\.pdf)$"
+strip_title = ["\\s*\\[PDF\\]\\s*$"]
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "健康経営", "FTSE", "SOMPO", "EcoVadis", "CDP"]
+
+[[org]]
+id = "メガチップス"
+list_urls = ["https://www.megachips.co.jp/product/product_news/archive.html?newsyear={year}", "https://www.megachips.co.jp/press/archive.html?newsyear={year}"]
+year_url = "https://www.megachips.co.jp/product/product_news/archive.html?newsyear={year}"
+render = "js"
+link_pattern = "(pdf\\.irpocket\\.com/C6875/|/press/detail\\.html\\?year=)"
+strip_title = ["^(お知らせ|製品リリース|プレスリリース|IRリリース)\\s*", "\\s*\\[\\d+KB\\]\\s*$"]
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "健康", "えるぼし", "くるみん", "女性活躍", "男女", "QCサークル", "イクメン", "自己株式", "有価証券", "持株会", "短信"]
+
+[[org]]
+id = "トヨタ"
+list_urls = ["https://global.toyota/jp/newsroom/", "https://global.toyota/jp/newsroom/corporate/", "https://global.toyota/jp/newsroom/technology/"]
+# 続きは JavaScript の検索APIで返るため読めない。直近の記事だけを毎月読む（遡りは無し）
+render = "js"
+link_pattern = "global\\.toyota/jp/newsroom/(corporate|toyota|lexus|technology)/\\d+\\.html$"
+exclude_title = ["決算", "配当", "株主", "役員", "人事", "販売・生産・輸出", "技能五輪", "RACING", "GAZOO", "ドライバー", "ラリー", "スポーツ", "一部改良", "特別仕様車", "発売"]
+
+[[org]]
+id = "オリンパス"
+list_urls = ["https://www.olympus.co.jp/news/company/{year}/"]
+year_url = "https://www.olympus.co.jp/news/company/{year}/"
+render = "js"
+link_pattern = "/news/20\\d{2}/(nr|an)\\d+\\.html"
+strip_title = ["^(ニュース|お知らせ|企業情報|医療|受賞|ESG|IR)\\s*"]
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "健康経営", "True to Life", "ストーリー"]
+
+[[org]]
+id = "テルモ"
+list_urls = ["https://www.terumo.co.jp/newsrelease"]
+page_url = "https://www.terumo.co.jp/newsrelease?page={m}"
+max_pages = 14
+render = "js"
+link_pattern = "/newsrelease/detail/20\\d{6}/\\d+"
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "CDP"]
+
+[[org]]
+id = "JAXA"
+list_urls = ["https://www.jaxa.jp/press/{year}/index_j.html"]
+year_url = "https://www.jaxa.jp/press/{year}/index_j.html"
+link_pattern = "/press/20\\d{2}/\\d{2}/20\\d{6}-\\d+_j\\.html"
+exclude_title = ["人事", "役員", "打上げ時刻", "打上げ時間帯", "延期", "記者会見", "第一報", "取材"]
+
+[[org]]
+id = "三菱電機"
+list_urls = ["https://www.mitsubishielectric.co.jp/ja/pr/"]
+# 一覧は直近1か月ほど。年ごとの一覧が無いので遡りは無し、毎月読めば漏れない
+render = "js"
+link_pattern = "mitsubishielectric\\.co\\.jp/ja/pr/20\\d{2}/(\\d{4}[^/]*/|pdf/[^/]+\\.pdf)$"
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "褒章", "経営統合", "CDP"]
+
+[[org]]
+id = "ファナック"
+list_urls = ["https://www.fanuc.co.jp/ja/profile/pr/newsrelease/index.html"]
+render = "js"
+link_pattern = "/ja/profile/pr/newsrelease/20\\d{2}/[a-z]+20\\d{6}(-\\d+)?\\.html"
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "地震", "CDP"]
+
+[[org]]
+id = "安川電機"
+# 一覧は直近20件。続きのページが無いので遡りは無し
+list_urls = ["https://www.yaskawa.co.jp/newsrelease"]
+link_pattern = "/newsrelease/news/\\d+$"
+exclude_title = ["決算", "配当", "業績", "株主", "役員", "人事", "自己株式", "説明会", "ガールズデー", "子会社"]

@@ -269,3 +269,48 @@ RTOS,T23
 ダイヤモンド量子,T21
 NVセンター,T21
 SnVセンター,T21
+GAA,T06
+Gate-All-Around,T06
+nanosheet,T06
+forksheet,T06
+CFET,T06
+backside power,T06
+back-side power,T06
+BSPDN,T06
+ferroelectric,T13
+FeFET,T13
+FeRAM,T13
+HZO,T13
+MRAM,T13
+ReRAM,T13
+RRAM,T13
+phase change memory,T13
+NAND,T13
+flash memory,T13
+hybrid bonding,T08
+wafer bonding,T08
+3D integration,T08
+packaging,T08
+compute-in-memory,T11
+in-memory computing,T11
+CIM,T11
+CiM,T11
+processing-in-memory,T11
+PIM,T11
+neuromorphic,T11
+oxide semiconductor,T04
+IGZO,T04
+silicon photonics,T20
+co-packaged optics,T20
+CPO,T20
+optical interconnect,T20
+qubit,T21
+cryo-CMOS,T21
+Ga2O3,T17
+power device,T17
+ADC,T15
+PLL,T15
+transceiver,T16
+mm-wave,T16
+DTCO,T09
+edge AI,T25

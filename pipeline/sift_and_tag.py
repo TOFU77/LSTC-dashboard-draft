@@ -50,8 +50,8 @@ def main():
         t_nospace = re.sub(r"(?<=(?<![A-Za-z])[A-Za-z]) (?=[A-Za-z](?![A-Za-z]))", "", t) if re.search(r"[ぁ-んァ-ン一-龥]", t) else t  # 日本語見出し中の「Ｓ ｏ Ｃ」の字間空白
         t = t_nospace
         org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
-        if r.pop("_conf", None): pass
-        elif any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"])):
+        is_conf = r.pop("_conf", None)  # 学会の行は除外語を当てず、振り分けだけする
+        if not is_conf and (any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"]))):
             r["status"] = "除外"; r["subtags"] = ""; r["themes"] = ""
         else:
             subs, themes = [], []
