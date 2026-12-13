@@ -318,7 +318,7 @@ function buildSide(){
   // プレイヤーは区分（技術側・応用側・コンソーシアム・学会）ごとに折りたたむ。区分ごとに全ON／全OFF
   // 抽出記事数：大テーマに振り分けられた記事（未分類を除く）。0件は灰色
   const plCount = {}; D.signals.forEach(x => { if ((x.themes||[]).some(t=>t!=="UNC")) plCount[x.org]=(plCount[x.org]||0)+1; });
-  const SIDES = ["技術側","応用側","コンソーシアム","学会"];
+  const SIDES = ["技術側","応用側","コンソーシアム","海外","学会"];
   const sides = [...SIDES.filter(x=>D.players.some(p=>p.side===x)), ...[...new Set(D.players.map(p=>p.side))].filter(x=>!SIDES.includes(x))];
   document.getElementById("plList").innerHTML = chk("pl","資料","資料の事例（系譜・学統）","資料") + sides.map(sd => {
     const ps = D.players.filter(p=>p.side===sd);
