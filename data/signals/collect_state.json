@@ -163,5 +163,20 @@
   "latest": "2026-12-07",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-13"
+ },
+ "Preferred Networks": {
+  "latest": "2026-12-11",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "レゾナック": {
+  "latest": "2026-12-07",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
+ },
+ "住友電気工業": {
+  "latest": "2026-12-10",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-13"
  }
 }

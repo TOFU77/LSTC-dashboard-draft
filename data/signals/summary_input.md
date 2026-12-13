@@ -1,6 +1,6 @@
 # 段5 要約の入力（2026-11-12〜2026-12-12）
 
-採用 52 件・未分類 78 件（前の期間 2026-10-13〜：採用 32 件）
+採用 58 件・未分類 82 件（前の期間 2026-10-13〜：採用 35 件）
 
 ## 書いてほしいもの
 data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。
@@ -26,6 +26,22 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 
 ## 大テーマごとの採用記事
 
+### T08 先端パッケージ・チップレット（7件、前の期間 0件）
+- 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
+- 2026-12-08｜DNP｜半導体関連事業の生産基盤強化に向けて埼玉県・上福岡工場に新棟を建設｜https://www.dnp.co.jp/news/detail/20178857_1587.html
+- 2026-12-07｜レゾナック｜高密度化・大型化に対応する先端半導体パッケージの一体開発・評価を実現しました －高まるニーズに対応できる国内企業の競争力強化に貢献－｜https://www.resonac.com/jp/news/2026/12/07/4133.html
+- 2026-12-03｜富士フイルム｜フィルム型ポリイミドのサンプル試作を開始 製造・品質保証体制の構築を加速｜https://www.fujifilm.com/jp/ja/news/list/14262
+- 2026-12-03｜DNP｜TGVガラスコア基板の量産に向けて生産ラインを新設｜https://www.dnp.co.jp/news/detail/20178844_1587.html
+- 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
+- 2026-11-25｜レゾナック｜レゾナック、パネルレベルパッケージ向け感光性絶縁フィルム「RR-X」を開発 ～ アルカリ水溶液現像に対応し、次世代の高密度半導体パッケージを支える絶縁材料 ～｜https://www.resonac.com/jp/news/2026/11/25/4122.html
+
+### T24 ロボティクス・フィジカルAI（5件、前の期間 3件）
+- 2026-12-09｜富士通｜人とマルチロボットによる高精度かつ安全な協働を支援するフィジカルAIプラットフォーム「Fujitsu Kozuchi Physical OS」のV1.0を開発｜https://global.fujitsu/ja-jp/pr/news/2026/12/09-01
+- 2026-12-03｜富士通｜富士通、ガートナー社の2026年11月の「Gartner® Emerging Market Quadrant for Physical AI Services - Established Vendors」レポートでMarket Shapersの１社として評価｜https://global.fujitsu/ja-jp/pr/news/2026/12/03-01
+- 2026-12-01｜三菱電機｜三菱電機の「パズルキューブを最速で解くロボット」ギネス世界記録™を更新｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1201_fa/
+- 2026-11-30｜住友電気工業｜ロボットの小型・軽量化、高機能化を支える技術を「RoboNext 2026」に出展 ～高耐久な配線材、高速光伝送、圧電センサワイヤなど多彩な技術を提案～｜https://sumitomoelectric.com/jp/press/2026/11/prs140
+- 2026-11-25｜住友電気工業｜生成AI対話型ロボットで高齢者の暮らしを支援～長門市・ながとてれびと地域見守りサービスの実証を開始～｜https://sumitomoelectric.com/jp/press/2026/11/prs138
+
 ### T15 アナログ・ミックスドシグナル（5件、前の期間 0件）
 - 2026-12-08｜ローム｜AIサーバー光通信向け超小型Si-Capを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false
 - 2026-12-03｜ローム｜二輪車の燃料噴射装置ECUの小型化に貢献する制御用ドライバIC｜https://www.rohm.co.jp/news-detail?news-title=2026-12-03_news_engine-control-driver&defaultGroupId=false
@@ -39,13 +55,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-07｜アドバンテスト｜次世代高電力デバイス向けの高度な温度制御を実現するバーンイン・テストシステム「6037」を発表｜https://www.advantest.com/ja/news/2026/20261207.html
 - 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
 - 2026-11-17｜アドバンテスト｜次世代AI/HPCデバイス向けにV93000 EXA Scale用の新テストヘッド「EXA Scale QX」を発表｜https://www.advantest.com/ja/news/2026/20261117.html
-
-### T08 先端パッケージ・チップレット（5件、前の期間 0件）
-- 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
-- 2026-12-08｜DNP｜半導体関連事業の生産基盤強化に向けて埼玉県・上福岡工場に新棟を建設｜https://www.dnp.co.jp/news/detail/20178857_1587.html
-- 2026-12-03｜富士フイルム｜フィルム型ポリイミドのサンプル試作を開始 製造・品質保証体制の構築を加速｜https://www.fujifilm.com/jp/ja/news/list/14262
-- 2026-12-03｜DNP｜TGVガラスコア基板の量産に向けて生産ラインを新設｜https://www.dnp.co.jp/news/detail/20178844_1587.html
-- 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
 
 ### T12 DRAM・HBM（4件、前の期間 0件）
 - 2026-12-12｜IEDM｜Driving AI Memory Innovation: From Device Technology to AI Memory Platform｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#4e2d8de8c5
@@ -71,21 +80,31 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-26｜キオクシア｜キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始｜https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html
 - 2026-11-25｜キオクシア｜AI向け次世代低遅延・高性能フラッシュメモリ「XL-FLASH™第3世代」の参考展示について｜https://www.kioxia.com/ja-jp/business/news/2026/20261125-1.html
 
-### T26 エネルギー変換・蓄電・水素（4件、前の期間 0件）
+### T26 エネルギー変換・蓄電・水素（4件、前の期間 1件）
 - 2026-11-27｜産総研｜冬までに水素を貯めるビル運用の仕組みを確立｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html
 - 2026-11-26｜産総研｜高性能な熱電変換材料を安定して製造する鍵の一つはプロセス中の酸化制御｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261126/pr20261126.html
 - 2026-11-16｜産総研｜ミドリムシ由来材料で作るフッ素フリーのリチウムイオン電池正極用バインダー｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261116/pr20261116.html
 - 2026-11-16｜NIMS｜熱電材料「ZnSb」、低コストと発電性能の両立をデバイスで実証 — 最高性能だけでなく「性能対コスト」で熱電材料を再評価 —｜https://www.nims.go.jp/press/2026/11/202611160.html
 
-### T24 ロボティクス・フィジカルAI（3件、前の期間 2件）
-- 2026-12-09｜富士通｜人とマルチロボットによる高精度かつ安全な協働を支援するフィジカルAIプラットフォーム「Fujitsu Kozuchi Physical OS」のV1.0を開発｜https://global.fujitsu/ja-jp/pr/news/2026/12/09-01
-- 2026-12-03｜富士通｜富士通、ガートナー社の2026年11月の「Gartner® Emerging Market Quadrant for Physical AI Services - Established Vendors」レポートでMarket Shapersの１社として評価｜https://global.fujitsu/ja-jp/pr/news/2026/12/03-01
-- 2026-12-01｜三菱電機｜三菱電機の「パズルキューブを最速で解くロボット」ギネス世界記録™を更新｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1201_fa/
+### T17 パワー半導体（3件、前の期間 2件）
+- 2026-12-11｜ルネサス｜ルネサス、GaNおよび先進的なパワーモジュール技術の基盤となるイノベーションを保護するため、Navitasに対して反訴を提起｜https://www.renesas.com/ja/about/newsroom/renesas-files-counterclaims-against-navitas-protect-foundational-innovations-gan-and-advanced-power
+- 2026-12-10｜住友電気工業｜新規結晶の窒素極性GaNを用いた次世代基地局向けGaN HEMTの実用化技術を開発 ―信頼性・量産性を向上し、通信の高速化・大容量化に貢献―｜https://sumitomoelectric.com/jp/press/2026/12/prs146
+- 2026-12-04｜三菱電機｜「S帯200W GaN増幅器」「L／S帯20W GaN増幅器」サンプル提供開始｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/
 
 ### T27 医療・バイオ計測（3件、前の期間 1件）
 - 2026-12-08｜産総研｜スマートELISA、企業向け供給を開始へ｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html
 - 2026-12-01｜テルモ｜テルモ、1本のカテーテルで超音波と近赤外光の2種類の画像を取得できる日本初の血管内画像診断用システムを発売 Dual Sensor System™により、カテーテル治療の意思決定をサポート｜https://www.terumo.co.jp/newsrelease/detail/20261201/11711
 - 2026-11-30｜テルモ｜テルモ、呼吸数も測定できるパルスオキシメータ「ファインパルス RR」を発売 血中酸素飽和度・脈拍数・呼吸数の測定から電子カルテへの記録までをサポート｜https://www.terumo.co.jp/newsrelease/detail/20261130/11706
+
+### T04 成膜・エッチング・プロセス装置（3件、前の期間 2件）
+- 2026-12-08｜三菱電機｜半導体製造装置でナノメートル級の位置決めを実現するアクチュエーターを開発｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1208_rd/
+- 2026-12-07｜産総研｜半導体製造で使用されるガス・薬液のCO 2 排出原単位データセットを構築｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261207/pr20261207.html
+- 2026-11-27｜住友電気工業｜半導体製造を支える独自の高機能材料 架橋フッ素樹脂FEX®、ポアフロン®、Slidea®を 「SEMICON Japan 2026」に出展｜https://sumitomoelectric.com/jp/press/2026/11/prs139
+
+### T06 先端ロジック・微細化（3件、前の期間 4件）
+- 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
+- 2026-12-07｜レゾナック｜高密度化・大型化に対応する先端半導体パッケージの一体開発・評価を実現しました －高まるニーズに対応できる国内企業の競争力強化に貢献－｜https://www.resonac.com/jp/news/2026/12/07/4133.html
+- 2026-12-01｜富士フイルム｜台湾・新竹の先端半導体材料の新工場が竣工｜https://www.fujifilm.com/jp/ja/news/list/14244
 
 ### T02 プロセス材料（レジスト・ガス・薬液・実装材料）（3件、前の期間 1件）
 - 2026-12-03｜富士フイルム｜フィルム型ポリイミドのサンプル試作を開始 製造・品質保証体制の構築を加速｜https://www.fujifilm.com/jp/ja/news/list/14262
@@ -102,27 +121,15 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-26｜NTTドコモビジネス｜YCC情報システム、AIを駆使してサイバー攻撃の脅威を分析・自動対処する「AI SOC」を導入｜https://www.ntt.com/about-us/press-releases/news/article/2026/1126.html
 - 2026-11-25｜富士通｜OpenAIとの連携を拡大し、攻撃者視点で実際に悪用できる脆弱性を特定するサービスを提供開始｜https://global.fujitsu/ja-jp/pr/news/2026/11/25-01
 
-### T17 パワー半導体（2件、前の期間 2件）
-- 2026-12-11｜ルネサス｜ルネサス、GaNおよび先進的なパワーモジュール技術の基盤となるイノベーションを保護するため、Navitasに対して反訴を提起｜https://www.renesas.com/ja/about/newsroom/renesas-files-counterclaims-against-navitas-protect-foundational-innovations-gan-and-advanced-power
-- 2026-12-04｜三菱電機｜「S帯200W GaN増幅器」「L／S帯20W GaN増幅器」サンプル提供開始｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/
-
 ### T16 高周波・無線デバイス（2件、前の期間 2件）
 - 2026-12-09｜産総研｜次世代高周波デバイス材料ScAlNの結晶成長過程を可視化｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261209/pr20261209.html
 - 2026-12-09｜NIMS｜次世代高周波デバイス材料ScAlNの結晶成長過程を可視化 — ナノスケールの結晶構造と方位を4D-STEM像から自動解析する新手法 —｜https://www.nims.go.jp/press/2026/12/202612090.html
-
-### T04 成膜・エッチング・プロセス装置（2件、前の期間 2件）
-- 2026-12-08｜三菱電機｜半導体製造装置でナノメートル級の位置決めを実現するアクチュエーターを開発｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1208_rd/
-- 2026-12-07｜産総研｜半導体製造で使用されるガス・薬液のCO 2 排出原単位データセットを構築｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261207/pr20261207.html
-
-### T06 先端ロジック・微細化（2件、前の期間 4件）
-- 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
-- 2026-12-01｜富士フイルム｜台湾・新竹の先端半導体材料の新工場が竣工｜https://www.fujifilm.com/jp/ja/news/list/14244
 
 ### T03 リソグラフィ・EUV（2件、前の期間 0件）
 - 2026-12-08｜DNP｜半導体関連事業の生産基盤強化に向けて埼玉県・上福岡工場に新棟を建設｜https://www.dnp.co.jp/news/detail/20178857_1587.html
 - 2026-11-27｜レーザーテック｜新製品 EUV露光プロセス向けウェハ裏⾯異物検査装置DHIOSシリーズ「BS300」を発表｜https://www.lasertec.co.jp/news/2026/20261127_3941.html
 
-### T20 光電融合・シリコンフォトニクス（1件、前の期間 1件）
+### T20 光電融合・シリコンフォトニクス（1件、前の期間 2件）
 - 2026-12-08｜ローム｜AIサーバー光通信向け超小型Si-Capを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false
 
 ### T09 EDA・設計手法（1件、前の期間 0件）
@@ -143,36 +150,36 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 全期間で0件のテーマは、見落としているプレイヤーがいる（または辞書の不足）可能性が高い。summaries.json の quiet に、0件の理由の見立てと、収集先に足す候補の機関を書く。
 
 - T01 結晶・ウェハ・基板材料：期間 0件／全期間 0件
-- T02 プロセス材料（レジスト・ガス・薬液・実装材料）：期間 3件／全期間 24件（富士フイルム19、JSR3、NTTドコモビジネス1）
+- T02 プロセス材料（レジスト・ガス・薬液・実装材料）：期間 3件／全期間 32件（富士フイルム19、レゾナック8、JSR3）
 - T03 リソグラフィ・EUV：期間 2件／全期間 14件（レーザーテック5、理研2、東京エレクトロン2）
-- T04 成膜・エッチング・プロセス装置：期間 2件／全期間 30件（LSTC4、キオクシア4、東京エレクトロン3）
+- T04 成膜・エッチング・プロセス装置：期間 3件／全期間 34件（LSTC4、キオクシア4、東京エレクトロン3）
 - T05 検査・計測・品質：期間 5件／全期間 8件（アドバンテスト6、レーザーテック1、東京エレクトロン1）
-- T06 先端ロジック・微細化：期間 2件／全期間 63件（Rapidus20、富士フイルム11、SSDM7）
-- T07 ファウンドリ・受託生産：期間 0件／全期間 7件（Rapidus6、キオクシア1）
-- T08 先端パッケージ・チップレット：期間 5件／全期間 36件（Rapidus7、IEDM5、富士フイルム4）
+- T06 先端ロジック・微細化：期間 3件／全期間 66件（Rapidus20、富士フイルム11、SSDM7）
+- T07 ファウンドリ・受託生産：期間 0件／全期間 8件（Rapidus6、Preferred Networks1、キオクシア1）
+- T08 先端パッケージ・チップレット：期間 7件／全期間 52件（レゾナック16、Rapidus7、IEDM5）
 - T09 EDA・設計手法：期間 1件／全期間 6件（Rapidus2、ミライズ2、LSTC1）
 - T10 プロセッサ・ISA・SoC：期間 0件／全期間 49件（ルネサス39、ソシオネクスト3、アドバンテスト2）
-- T11 AI演算・アクセラレータ：期間 4件／全期間 46件（ソフトバンク14、NTTドコモビジネス9、SSDM6）
+- T11 AI演算・アクセラレータ：期間 4件／全期間 48件（ソフトバンク14、NTTドコモビジネス9、SSDM6）
 - T12 DRAM・HBM：期間 4件／全期間 22件（IEDM5、SSDM5、マイクロン3）
 - T13 不揮発メモリ・記憶媒体：期間 4件／全期間 99件（キオクシア56、SSDM21、NIMS7）
-- T14 IP・FPGA（設計資産・再構成可能論理）：期間 0件／全期間 3件（Rapidus2、NTTドコモビジネス1）
+- T14 IP・FPGA（設計資産・再構成可能論理）：期間 0件／全期間 4件（Rapidus2、NTTドコモビジネス1、住友電気工業1）
 - T15 アナログ・ミックスドシグナル：期間 5件／全期間 18件（ローム6、富士フイルム4、アドバンテスト2）
-- T16 高周波・無線デバイス：期間 2件／全期間 42件（JAXA13、ソフトバンク6、理研5）
-- T17 パワー半導体：期間 2件／全期間 77件（SSDM21、ミライズ18、ローム11）
-- T18 イメージセンサ・光検出：期間 0件／全期間 71件（理研30、ソニーセミコン12、IEDM8）
+- T16 高周波・無線デバイス：期間 2件／全期間 50件（JAXA13、ソフトバンク6、住友電気工業6）
+- T17 パワー半導体：期間 3件／全期間 88件（SSDM21、ミライズ18、ローム11）
+- T18 イメージセンサ・光検出：期間 0件／全期間 72件（理研30、ソニーセミコン12、IEDM8）
 - T19 MEMS・センサ：期間 1件／全期間 11件（ミライズ6、SSDM2、IEDM2）
-- T20 光電融合・シリコンフォトニクス：期間 1件／全期間 31件（IEDM10、SSDM6、ローム3）
+- T20 光電融合・シリコンフォトニクス：期間 1件／全期間 32件（IEDM10、SSDM6、ローム3）
 - T21 量子技術：期間 4件／全期間 101件（理研42、富士通15、SSDM13）
 - T22 通信・ネットワーク機器：期間 1件／全期間 8件（NTTドコモビジネス6、富士通1、ソフトバンク1）
 - T23 システムソフト・組込み：期間 0件／全期間 1件（ルネサス1）
-- T24 ロボティクス・フィジカルAI：期間 3件／全期間 63件（ファナック12、NTTドコモビジネス11、富士通8）
-- T25 エッジAI・認識：期間 3件／全期間 47件（NTTドコモビジネス14、ソフトバンク13、ミライズ4）
-- T26 エネルギー変換・蓄電・水素：期間 4件／全期間 42件（理研18、NIMS14、ソフトバンク5）
-- T27 医療・バイオ計測：期間 3件／全期間 35件（オリンパス11、テルモ10、富士フイルム7）
+- T24 ロボティクス・フィジカルAI：期間 5件／全期間 72件（ファナック12、NTTドコモビジネス11、富士通8）
+- T25 エッジAI・認識：期間 3件／全期間 51件（NTTドコモビジネス14、ソフトバンク13、ミライズ4）
+- T26 エネルギー変換・蓄電・水素：期間 4件／全期間 75件（住友電気工業21、理研18、NIMS14）
+- T27 医療・バイオ計測：期間 3件／全期間 36件（オリンパス11、テルモ10、富士フイルム7）
 - T28 製造DX・デジタルツイン・材料探索：期間 1件／全期間 10件（ソフトバンク4、富士通3、JAXA1）
-- T29 セキュリティ・経済安保：期間 3件／全期間 63件（NTTドコモビジネス26、ソフトバンク11、富士通9）
+- T29 セキュリティ・経済安保：期間 3件／全期間 71件（NTTドコモビジネス26、ソフトバンク11、富士通9）
 
-## 未分類の見出し（78件。新しいタグ候補を探す）
+## 未分類の見出し（82件。新しいタグ候補を探す）
 - 2026-12-12｜IEDM｜Technology Trends in the IDM Semiconductor Business
 - 2026-12-12｜IEDM｜AI Driven Semiconductor Paradigm Shift: Optimizing the Semiconductor Industry from Device Scaling to System Integration
 - 2026-12-11｜理研｜植物独自の二酸化炭素感知の分子機構を解明
@@ -185,6 +192,7 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-10｜JSR｜KBI Biopharma、米国商用製造施設が医薬品外国製造業者認定を取得
 - 2026-12-08｜富士フイルム｜ペニシリン系抗菌薬の原薬工場が富山県で竣工
 - 2026-12-08｜三菱電機｜三菱電機と神鋼環境ソリューションが汚泥脱水設備の高度自律運転技術に関する共同開発契約を締結
+- 2026-12-08｜Preferred Networks｜PFN、翻訳特化型大規模言語モデル PLaMo 3 Translateを 低価格・高品質なAI翻訳APIとして提供開始
 - 2026-12-08｜NTTドコモビジネス｜Emerald AIとNTTドコモビジネス、AI時代のデータセンターにおける電力利用の最適化に向けた検討に関する覚書を締結
 - 2026-12-07｜理研｜タンパク質合成を担うリボソームに多数の脂質修飾を発見
 - 2026-12-07｜理研｜網膜に眠る再生能力を呼び覚ます
@@ -211,6 +219,7 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-01｜DNP｜多様な人材の力を活かす組織づくりに向けて経営層向け講演・座談会を開催
 - 2026-11-30｜産総研｜小笠原諸島下のマグマ発生メカニズムに新たな知見
 - 2026-11-30｜理研｜深海鉱物がアミノ酸からHCNを生成
+- 2026-11-30｜Preferred Networks｜PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業
 - 2026-11-30｜NIMS｜高温で磁化の動きを捉え、次世代HDD材料設計に新指針 — ネオジム添加で磁化の動き方を制御、書き込み信頼性の向上に期待 —
 - 2026-11-30｜DNP｜店舗・イベント会場でオリジナルグッズを製作できるテキスタイルプリンターを発売
 - 2026-11-27｜産総研｜ヒト神経幹細胞の代謝と運命をつなぐ仕組みを解明
@@ -241,12 +250,14 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-18｜産総研｜高速金属膜コーティングで粉体に新たな機能を
 - 2026-11-18｜理研｜エクサスケールスパコンを用いた世界最高分解能の天の川銀河のシミュレーション
 - 2026-11-18｜ソフトバンク｜スマホで撮影したバスケの試合映像をAIで解析する技術を実証～ハイライト動画やスタッツの自動生成を通して、競技環境の向上と次世代育成を推進～
+- 2026-11-18｜Preferred Networks｜PFN、MangoBoostとAI推論基盤の高速化に向け基本合意
 - 2026-11-18｜NTTドコモビジネス｜令和8年熊本地震の復旧・復興支援として総額2.5億円を寄付
 - 2026-11-17｜産総研｜溶液を塗って作れる「分子の磁石」を開発
 - 2026-11-17｜理研｜溶液を塗って作れる「分子の磁石」を開発
 - 2026-11-17｜キオクシア｜AEO制度に基づく「特定輸出者」の承認を取得
 - 2026-11-16｜理研｜「注意スイッチ」で環境変化に素早く適応
 - 2026-11-16｜富士通｜富士通、炭素除去クレジットとVPPAを活用し、事業拠点の2030年度GHG排出量実質ゼロに向けた取り組みを加速
+- 2026-11-16｜Preferred Networks｜PFNとSEMIFIVE、AI推論向け次世代半導体 MN-Core L2000シリーズ の開発で協業
 - 2026-11-16｜JSR｜Crown Bioscience の株式譲渡契約、合意解約に関するお知らせ
 - 2026-11-14｜理研｜脳オルガノイドを用いた遺伝性てんかんの病態解明
 - 2026-11-13｜産総研｜B型、D型肝炎ウイルス感染に対する新たな感染阻害戦略

@@ -385,7 +385,7 @@ function render(){
     const sumIds = sumInPeriod(ti) ? ids.filter(i=>SUMM.themes && SUMM.themes[i]) : [];  // 要約の期間を含むときだけ
     const qIds = ti.Y1 < 2024 ? [] : ids.filter(i=>SUMM.quiet && SUMM.quiet[i] && SUMM.quiet[i].level.startsWith("全期間"));  // 実記事のある期間だけ
     const sumBtn = (sumIds.length ? `<button class="sumbtn" data-sum="${sumIds.join(",")}" data-l="${esc(label)}" title="Claudeによる期間の要約">今月の動き</button>` : "")
-      + (qIds.length ? `<button class="sumbtn q" data-sum="${ids.join(",")}" data-l="${esc(label)}" title="記事がほとんど無い＝注目プレイヤーの見落としの可能性">見落とし候補${ids.length>1?" "+qIds.length+"/"+ids.length:""}</button>` : "");
+      + (qIds.length ? `<button class="sumbtn q" data-sum="${ids.join(",")}" data-l="${esc(label)}" title="記事がほとんど無い＝注目プレイヤーの見落としの可能性">見落とし候補</button>` : "");
     let r = `<tr class="${kind}"><td class="rowcell"><div class="nm${kind==="group"?" hd":""}">${head}</div>${flags.length||sumBtn?`<div class="fl">${flags.join("")}${sumBtn}</div>`:""}<div class="mt">${mt}</div></td>`;
     cols.forEach((c,i) => {
       if (open) { const n = ts_.filter(s=>s.col===c).length; r += `<td class="grpopen ${!vis(i)?"hidecol":""}">${n?`<span class="n">${n}</span>`:""}</td>`; return; }  // 展開中は見出しを下の行にだけ出す

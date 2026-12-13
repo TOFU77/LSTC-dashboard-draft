@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (research dashboard collector; monthly)"
 MONTHS = {m: i+1 for i, m in enumerate(["january","february","march","april","may","june","july","august","september","october","november","december"])}
 EN_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s*(20\d{2})", re.I)
+EN_DATE_DMY = re.compile(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b", re.I)  # 10 December 2026（住友電工）
 LEAD_JUNK = [
     re.compile(r"^\s*UPDATE:\s*", re.I),
     re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}(?!\d)日?(?!日)(?!\s*(から|まで|より|に|の|〜|～|-))\s*"),  # 「…日からの大雪」のような見出し本体の日付は残す
@@ -45,7 +46,7 @@ class LinkParser(HTMLParser):
             norm = lambda b: re.sub(r"\s+", " ", " ".join(b)).strip()
             text, head = norm(self._buf), norm(self._head)
             # リンクの中に見出し要素（h1〜h5）があれば、それを見出しとする（抜粋文の混入を防ぐ）
-            self.links.append((self._a, head or text, text, " ".join(self._recent[-6:])))
+            self.links.append([self._a, head or text, text, " ".join(self._recent[-6:]), len(self._recent)])
             self._a = None
     def handle_data(self, data):
         if self._a is not None:
@@ -57,6 +58,12 @@ class LinkParser(HTMLParser):
 
 def find_date(*texts):
     for t in texts:
+        m = EN_DATE_DMY.search(t or "")
+        if m:
+            try:
+                d = date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
+                if d <= date.today(): return d.isoformat()
+            except ValueError: pass
         m = EN_DATE.search(t or "")
         if m:
             mo = MONTHS.get(m.group(1).lower()) or next(v for k, v in MONTHS.items() if k.startswith(m.group(1).lower()[:3]))
@@ -125,14 +132,15 @@ def parse_page(org, lu, html, seen):
     strips = [re.compile(s) for s in org.get("strip_title", [])]; minlen = org.get("min_title_len", 8)
     rows = []
     p = LinkParser(); p.feed(html)
-    for href, text, full, before in p.links:
+    for href, text, full, before, pos in p.links:
+        if org.get("date_after"): before = " ".join(p._recent[pos:pos + 3])  # 日付がリンクの後ろに書かれる一覧（住友電工）
         if not href or not text: continue
         url = urljoin(lu, href)
         if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
         title = clean_title(text, strips)
         if len(title) < minlen: continue
         seen.add(url)
-        rows.append({"org": org["id"], "date": find_date(full, url) or find_date_last(before), "title": title[:300], "url": url})
+        rows.append({"org": org["id"], "date": find_date(full, url) or (find_date(before) if org.get("date_after") else find_date_last(before)), "title": title[:300], "url": url})
     return rows
 
 
