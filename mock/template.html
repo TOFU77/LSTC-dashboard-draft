@@ -125,6 +125,8 @@ a.casepop{color:var(--text-primary);font-weight:600;text-decoration:underline do
 #panel.open{display:block}
 #panel .ph{position:sticky;top:-10px;background:var(--surface-2);margin:-10px -12px 6px;padding:8px 12px 6px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
 #panel .ph h2{flex:1}
+#panel .ph{cursor:move;touch-action:none;user-select:none}
+#panel .ph button{cursor:pointer}
 #panel h2{font-size:15px;margin:0 0 6px}
 #panel .it{border-bottom:1px solid var(--line);padding:6px 0}
 #panel .it a{color:var(--seq-5)}
@@ -757,6 +759,19 @@ function closePanel(){ panel.classList.remove("open"); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
 document.addEventListener("click", e => { if (panel.classList.contains("open") && !panel.contains(e.target)) closePanel(); });
 document.querySelector("main").addEventListener("scroll", closePanel);
+// 見出しの帯をつかんでダイアログを動かす（ボタンやリンクの上では動かさない）
+panel.addEventListener("pointerdown", e => {
+  const ph = e.target.closest(".ph"); if (!ph || e.button !== 0 || e.target.closest("button,a")) return;
+  e.preventDefault(); ph.setPointerCapture(e.pointerId);
+  const sx = e.clientX - panel.offsetLeft, sy = e.clientY - panel.offsetTop;
+  const move = ev => {
+    const x = Math.max(0, Math.min(ev.clientX - sx, innerWidth - panel.offsetWidth));
+    const y = Math.max(0, Math.min(ev.clientY - sy, innerHeight - 40));
+    panel.style.left = x + "px"; panel.style.top = y + "px";
+  };
+  const up = () => { ph.removeEventListener("pointermove", move); ph.removeEventListener("pointerup", up); ph.removeEventListener("pointercancel", up); };
+  ph.addEventListener("pointermove", move); ph.addEventListener("pointerup", up); ph.addEventListener("pointercancel", up);
+});
 function setSide(on){ document.getElementById("side").classList.toggle("open", on); document.getElementById("scrim").classList.toggle("open", on); }
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ S.view=b.dataset.view; if (S.l2) setL2(""); else { save(); render(); } });
 document.getElementById("menuBtn").onclick = () => setSide(!document.getElementById("side").classList.contains("open"));
