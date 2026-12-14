@@ -26,13 +26,17 @@ aside>*{flex-shrink:0}
 *{box-sizing:border-box}
 .timebar{flex:none;position:relative;padding:8px 24px 18px;background:var(--surface-2);border-bottom:2px solid var(--line);display:grid;grid-template-columns:200px 1fr;column-gap:16px;align-items:center}
 .tb-label{font-weight:600;font-size:13px;grid-row:1/3}
-.tb-track{position:relative;height:22px}
+.tb-track{position:relative;height:22px;cursor:pointer;touch-action:pan-y}
 .tb-track::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--seq-2)}
+.tb-track::after{content:"";position:absolute;left:-14px;right:-14px;top:-6px;bottom:-6px}
 .tb-fill{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--seq-5)}
 .tb-track input[type=range]{position:absolute;left:-8px;width:calc(100% + 16px);top:0;height:22px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
-.tb-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:22px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.tb-track input[type=range]::-moz-range-thumb{pointer-events:auto;width:14px;height:20px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize}
+.tb-track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:22px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tb-track input[type=range]::-moz-range-thumb{width:14px;height:20px;border-radius:4px;background:var(--a);border:2px solid var(--surface-1);cursor:ew-resize}
 .tb-track input[type=range]::-webkit-slider-runnable-track{background:none}
+.tb-track.same input[type=range]::-webkit-slider-thumb{width:22px;border:0;box-shadow:none;border-radius:0;background:linear-gradient(90deg,var(--a) 0 45%,transparent 45% 55%,var(--a) 55%)}
+.tb-track.same input[type=range]::-moz-range-thumb{width:22px;border:0;border-radius:0;background:linear-gradient(90deg,var(--a) 0 45%,transparent 45% 55%,var(--a) 55%)}
+.tb-track.drag-lo #tbLo,.tb-track.drag-hi #tbHi{z-index:1}
 .tb-ticks{position:relative;height:14px;grid-column:2}
 .tb-ticks span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--text-secondary);white-space:nowrap}
 @media (max-width:760px){.timebar{grid-template-columns:1fr;padding:6px 18px 16px}.tb-label{grid-row:auto;font-size:12px}.tb-ticks{grid-column:1}.tb-ticks span:nth-child(even){display:none}}
@@ -299,11 +303,36 @@ const tbLo=document.getElementById("tbLo"), tbHi=document.getElementById("tbHi")
 document.getElementById("tbTicks").innerHTML = SLOTS.map((x,i)=>`<span style="left:${i/(SLOTS.length-1)*100}%">${x.l}</span>`).join("");
 function syncBar(){
   tbLo.value=S.lo; tbHi.value=S.hi;
+  document.getElementById("tbTrack").classList.toggle("same", S.lo===S.hi);
   const n=SLOTS.length-1; const f=document.getElementById("tbFill");
   f.style.left=(S.lo/n*100)+"%"; f.style.width=((S.hi-S.lo)/n*100)+"%";
   document.getElementById("tbLabel").textContent = S.lo===S.hi ? `表示期間：${SLOTS[S.lo].name}` : `表示期間：${SLOTS[S.lo].name} 〜 ${SLOTS[S.hi].name}`;
 }
 tbLo.oninput=()=>{ S.lo=Math.min(+tbLo.value, S.hi); syncBar(); render(); };
+// ドラッグはトラック側で受ける。2つのレバーが重なっているときは、押した位置（中心より左右）か、最初に動かした向きで左右どちらのレバーかを決める
+(()=>{
+  const tr=document.getElementById("tbTrack"); let drag=null;
+  const posOf=e=>{ const r=tr.getBoundingClientRect(), n=SLOTS.length-1; return {v:Math.max(0,Math.min(n,Math.round((e.clientX-r.left)/r.width*n))), x:e.clientX, cx:r.left+S.lo/n*r.width}; };
+  const setVal=(w,v)=>{ if(w==="lo") S.lo=Math.min(v,S.hi); else S.hi=Math.max(v,S.lo); syncBar(); render(); };
+  tr.addEventListener("pointerdown",e=>{
+    if(e.button>0) return;
+    const p=posOf(e); let w=null;
+    if(S.lo===S.hi){ if(p.x<p.cx-3) w="lo"; else if(p.x>p.cx+3) w="hi"; }
+    else { const dl=Math.abs(p.v-S.lo), dh=Math.abs(p.v-S.hi); w = dl<dh ? "lo" : dh<dl ? "hi" : (p.x<p.cx ? "lo" : "hi"); }
+    drag={w, x0:p.x, id:e.pointerId}; tr.setPointerCapture(e.pointerId);
+    tr.classList.toggle("drag-lo",w==="lo"); tr.classList.toggle("drag-hi",w==="hi");
+    if(w) setVal(w,p.v);
+    e.preventDefault();
+  });
+  tr.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const p=posOf(e);
+    if(!drag.w){ if(Math.abs(p.x-drag.x0)<4) return; drag.w = p.x<drag.x0 ? "lo" : "hi"; }
+    setVal(drag.w,p.v);
+  });
+  const end=e=>{ if(!drag||e.pointerId!==drag.id) return; drag=null; tr.classList.remove("drag-lo","drag-hi"); save(); };
+  tr.addEventListener("pointerup",end); tr.addEventListener("pointercancel",end);
+})();
 tbHi.oninput=()=>{ S.hi=Math.max(+tbHi.value, S.lo); syncBar(); render(); };
 [tbLo,tbHi].forEach(el=>el.onchange=save);
 function setRangeDecade(d){ if(d==="2020s"){S.lo=slotIdx("2020"); S.hi=slotIdx("2026");} else {S.lo=S.hi=slotIdx(d);} syncBar(); }
