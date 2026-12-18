@@ -30,7 +30,7 @@ JAXA,2026-12-16,火星衛星探査機（MMX）搭載スーパーハイビジョ�
 産総研,2026-12-15,ストレスで変化する腸内の糖鎖が抑うつ様行動に関与,https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261215_2/pr20261215_2.html,2026-12-18,未分類,,
 産総研,2026-12-15,先端ロジック半導体を省電力化するための新技術,https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261215/pr20261215.html,2026-12-18,採用,先端ロジック,T06
 富士フイルム,2026-12-15,TETHER APP / X RAW STUDIO / Pixel Shift Combiner インストールソフトウエアの更新（Win/Mac）,https://www.fujifilm.com/jp/ja/news/list/14290,2026-12-18,未分類,,
-ローム,2026-12-15,ポータブルオーディオ向け小型32bit DACを開発,https://www.rohm.co.jp/news-detail?news-title=2026-12-15_news_dac&defaultGroupId=false,2026-12-18,未分類,,
+ローム,2026-12-15,ポータブルオーディオ向け小型32bit DACを開発,https://www.rohm.co.jp/news-detail?news-title=2026-12-15_news_dac&defaultGroupId=false,2026-12-18,採用,DAC,T15
 レゾナック,2026-12-15,当社卓球部、日本卓球リーグプレーオフJTTLファイナル4で優勝 ～2015年以来11年ぶり、通算5回目の年間総合優勝。「レゾナック」として初の栄冠～,https://www.resonac.com/jp/news/2026/12/15/4143.html,2026-12-18,未分類,,
 レゾナック,2026-12-15,「2026 TSMC Excellent Performance Award」を受賞 ~ 高品質な先端半導体材料における技術貢献が評価 ~,https://www.resonac.com/jp/news/2026/12/15/4141.html,2026-12-18,採用,半導体材料|先端半導体,T02|T06
 ソフトバンク,2026-12-15,ソフトバンク、グローバル展開に向けた新たなブランドコンセプト「AI INNOVENDOR」を発表,https://www.softbank.jp/corp/news/press/sbkk/2026/20261215_02/,2026-12-18,未分類,,
@@ -161,7 +161,7 @@ AMD,2026-12-02,AMD and HPE Accelerate AI Deployment and Enterprise Modernization
 アドバンテスト,2026-12-01,T2000のアナログICテスト対応領域を拡大する新モジュール「MPVI128」を発表,https://www.advantest.com/ja/news/2026/20261201.html,2026-12-12,採用,アナログ,T15
 Preferred Networks,2026-12-01,PFN 2028年入社 第2期 新卒採用 募集開始,https://www.preferred.jp/ja/news/pr20261201,2026-12-13,除外,,
 NVIDIA,2026-12-01,NVIDIA and US Technology Leaders Make Agents Faster and Safer,https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer,2026-12-13,未分類,,
-NVIDIA,2026-12-01,Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference,https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference,2026-12-13,未分類,,
+NVIDIA,2026-12-01,Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference,https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference,2026-12-13,採用,Inference,T11
 NVIDIA,2026-12-01,NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX,https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex,2026-12-13,採用,Rubin,T11
 NVIDIA,2026-12-01,"NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research",https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research,2026-12-13,採用,healthcare|robotics|quantum,T27|T24|T21
 NVIDIA,2026-12-01,"NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers",https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers,2026-12-13,未分類,,
@@ -1960,7 +1960,7 @@ NVIDIA,2026-03-16,NVIDIA and Global Robotics Leaders Take Physical AI to the Rea
 NVIDIA,2026-03-16,"NVIDIA and Global Industrial Software Giants Bring Design, Engineering and Manufacturing Into the AI Era",https://nvidianews.nvidia.com/news/nvidia-and-global-industrial-software-giants-bring-design-engineering-and-manufacturing-into-the-ai-era,2026-12-13,未分類,,
 NVIDIA,2026-03-16,"Hyundai Motor, Kia and NVIDIA Expand Strategic Partnership for Next-Generation Autonomous Driving Technology",https://nvidianews.nvidia.com/news/hyundai-motor-kia-autonomous-driving,2026-12-13,採用,autonomous driving,T25
 NVIDIA,2026-03-16,"NVIDIA Announces Open Physical AI Data Factory Blueprint to Accelerate Robotics, Vision AI Agents and Autonomous Vehicle Development",https://nvidianews.nvidia.com/news/nvidia-announces-open-physical-ai-data-factory-blueprint-to-accelerate-robotics-vision-ai-agents-and-autonomous-vehicle-development,2026-12-13,採用,Physical AI|robotics,T24
-NVIDIA,2026-03-16,"NVIDIA Enters Production With Dynamo, the Broadly Adopted Inference Operating System for AI Factories",https://nvidianews.nvidia.com/news/dynamo-1-0,2026-12-13,採用,AI factories,T11
+NVIDIA,2026-03-16,"NVIDIA Enters Production With Dynamo, the Broadly Adopted Inference Operating System for AI Factories",https://nvidianews.nvidia.com/news/dynamo-1-0,2026-12-13,採用,AI factories|Inference,T11
 NVIDIA,2026-03-16,"Adobe and NVIDIA Announce Strategic Partnership to Deliver the Next Generation of Firefly Models and Creative, Marketing and Agentic Workflows",https://nvidianews.nvidia.com/news/adobe-and-nvidia-partnership-creative-marketing-agentic-workflows,2026-12-13,未分類,,
 NVIDIA,2026-03-16,"NVIDIA, T-Mobile and Partners Integrate Physical AI Applications on AI-RAN-Ready Infrastructure",https://nvidianews.nvidia.com/news/nvidia-t-mobile-and-partners-integrate-physical-ai-applications-on-ai-ran-ready-infrastructure,2026-12-13,採用,Physical AI,T24
 NVIDIA,2026-03-16,"BYD, Geely, Isuzu and Nissan Adopt NVIDIA Hyperion for Level 4 Vehicles",https://nvidianews.nvidia.com/news/drive-hyperion-level-4,2026-12-13,未分類,,
@@ -3064,7 +3064,7 @@ NTTドコモビジネス,2025-09-10,法人向けモバイルサービスの新�
 レゾナック,2025-09-09,パワーモジュール関連材料の研究開発拠点「PMiC」で説明会開催,https://www.resonac.com/jp/news/2025/09/09/3601.html,2026-12-13,除外,,
 パナソニック コネクト,2025-09-09,パナソニック アビオニクスとIntellian社が画期的な 機内接続ソリューションを発表、航空会社のWi-Fi®サービスを強化,https://news.panasonic.com/jp/press/jn250909-1,2026-12-13,未分類,,
 アドバンテスト,2025-09-09,最先端半導体向けマスク用CD-SEM「E3660」を発売,https://www.advantest.com/ja/news/2025/20250909.html,2026-12-12,採用,先端半導体,T06
-NVIDIA,2025-09-09,NVIDIA Unveils Rubin CPX: A New Class of GPU Designed for Massive-Context Inference,https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference,2026-12-13,採用,Rubin|GPU,T11
+NVIDIA,2025-09-09,NVIDIA Unveils Rubin CPX: A New Class of GPU Designed for Massive-Context Inference,https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference,2026-12-13,採用,Inference|Rubin|GPU,T11
 ASML,2025-09-09,"ASML, Mistral AI enter strategic partnership",https://investor.asml.com/news-releases/news-release-details/asml-mistral-ai-enter-strategic-partnership,2026-12-13,未分類,,
 富士通,2025-09-08,AIの軽量化・省電力を実現する生成AI再構成技術を開発し、富士通の大規模言語モデル「Takane」を強化,https://global.fujitsu/ja-jp/pr/news/2025/09/08-01,2026-12-12,未分類,,
 ソフトバンク,2025-09-08,データセンターの設備の構築や保守作業などの自動化に向けて、ロボットフレンドリーな仕様のサーバーラックを開発～ケーブルレス構造によりサーバーの設置や保守作業などでのロボットの活用を推進～,https://www.softbank.jp/corp/news/press/sbkk/2025/20250908_01/,2026-12-12,採用,ロボット,T24
@@ -3486,7 +3486,7 @@ AMD,2025-06-12,"AMD Unveils Vision for an Open AI Ecosystem, Detailing New Silic
 ファナック,2025-06-11,EcoVadis社のサステナビリティ評価で最高位の「プラチナ」を獲得,https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2025/news20250611.html,2026-12-13,未分類,,
 パナソニック コネクト,2025-06-11,フルデジタル溶接機のフラッグシップモデルとして 交直両用ＴＩＧ溶接機「YC-350NA1」を発売,https://news.panasonic.com/jp/topics/206281.html,2026-12-13,未分類,,
 ソフトバンク,2025-06-11,業務委託先企業による個人情報漏えいの可能性について,https://www.softbank.jp/corp/news/press/sbkk/2025/20250611_01/,2026-12-12,未分類,,
-imec,2025-06-11,150 GSa/s DAC achieves 300 Gb/s data transmission,https://www.imec-int.com/en/press/imec-presents-150-gsas-digital-analog-converter-dac-achieving-300-gbs-data-transmission,2026-12-13,未分類,,
+imec,2025-06-11,150 GSa/s DAC achieves 300 Gb/s data transmission,https://www.imec-int.com/en/press/imec-presents-150-gsas-digital-analog-converter-dac-achieving-300-gbs-data-transmission,2026-12-13,採用,DAC,T15
 NVIDIA,2025-06-11,NVIDIA Stockholder Meeting Set for June 25; Individuals Can Participate Online,https://nvidianews.nvidia.com/news/nvidia-stockholder-meeting-set-for-june-25-individuals-can-participate-online,2026-12-13,未分類,,
 NVIDIA,2025-06-11,NVIDIA Partners With Novo Nordisk and DCAI to Advance Drug Discovery,https://nvidianews.nvidia.com/news/nvidia-partners-with-novo-nordisk-and-dcai-to-advance-drug-discovery,2026-12-13,採用,drug discovery,T27
 NVIDIA,2025-06-11,NVIDIA Builds World’s First Industrial AI Cloud to Advance European Manufacturing,https://nvidianews.nvidia.com/news/nvidia-builds-worlds-first-industrial-ai-cloud-to-advance-european-manufacturing,2026-12-13,未分類,,
@@ -6204,7 +6204,7 @@ ASML,2024-01-01,Statement regarding partial revocation export license,https://in
 富士フイルム,,クラス最高倍率 *1 30倍ズーム「FUJINON UA30x7.3BERD」 クラス最広角 *2 4mm・最高倍率 *2 16倍ズーム「FUJINON UA16x4BERD」新開発,https://www.fujifilm.com/jp/ja/news/list/13397,2026-12-12,未分類,,
 マイクロン,,"Micron Technology to Report Fiscal First Quarter Results on December 17, 2026",https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx,2026-12-12,除外,,
 Infineon,,CUMI partners with Infineon to manufacture silicon carbide (SiC) substrate wafers for compound semiconductors in India,https://www.infineon.com/press-release/2026/infpr202612-040,2026-12-13,採用,silicon carbide|SiC,T17
-IEDM,2026-12-12,Technology Trends in the IDM Semiconductor Business,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e,2026-12-13,未分類,,
+IEDM,2026-12-12,Technology Trends in the IDM Semiconductor Business,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e,2026-12-13,採用,IDM,T07
 IEDM,2026-12-12,Driving AI Memory Innovation: From Device Technology to AI Memory Platform,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#4e2d8de8c5,2026-12-13,採用,AI Memory,T12
 IEDM,2026-12-12,Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91,2026-12-13,採用,AI Memory|PIM,T12|T11
 IEDM,2026-12-12,AI Driven Semiconductor Paradigm Shift: Optimizing the Semiconductor Industry from Device Scaling to System Integration,https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#5c90fc2a16,2026-12-13,未分類,,
@@ -6388,7 +6388,7 @@ VLSI,2025-06-08,"Enhancing Power-Performance-Area Scaling of Std-Cell, SRAM, and
 VLSI,2025-06-08,Enabling Generative AI: Innovations and Challenges in Semiconductor Design Technologies,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#4670322245,2026-12-13,未分類,,
 VLSI,2025-06-08,Emerging Embedded Non-Volatile Memories Beyond 28nm in AI Era,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#deaea32aa3,2026-12-13,未分類,,
 VLSI,2025-06-08,Driving Innovation in DRAM Technology-Towards a Sustainable Future,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#3abd2ff406,2026-12-13,採用,DRAM,T12
-VLSI,2025-06-08,Design Considerations for LLM Inference in Data Centers: Chip and Interconnect,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#7845e43c2e,2026-12-13,採用,interconnect|data center|LLM,T06|T11
+VLSI,2025-06-08,Design Considerations for LLM Inference in Data Centers: Chip and Interconnect,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#7845e43c2e,2026-12-13,採用,interconnect|data center|Inference|LLM,T06|T11
 VLSI,2025-06-08,Beyond RibbonFET: Energy Efficiency Innovations to Drive Technology and Design for the Next Decade,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#b2a468f889,2026-12-13,未分類,,
 VLSI,2025-06-08,Backside Routing Enablement Considerations for Advanced Node GAA Devices,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#79d36fe92d,2026-12-13,採用,GAA,T06
 VLSI,2025-06-08,Assessment on Nanosheet Transistor Variants Beyond 2nm Node,https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#768764bcf1,2026-12-13,採用,transistor|nanosheet|2nm,T06
@@ -6451,11 +6451,11 @@ IEDM,2024-12-07,Combo ICeGaN: The combination of a smart GaN HEMT and an IGBT,ht
 IEDM,2024-12-07,Coevolution of Chiplet Technology and Cache Architecture for AI and Compute,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#f99b6abb13,2026-12-13,採用,chiplet,T08
 IEDM,2024-12-07,Closing the Gap Between State-of-the-Art and Space Grade Power Semiconductor Devices,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#038ac57d2d,2026-12-13,採用,power semiconductor,T17
 IEDM,2024-12-07,Catalyzing Innovation: Bridging System Efficiency to Fundamental Device Physics,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#5f51e4154f,2026-12-13,未分類,,
-IEDM,2024-12-07,AiMX: Accelerator-in Memory Based Accelerator for Cost-effective Large Language Model Inference,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#9bc3cd2c5a,2026-12-13,採用,accelerator,T11
+IEDM,2024-12-07,AiMX: Accelerator-in Memory Based Accelerator for Cost-effective Large Language Model Inference,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#9bc3cd2c5a,2026-12-13,採用,accelerator|Inference,T11
 IEDM,2024-12-07,Advanced MEMS-Based Wearable Devices for Cardiopulmonary Applications,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#198ae94be8,2026-12-13,採用,MEMS,T19
 IEDM,2024-12-07,A high quality and minimal invasive interventional brain machine interface system based on neural spiking activities,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#09ff9f339d,2026-12-13,未分類,,
 IEDM,2024-12-07,A Status Overview of SiC MOSFET Reliability,https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#07b583dbf6,2026-12-13,採用,MOSFET|SiC,T17
-IEDM,2024-12-07,Edge Continual Training and Inference with RRAMGain Cell Memory Integrated on Si CMOS,https://ieee-iedm.org/roger-a-haken-best-student-paper-award/#5ddc821abf,2026-12-13,採用,CMOS,T18
+IEDM,2024-12-07,Edge Continual Training and Inference with RRAMGain Cell Memory Integrated on Si CMOS,https://ieee-iedm.org/roger-a-haken-best-student-paper-award/#5ddc821abf,2026-12-13,採用,Inference|CMOS,T11|T18
 SSDM,2024-09-01,Ultra-high Voltage SiC Bipolar Devices for Green Infrastructure,https://www.ssdm.jp/2024/invitedspeakers.html#59edf0365d,2026-12-13,採用,SiC,T17
 SSDM,2024-09-01,Towards Efficient and Precise Analog Compute-in-Memory Circuits,https://www.ssdm.jp/2024/invitedspeakers.html#64473a0af8,2026-12-13,採用,compute-in-memory|analog,T11|T15
 SSDM,2024-09-01,Three-Level Charge Pumping Technique for SiC-MOS Interface Characterization,https://www.ssdm.jp/2024/invitedspeakers.html#1f003bfa95,2026-12-13,採用,SiC,T17
@@ -6532,6 +6532,6 @@ ISSCC,2024-02-18,Computing in the Era of Generative AI,https://www.isscc.org/iss
 ISSCC,2024-02-18,NVE: A 3nm 23.2TOPS/W 12b-Digital-CIM-Based Neural Engine for High-Resolution Visual-Quality Enhancement on Smart Devices,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#b1d1df3afa,2026-12-13,採用,CIM|3nm,T11|T06
 ISSCC,2024-02-18,A Stacking Mixer-First Receiver Achieving >20dBm Adjacent-Channel IIP3 Consuming less than 25mW,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#5d824d55bb,2026-12-13,未分類,,
 ISSCC,2024-02-18,A 47GHz 4-way Doherty PA with 23.7dBm P1dB and 21.7% / 13.1% PAE at 6 / 12dB Back-off Supporting 2000MHz 5G NR 64-QAM OFDM,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#c3a00f8b21,2026-12-13,採用,5G,T22
-ISSCC,2024-02-18,A 224Gb/s sub pJ/b PAM-4 and PAM-6 DAC-Based Transmitter in 3nm FinFET,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#bf40f2c951,2026-12-13,採用,3nm,T06
+ISSCC,2024-02-18,A 224Gb/s sub pJ/b PAM-4 and PAM-6 DAC-Based Transmitter in 3nm FinFET,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#bf40f2c951,2026-12-13,採用,3nm|DAC,T06|T15
 ISSCC,2024-02-18,A 12GS/s 12b 4× Time-Interleaved Pipelined ADC with Comprehensive Calibration of TI Errors and Linearized Input Buffer,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#c168f48bf9,2026-12-13,採用,ADC,T15
 ISSCC,2024-02-18,0.25-to-4GHz Harmonic-Resilient Receiver with Built-In HR at Antenna and BB Achieving +14/+16.5dBm 3rd/5th IB Harmonic B1dB,https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#1a0aea438a,2026-12-13,未分類,,

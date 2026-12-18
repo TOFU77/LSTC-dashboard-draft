@@ -1,6 +1,6 @@
 # 段5 要約の入力（2026-11-18〜2026-12-18）
 
-採用 87 件・未分類 109 件（前の期間 2026-10-19〜：採用 74 件）
+採用 90 件・未分類 106 件（前の期間 2026-10-19〜：採用 74 件）
 
 ## 書いてほしいもの
 data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。
@@ -26,13 +26,14 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 
 ## 大テーマごとの採用記事
 
-### T11 AI演算・アクセラレータ（13件、前の期間 17件）
+### T11 AI演算・アクセラレータ（14件、前の期間 17件）
 - 2026-12-16｜STMicro｜STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html
 - 2026-12-16｜STMicro｜STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere, the industry’s most comprehensive semiconductor technology platform, to tackle the AI infrastructure connectivity bottleneck｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-2026-c3430.html
 - 2026-12-15｜NTTドコモビジネス｜NTT版LLM「tsuzumi 2」を活用し、大阪府と審査請求事務支援におけるAI活用実証を開始｜https://www.ntt.com/about-us/press-releases/news/article/2026/1215.html
 - 2026-12-15｜AMD｜AMD Hyperloom Expands to Select Radeon GPUs and Ryzen AI Max｜https://newsroom.amd.com/news/amd-hyperloom-expands-to-select-radeon-gpus-and-ryzen-ai-max/
 - 2026-12-12｜IEDM｜Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91
 - 2026-12-04｜富士通｜計算資源制約を打破するAIアーキテクチャ「Fujitsu Kozuchi PHOTON」とモデル変換技術でTransformerのLLMを10倍高速化｜https://global.fujitsu/ja-jp/pr/news/2026/12/04-02
+- 2026-12-01｜NVIDIA｜Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference｜https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference
 - 2026-12-01｜NVIDIA｜NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX｜https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex
 - 2026-11-30｜NVIDIA｜NVIDIA and Partners Power Israel’s AI Infrastructure Buildout｜https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout
 - 2026-11-28｜NIMS｜物質中の「波の揺らぎ」を読む単純な回路で、物理AI計算を高性能に — 磁性体で実証、少ない読み出し信号で従来を上回る計算性能を達成 —｜https://www.nims.go.jp/press/2026/11/202611280.html
@@ -77,6 +78,14 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-26｜キオクシア｜キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始｜https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html
 - 2026-11-25｜キオクシア｜AI向け次世代低遅延・高性能フラッシュメモリ「XL-FLASH™第3世代」の参考展示について｜https://www.kioxia.com/ja-jp/business/news/2026/20261125-1.html
 
+### T15 アナログ・ミックスドシグナル（6件、前の期間 0件）
+- 2026-12-15｜ローム｜ポータブルオーディオ向け小型32bit DACを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-15_news_dac&defaultGroupId=false
+- 2026-12-08｜ローム｜AIサーバー光通信向け超小型Si-Capを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false
+- 2026-12-03｜ローム｜二輪車の燃料噴射装置ECUの小型化に貢献する制御用ドライバIC｜https://www.rohm.co.jp/news-detail?news-title=2026-12-03_news_engine-control-driver&defaultGroupId=false
+- 2026-12-01｜アドバンテスト｜T2000のアナログICテスト対応領域を拡大する新モジュール「MPVI128」を発表｜https://www.advantest.com/ja/news/2026/20261201.html
+- 2026-11-30｜富士フイルム｜抗体薬物複合体（ADC）の安定性向上に貢献する新コンジュゲーション技術を開発｜https://www.fujifilm.com/jp/ja/news/list/14247
+- 2026-11-26｜ローム｜最大12Aの大電流に対応する降圧DC-DCコンバータICを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-11-26_news_dcdc&defaultGroupId=false
+
 ### T06 先端ロジック・微細化（5件、前の期間 3件）
 - 2026-12-15｜産総研｜先端ロジック半導体を省電力化するための新技術｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261215/pr20261215.html
 - 2026-12-15｜レゾナック｜「2026 TSMC Excellent Performance Award」を受賞 ~ 高品質な先端半導体材料における技術貢献が評価 ~｜https://www.resonac.com/jp/news/2026/12/15/4141.html
@@ -97,13 +106,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-01｜NVIDIA｜NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research｜https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research
 - 2026-11-30｜テルモ｜テルモ、呼吸数も測定できるパルスオキシメータ「ファインパルス RR」を発売 血中酸素飽和度・脈拍数・呼吸数の測定から電子カルテへの記録までをサポート｜https://www.terumo.co.jp/newsrelease/detail/20261130/11706
 - 2026-11-24｜Infineon｜EU research project “Listen2Future” makes acoustic sensors for healthcare, energy and industry smaller and smarter｜https://www.infineon.com/press-release/2026/infpr202611-032
-
-### T15 アナログ・ミックスドシグナル（5件、前の期間 0件）
-- 2026-12-08｜ローム｜AIサーバー光通信向け超小型Si-Capを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false
-- 2026-12-03｜ローム｜二輪車の燃料噴射装置ECUの小型化に貢献する制御用ドライバIC｜https://www.rohm.co.jp/news-detail?news-title=2026-12-03_news_engine-control-driver&defaultGroupId=false
-- 2026-12-01｜アドバンテスト｜T2000のアナログICテスト対応領域を拡大する新モジュール「MPVI128」を発表｜https://www.advantest.com/ja/news/2026/20261201.html
-- 2026-11-30｜富士フイルム｜抗体薬物複合体（ADC）の安定性向上に貢献する新コンジュゲーション技術を開発｜https://www.fujifilm.com/jp/ja/news/list/14247
-- 2026-11-26｜ローム｜最大12Aの大電流に対応する降圧DC-DCコンバータICを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-11-26_news_dcdc&defaultGroupId=false
 
 ### T29 セキュリティ・経済安保（5件、前の期間 9件）
 - 2026-12-01｜東京応化｜「2026 TSMC Supply Chain Management Forum」にて 「2026 TSMC Excellent Performance Award」を受賞｜https://www.tok.co.jp/news/2026/261201
@@ -172,6 +174,10 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-03｜NIMS｜データ駆動型材料研究で次世代HDD材料を効率探索 — 研究データ基盤「RDE」と材料探索ソフトウェア「NIMO」の連携 —｜https://www.nims.go.jp/press/2026/12/202612030.html
 - 2026-12-02｜富士通｜社会運営を最適化する「Intelligent Society」の実現に向けて、デジタルツインの自動組立を可能にするDigital Twin Intelligenceフレームワークを開発｜https://global.fujitsu/ja-jp/pr/news/2026/12/02-01
 
+### T07 ファウンドリ・受託生産（2件、前の期間 0件）
+- 2026-12-17｜TSMC｜TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas｜https://pr.tsmc.com/english/news/3364
+- 2026-12-12｜IEDM｜Technology Trends in the IDM Semiconductor Business｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e
+
 ### T22 通信・ネットワーク機器（2件、前の期間 3件）
 - 2026-12-15｜ソフトバンク｜国内初、イベント会場などでの5G SA接続時にイベント独自のネットワークロゴを表示する取り組みを開始～第1弾は「Spotify On Stage Tokyo 2026」で実施し、会場の盛り上げを後押し～｜https://www.softbank.jp/corp/news/press/sbkk/2026/20261215_01/
 - 2026-12-01｜NTTドコモビジネス｜NTTドコモビジネス、米IDC社の「IDC MarketScape：Japan Enterprise Private 5G Solutions 2026 Vendor Assessment」でリーダーに選出｜https://www.ntt.com/about-us/press-releases/news/article/2026/1201.html
@@ -179,9 +185,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 ### T16 高周波・無線デバイス（2件、前の期間 2件）
 - 2026-12-09｜産総研｜次世代高周波デバイス材料ScAlNの結晶成長過程を可視化｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261209/pr20261209.html
 - 2026-12-09｜NIMS｜次世代高周波デバイス材料ScAlNの結晶成長過程を可視化 — ナノスケールの結晶構造と方位を4D-STEM像から自動解析する新手法 —｜https://www.nims.go.jp/press/2026/12/202612090.html
-
-### T07 ファウンドリ・受託生産（1件、前の期間 0件）
-- 2026-12-17｜TSMC｜TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas｜https://pr.tsmc.com/english/news/3364
 
 ### T09 EDA・設計手法（1件、前の期間 0件）
 - 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
@@ -200,15 +203,15 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - T04 成膜・エッチング・プロセス装置：期間 3件／全期間 35件（LSTC4、キオクシア4、東京エレクトロン3）
 - T05 検査・計測・品質：期間 4件／全期間 8件（アドバンテスト6、レーザーテック1、東京エレクトロン1）
 - T06 先端ロジック・微細化：期間 5件／全期間 109件（Rapidus20、SSDM19、富士フイルム11）
-- T07 ファウンドリ・受託生産：期間 1件／全期間 21件（Rapidus6、Infineon5、NVIDIA3）
+- T07 ファウンドリ・受託生産：期間 2件／全期間 22件（Rapidus6、Infineon5、NVIDIA3）
 - T08 先端パッケージ・チップレット：期間 8件／全期間 66件（レゾナック16、imec11、Rapidus7）
 - T09 EDA・設計手法：期間 1件／全期間 6件（Rapidus2、ミライズ2、LSTC1）
 - T10 プロセッサ・ISA・SoC：期間 3件／全期間 130件（ルネサス39、STMicro28、AMD22）
-- T11 AI演算・アクセラレータ：期間 13件／全期間 238件（NVIDIA86、AMD41、Infineon16）
+- T11 AI演算・アクセラレータ：期間 14件／全期間 240件（NVIDIA87、AMD41、Infineon16）
 - T12 DRAM・HBM：期間 4件／全期間 26件（IEDM5、SSDM5、マイクロン3）
 - T13 不揮発メモリ・記憶媒体：期間 6件／全期間 102件（キオクシア57、SSDM21、NIMS7）
 - T14 IP・FPGA（設計資産・再構成可能論理）：期間 0件／全期間 6件（Rapidus2、STMicro1、NTTドコモビジネス1）
-- T15 アナログ・ミックスドシグナル：期間 5件／全期間 44件（SSDM7、ローム6、Infineon5）
+- T15 アナログ・ミックスドシグナル：期間 6件／全期間 47件（ローム7、SSDM7、imec6）
 - T16 高周波・無線デバイス：期間 2件／全期間 64件（JAXA13、STMicro9、ソフトバンク6）
 - T17 パワー半導体：期間 5件／全期間 136件（Infineon24、SSDM22、ミライズ18）
 - T18 イメージセンサ・光検出：期間 1件／全期間 85件（理研30、ソニーセミコン12、STMicro9）
@@ -224,7 +227,7 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - T28 製造DX・デジタルツイン・材料探索：期間 3件／全期間 33件（NVIDIA17、ソフトバンク4、NIMS3）
 - T29 セキュリティ・経済安保：期間 5件／全期間 99件（NTTドコモビジネス28、ソフトバンク11、富士通9）
 
-## 未分類の見出し（109件。新しいタグ候補を探す）
+## 未分類の見出し（106件。新しいタグ候補を探す）
 - 2026-12-18｜理研｜二酸化炭素から「超分子プラスチック」を高速合成
 - 2026-12-18｜DNP｜国立国会図書館の「ジャパンサーチ」と「秀英体・活版印刷デジタルライブラリー」が連携
 - 2026-12-17｜理研｜ヒトゲノムの「二重の暗号設計」を解明
@@ -244,7 +247,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-15｜産総研｜ミツバチの寿命に関わる腸内細菌「組み合わせ」の法則
 - 2026-12-15｜産総研｜ストレスで変化する腸内の糖鎖が抑うつ様行動に関与
 - 2026-12-15｜富士フイルム｜TETHER APP / X RAW STUDIO / Pixel Shift Combiner インストールソフトウエアの更新（Win/Mac）
-- 2026-12-15｜ローム｜ポータブルオーディオ向け小型32bit DACを開発
 - 2026-12-15｜レゾナック｜当社卓球部、日本卓球リーグプレーオフJTTLファイナル4で優勝 ～2015年以来11年ぶり、通算5回目の年間総合優勝。「レゾナック」として初の栄冠～
 - 2026-12-15｜ソフトバンク｜ソフトバンク、グローバル展開に向けた新たなブランドコンセプト「AI INNOVENDOR」を発表
 - 2026-12-15｜DNP｜TISI株式会社による株式会社インテリジェント ウェイブの完全子会社化に向けたDNP保有株式の譲渡に関するお知らせ
@@ -254,7 +256,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-14｜メガチップス｜冬季休業のお知らせ
 - 2026-12-14｜NTTドコモビジネス｜NTTドコモビジネス、パロアルトネットワークスの2026年「アジア太平洋及び日本のパートナー・アワード」で「Strategic Win of the Year (SASE)」賞を受賞
 - 2026-12-14｜JAXA｜水星磁気圏探査機「みお」の分離結果
-- 2026-12-12｜IEDM｜Technology Trends in the IDM Semiconductor Business
 - 2026-12-12｜IEDM｜AI Driven Semiconductor Paradigm Shift: Optimizing the Semiconductor Industry from Device Scaling to System Integration
 - 2026-12-11｜理研｜植物独自の二酸化炭素感知の分子機構を解明
 - 2026-12-11｜富士フイルム｜新興国を中心に展開する健診センター「NURA」「グシ平和賞」を受賞
@@ -289,7 +290,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-01｜産総研｜AIでセラミックスの微細組織画像から強度を予測する新技術を開発しました
 - 2026-12-01｜理研｜電子のスピンはどう並ぶ？
 - 2026-12-01｜NVIDIA｜NVIDIA and US Technology Leaders Make Agents Faster and Safer
-- 2026-12-01｜NVIDIA｜Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference
 - 2026-12-01｜NVIDIA｜NVIDIA and Partners Expand US Manufacturing, Create Jobs and Invest in American Workers
 - 2026-12-01｜NVIDIA｜NVIDIA Open Models Advance Frontier for Enterprises and Industries
 - 2026-12-01｜NTTドコモビジネス｜NTTワールドエンジニアリングマリン株式会社の帰属先変更について
