@@ -1,6 +1,6 @@
 # 段5 要約の入力（2026-11-18〜2026-12-18）
 
-採用 100 件・未分類 131 件（前の期間 2026-10-19〜：採用 94 件）
+採用 105 件・未分類 126 件（前の期間 2026-10-19〜：採用 101 件）
 
 ## 書いてほしいもの
 data/signals/summaries.json に次の形で。見出しから読み取れる範囲だけを書き、推測は「〜の可能性」と明記する。
@@ -26,7 +26,7 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 
 ## 大テーマごとの採用記事
 
-### T11 AI演算・アクセラレータ（17件、前の期間 25件）
+### T11 AI演算・アクセラレータ（17件、前の期間 28件）
 - 2026-12-16｜STMicro｜STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html
 - 2026-12-16｜STMicro｜STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere, the industry’s most comprehensive semiconductor technology platform, to tackle the AI infrastructure connectivity bottleneck｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-acquires-laser-capabilities-from-almae-and-unveils-st-lumiere-2026-c3430.html
 - 2026-12-15｜NTTドコモビジネス｜NTT版LLM「tsuzumi 2」を活用し、大阪府と審査請求事務支援におけるAI活用実証を開始｜https://www.ntt.com/about-us/press-releases/news/article/2026/1215.html
@@ -45,12 +45,13 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-19｜AMD｜AMD and Unsloth Bring NPU Support to 100+ Agentic AI Applications｜https://newsroom.amd.com/news/amd-unsloth-bring-npu-support-agentic-ai-applications/
 - 2026-11-18｜Preferred Networks｜PFN、MangoBoostとAI推論基盤の高速化に向け基本合意｜https://www.preferred.jp/ja/news/pr2026117
 
-### T08 先端パッケージ・チップレット（8件、前の期間 2件）
+### T08 先端パッケージ・チップレット（9件、前の期間 2件）
 - 2026-12-17｜マイクロン｜Micron to Invest $25 Billion in Marcy, New York, for its First U.S. Advanced Packaging Site for High-Bandwidth Memory｜https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx
 - 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
 - 2026-12-08｜DNP｜半導体関連事業の生産基盤強化に向けて埼玉県・上福岡工場に新棟を建設｜https://www.dnp.co.jp/news/detail/20178857_1587.html
 - 2026-12-07｜レゾナック｜高密度化・大型化に対応する先端半導体パッケージの一体開発・評価を実現しました －高まるニーズに対応できる国内企業の競争力強化に貢献－｜https://www.resonac.com/jp/news/2026/12/07/4133.html
 - 2026-12-03｜富士フイルム｜フィルム型ポリイミドのサンプル試作を開始 製造・品質保証体制の構築を加速｜https://www.fujifilm.com/jp/ja/news/list/14262
+- 2026-12-03｜MediaTek｜Ayar Labs and MediaTek Collaborate to Tape Out Portfolio of Optical Engines on TSMC’s COUPE Platform｜https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform
 - 2026-12-03｜DNP｜TGVガラスコア基板の量産に向けて生産ラインを新設｜https://www.dnp.co.jp/news/detail/20178844_1587.html
 - 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
 - 2026-11-25｜レゾナック｜レゾナック、パネルレベルパッケージ向け感光性絶縁フィルム「RR-X」を開発 ～ アルカリ水溶液現像に対応し、次世代の高密度半導体パッケージを支える絶縁材料 ～｜https://www.resonac.com/jp/news/2026/11/25/4122.html
@@ -129,11 +130,31 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-04｜三菱電機｜「S帯200W GaN増幅器」「L／S帯20W GaN増幅器」サンプル提供開始｜https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/
 - 2026-11-24｜STMicro｜STMicroelectronics introduces VL53LB, its smallest Time-of-Flight ranging sensor that completes the FlightSense™ portfolio, bringing longer-range depth sensing to slimmer, lower-power devices｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-introduces-vl53lb-its-smallest-time-of-flight-ranging-sensor-p4806.html
 
+### T10 プロセッサ・ISA・SoC（5件、前の期間 24件）
+- 2026-12-15｜Qualcomm｜Qualcomm Completes aiMotive Acquisition, Building on Snapdragon Ride's Comprehensive ADAS and Automated Driving Portfolio｜https://www.qualcomm.com/news/releases/2026/12/-qualcomm-completes-aimotive-acquisition--building-on-snapdragon
+- 2026-12-15｜AMD｜AMD Hyperloom Expands to Select Radeon GPUs and Ryzen AI Max｜https://newsroom.amd.com/news/amd-hyperloom-expands-to-select-radeon-gpus-and-ryzen-ai-max/
+- 2026-12-10｜STMicro｜STM32 pioneering the convergence era｜https://newsroom.st.com/media-center/press-item.html/stm32-pioneering-the-convergence-era-2026.html
+- 2026-12-01｜Arm｜AWS expands Arm-based Graviton5 portfolio with new high-frequency variant｜https://newsroom.arm.com/news/aws-expands-arm-based-graviton5-with-new-instances
+- 2026-11-30｜AMD｜6th Gen AMD EPYC CPUs Power New Amazon EC2 C9a Instance Preview｜https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview/
+
+### T05 検査・計測・品質（5件、前の期間 1件）
+- 2026-12-08｜アドバンテスト｜量産向けダイレベル・プローバ「HA1210」を発表｜https://www.advantest.com/ja/news/2026/20261208_02.html
+- 2026-12-08｜ASE｜ASE BRINGS NEW EFFICIENCY AND PRECISION TO SEMICONDUCTOR FAILURE ANALYSIS｜https://www.aseglobal.com/press-room/ase-brings-new-efficiency-and-precision-to-semiconductor-failure-analysis
+- 2026-12-07｜アドバンテスト｜AI駆動型テストセルを実現する「ACS Edge 4.0」を発表｜https://www.advantest.com/ja/news/2026/20261207_02.html
+- 2026-12-07｜アドバンテスト｜次世代高電力デバイス向けの高度な温度制御を実現するバーンイン・テストシステム「6037」を発表｜https://www.advantest.com/ja/news/2026/20261207.html
+- 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
+
 ### T26 エネルギー変換・蓄電・水素（4件、前の期間 3件）
 - 2026-12-16｜産総研｜2種類のカーボンナノチューブで高容量・高耐久のリチウムイオン電池用負極を開発｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261216/pr20261216.html
 - 2026-11-30｜Preferred Networks｜PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業｜https://www.preferred.jp/ja/news/pr20261130
 - 2026-11-27｜産総研｜冬までに水素を貯めるビル運用の仕組みを確立｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html
 - 2026-11-26｜産総研｜高性能な熱電変換材料を安定して製造する鍵の一つはプロセス中の酸化制御｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261126/pr20261126.html
+
+### T20 光電融合・シリコンフォトニクス（4件、前の期間 2件）
+- 2026-12-16｜STMicro｜STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html
+- 2026-12-08｜ローム｜AIサーバー光通信向け超小型Si-Capを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false
+- 2026-12-03｜STMicro｜STMicroelectronics to expand silicon-photonics design and development capabilities with the acquisition of PICadvanced｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html
+- 2026-12-03｜MediaTek｜Ayar Labs and MediaTek Collaborate to Tape Out Portfolio of Optical Engines on TSMC’s COUPE Platform｜https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform
 
 ### T02 プロセス材料（レジスト・ガス・薬液・実装材料）（4件、前の期間 0件）
 - 2026-12-15｜レゾナック｜「2026 TSMC Excellent Performance Award」を受賞 ~ 高品質な先端半導体材料における技術貢献が評価 ~｜https://www.resonac.com/jp/news/2026/12/15/4141.html
@@ -141,17 +162,11 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-03｜富士フイルム｜先端レジストへの投資を拡大、開発・品質保証設備を増強｜https://www.fujifilm.com/jp/ja/news/list/14260
 - 2026-12-01｜富士フイルム｜台湾・新竹の先端半導体材料の新工場が竣工｜https://www.fujifilm.com/jp/ja/news/list/14244
 
-### T12 DRAM・HBM（4件、前の期間 1件）
+### T12 DRAM・HBM（4件、前の期間 2件）
 - 2026-12-12｜IEDM｜Driving AI Memory Innovation: From Device Technology to AI Memory Platform｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#4e2d8de8c5
 - 2026-12-12｜IEDM｜Addressing the AI Memory Bottleneck with PIM/PNM-Based Attention Disaggregation｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91
 - 2026-12-10｜マイクロン｜Micron First to Ship Automotive-Grade LPDDR6, Accelerating AI at the Intelligent Edge｜https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx
 - 2026-11-26｜キオクシア｜キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始｜https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html
-
-### T05 検査・計測・品質（4件、前の期間 1件）
-- 2026-12-08｜アドバンテスト｜量産向けダイレベル・プローバ「HA1210」を発表｜https://www.advantest.com/ja/news/2026/20261208_02.html
-- 2026-12-07｜アドバンテスト｜AI駆動型テストセルを実現する「ACS Edge 4.0」を発表｜https://www.advantest.com/ja/news/2026/20261207_02.html
-- 2026-12-07｜アドバンテスト｜次世代高電力デバイス向けの高度な温度制御を実現するバーンイン・テストシステム「6037」を発表｜https://www.advantest.com/ja/news/2026/20261207.html
-- 2026-11-27｜レーザーテック｜新製品 Die to Wafer積層プロセス向けD2Wオーバーレイ測定装置OLICシリーズを発表｜https://www.lasertec.co.jp/news/2026/20261127_3942.html
 
 ### T19 MEMS・センサ（4件、前の期間 1件）
 - 2026-12-01｜テルモ｜テルモ、1本のカテーテルで超音波と近赤外光の2種類の画像を取得できる日本初の血管内画像診断用システムを発売 Dual Sensor System™により、カテーテル治療の意思決定をサポート｜https://www.terumo.co.jp/newsrelease/detail/20261201/11711
@@ -159,15 +174,10 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-11-24｜STMicro｜STMicroelectronics introduces VL53LB, its smallest Time-of-Flight ranging sensor that completes the FlightSense™ portfolio, bringing longer-range depth sensing to slimmer, lower-power devices｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-introduces-vl53lb-its-smallest-time-of-flight-ranging-sensor-p4806.html
 - 2026-11-24｜Infineon｜EU research project “Listen2Future” makes acoustic sensors for healthcare, energy and industry smaller and smarter｜https://www.infineon.com/press-release/2026/infpr202611-032
 
-### T20 光電融合・シリコンフォトニクス（3件、前の期間 2件）
-- 2026-12-16｜STMicro｜STMicroelectronics further expands strategic engagement with Amazon Web Services to supply lasers at scale for cloud optical interconnect deployment in AI data centers｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html
-- 2026-12-08｜ローム｜AIサーバー光通信向け超小型Si-Capを開発｜https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false
-- 2026-12-03｜STMicro｜STMicroelectronics to expand silicon-photonics design and development capabilities with the acquisition of PICadvanced｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html
-
-### T10 プロセッサ・ISA・SoC（3件、前の期間 19件）
-- 2026-12-15｜AMD｜AMD Hyperloom Expands to Select Radeon GPUs and Ryzen AI Max｜https://newsroom.amd.com/news/amd-hyperloom-expands-to-select-radeon-gpus-and-ryzen-ai-max/
-- 2026-12-10｜STMicro｜STM32 pioneering the convergence era｜https://newsroom.st.com/media-center/press-item.html/stm32-pioneering-the-convergence-era-2026.html
-- 2026-11-30｜AMD｜6th Gen AMD EPYC CPUs Power New Amazon EC2 C9a Instance Preview｜https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview/
+### T22 通信・ネットワーク機器（3件、前の期間 7件）
+- 2026-12-18｜ソフトバンク｜ITU-RでHAPSや衛星通信の電波干渉検討に用いる「クラッター損失モデル」の国際標準化を達成｜https://www.softbank.jp/corp/news/press/sbkk/2026/20261218_01/
+- 2026-12-15｜ソフトバンク｜国内初、イベント会場などでの5G SA接続時にイベント独自のネットワークロゴを表示する取り組みを開始～第1弾は「Spotify On Stage Tokyo 2026」で実施し、会場の盛り上げを後押し～｜https://www.softbank.jp/corp/news/press/sbkk/2026/20261215_01/
+- 2026-12-01｜NTTドコモビジネス｜NTTドコモビジネス、米IDC社の「IDC MarketScape：Japan Enterprise Private 5G Solutions 2026 Vendor Assessment」でリーダーに選出｜https://www.ntt.com/about-us/press-releases/news/article/2026/1201.html
 
 ### T03 リソグラフィ・EUV（3件、前の期間 0件）
 - 2026-12-14｜imec｜High NA EUV single patterning of curvilinear metal layouts at 18nm pitch｜https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts
@@ -188,16 +198,13 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-17｜TSMC｜TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas｜https://pr.tsmc.com/english/news/3364
 - 2026-12-12｜IEDM｜Technology Trends in the IDM Semiconductor Business｜https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e
 
-### T22 通信・ネットワーク機器（2件、前の期間 6件）
-- 2026-12-15｜ソフトバンク｜国内初、イベント会場などでの5G SA接続時にイベント独自のネットワークロゴを表示する取り組みを開始～第1弾は「Spotify On Stage Tokyo 2026」で実施し、会場の盛り上げを後押し～｜https://www.softbank.jp/corp/news/press/sbkk/2026/20261215_01/
-- 2026-12-01｜NTTドコモビジネス｜NTTドコモビジネス、米IDC社の「IDC MarketScape：Japan Enterprise Private 5G Solutions 2026 Vendor Assessment」でリーダーに選出｜https://www.ntt.com/about-us/press-releases/news/article/2026/1201.html
+### T09 EDA・設計手法（2件、前の期間 1件）
+- 2026-12-10｜Synopsys｜Synopsys Announces Next-Generation TCAD Platform to Advance Semiconductor R&D and Manufacturing｜https://news.synopsys.com/2026-12-10-Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-R-D-and-Manufacturing
+- 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
 
 ### T16 高周波・無線デバイス（2件、前の期間 2件）
 - 2026-12-09｜産総研｜次世代高周波デバイス材料ScAlNの結晶成長過程を可視化｜https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261209/pr20261209.html
 - 2026-12-09｜NIMS｜次世代高周波デバイス材料ScAlNの結晶成長過程を可視化 — ナノスケールの結晶構造と方位を4D-STEM像から自動解析する新手法 —｜https://www.nims.go.jp/press/2026/12/202612090.html
-
-### T09 EDA・設計手法（1件、前の期間 1件）
-- 2026-12-08｜Rapidus｜最先端半導体の開発・量産を支えるグローバルエコシステム「Rapidus CORE」を拡充 ～Design Solution、IP、EDA、Cloud、Chiplet Solutionの5カテゴリー、参画企業は計37社に～｜https://www.rapidus.inc/news_topics/news-info/20261208-1/
 
 ### T18 イメージセンサ・光検出（1件、前の期間 3件）
 - 2026-11-24｜STMicro｜STMicroelectronics introduces VL53LB, its smallest Time-of-Flight ranging sensor that completes the FlightSense™ portfolio, bringing longer-range depth sensing to slimmer, lower-power devices｜https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-introduces-vl53lb-its-smallest-time-of-flight-ranging-sensor-p4806.html
@@ -211,39 +218,38 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - T02 プロセス材料（レジスト・ガス・薬液・実装材料）：期間 4件／全期間 33件（富士フイルム19、レゾナック9、JSR3）
 - T03 リソグラフィ・EUV：期間 3件／全期間 42件（imec12、レーザーテック6、東京エレクトロン6）
 - T04 成膜・エッチング・プロセス装置：期間 3件／全期間 35件（LSTC4、キオクシア4、東京エレクトロン3）
-- T05 検査・計測・品質：期間 4件／全期間 8件（アドバンテスト6、レーザーテック1、東京エレクトロン1）
-- T06 先端ロジック・微細化：期間 5件／全期間 120件（Rapidus20、SSDM19、富士フイルム11）
+- T05 検査・計測・品質：期間 5件／全期間 9件（アドバンテスト6、ASE1、レーザーテック1）
+- T06 先端ロジック・微細化：期間 5件／全期間 121件（Rapidus20、SSDM19、富士フイルム11）
 - T07 ファウンドリ・受託生産：期間 2件／全期間 38件（Samsung8、Synopsys7、Rapidus6）
-- T08 先端パッケージ・チップレット：期間 8件／全期間 75件（レゾナック16、imec11、Rapidus7）
-- T09 EDA・設計手法：期間 1件／全期間 13件（Synopsys6、Rapidus2、ミライズ2）
-- T10 プロセッサ・ISA・SoC：期間 3件／全期間 153件（ルネサス39、STMicro28、AMD22）
-- T11 AI演算・アクセラレータ：期間 17件／全期間 315件（NVIDIA87、AMD41、Infineon16）
-- T12 DRAM・HBM：期間 4件／全期間 60件（SK hynix19、Samsung15、IEDM5）
-- T13 不揮発メモリ・記憶媒体：期間 7件／全期間 123件（キオクシア58、SSDM21、Samsung13）
-- T14 IP・FPGA（設計資産・再構成可能論理）：期間 0件／全期間 19件（Synopsys12、Rapidus2、STMicro1）
-- T15 アナログ・ミックスドシグナル：期間 6件／全期間 50件（ローム7、SSDM7、imec6）
-- T16 高周波・無線デバイス：期間 2件／全期間 67件（JAXA13、STMicro9、ソフトバンク6）
+- T08 先端パッケージ・チップレット：期間 9件／全期間 86件（レゾナック16、imec11、Rapidus7）
+- T09 EDA・設計手法：期間 2件／全期間 22件（Synopsys15、Rapidus2、ミライズ2）
+- T10 プロセッサ・ISA・SoC：期間 5件／全期間 211件（ルネサス39、STMicro29、AMD22）
+- T11 AI演算・アクセラレータ：期間 17件／全期間 328件（NVIDIA91、AMD41、Infineon16）
+- T12 DRAM・HBM：期間 4件／全期間 68件（SK hynix24、Samsung17、IEDM5）
+- T13 不揮発メモリ・記憶媒体：期間 7件／全期間 130件（キオクシア58、SSDM21、Samsung17）
+- T14 IP・FPGA（設計資産・再構成可能論理）：期間 0件／全期間 23件（Synopsys12、Arm3、Rapidus2）
+- T15 アナログ・ミックスドシグナル：期間 6件／全期間 51件（ローム7、SSDM7、imec6）
+- T16 高周波・無線デバイス：期間 2件／全期間 77件（JAXA13、STMicro9、ソフトバンク7）
 - T17 パワー半導体：期間 5件／全期間 137件（Infineon24、SSDM22、ミライズ18）
 - T18 イメージセンサ・光検出：期間 1件／全期間 86件（理研30、ソニーセミコン12、STMicro9）
 - T19 MEMS・センサ：期間 4件／全期間 41件（STMicro16、ミライズ6、Infineon4）
-- T20 光電融合・シリコンフォトニクス：期間 3件／全期間 56件（IEDM10、STMicro8、SSDM6）
+- T20 光電融合・シリコンフォトニクス：期間 4件／全期間 59件（IEDM10、STMicro8、SSDM6）
 - T21 量子技術：期間 6件／全期間 188件（IBM52、理研43、富士通15）
-- T22 通信・ネットワーク機器：期間 2件／全期間 108件（ソフトバンク42、NVIDIA14、NTTドコモビジネス13）
-- T23 システムソフト・組込み：期間 0件／全期間 11件（Infineon3、Synopsys2、ルネサス1）
+- T22 通信・ネットワーク機器：期間 3件／全期間 147件（ソフトバンク57、Broadcom27、NTTドコモビジネス14）
+- T23 システムソフト・組込み：期間 0件／全期間 12件（Infineon3、Synopsys2、Arm2）
 - T24 ロボティクス・フィジカルAI：期間 8件／全期間 141件（NVIDIA30、ファナック12、パナソニック コネクト12）
-- T25 エッジAI・認識：期間 7件／全期間 91件（NTTドコモビジネス14、ソフトバンク13、NVIDIA10）
+- T25 エッジAI・認識：期間 7件／全期間 95件（NTTドコモビジネス14、ソフトバンク13、NVIDIA10）
 - T26 エネルギー変換・蓄電・水素：期間 4件／全期間 93件（住友電気工業22、理研20、NIMS14）
 - T27 医療・バイオ計測：期間 6件／全期間 57件（オリンパス12、テルモ11、NVIDIA11）
 - T28 製造DX・デジタルツイン・材料探索：期間 3件／全期間 41件（NVIDIA17、Synopsys7、ソフトバンク4）
 - T29 セキュリティ・経済安保：期間 6件／全期間 111件（NTTドコモビジネス28、ソフトバンク11、富士通9）
 
-## 未分類の見出し（131件。新しいタグ候補を探す）
+## 未分類の見出し（126件。新しいタグ候補を探す）
 - 2026-12-18｜理研｜二酸化炭素から「超分子プラスチック」を高速合成
 - 2026-12-18｜理研｜ニッケル–リンめっきシートの加熱プレス成形性を発見
 - 2026-12-18｜理研｜負イオンの力で大強度イオンビームを安定輸送
 - 2026-12-18｜理研｜細菌の「リボソーム冬眠」に予想外の多様性
 - 2026-12-18｜トヨタ｜トヨタの技術開発の現在地「技術IR」
-- 2026-12-18｜ソフトバンク｜ITU-RでHAPSや衛星通信の電波干渉検討に用いる「クラッター損失モデル」の国際標準化を達成
 - 2026-12-18｜DNP｜国立国会図書館の「ジャパンサーチ」と「秀英体・活版印刷デジタルライブラリー」が連携
 - 2026-12-17｜鴻海｜Hon Hai Technology Group (Foxconn) and ElectroMobility Poland Advance Toward 1st Locally Developed EV With JV Deal
 - 2026-12-17｜理研｜ヒトゲノムの「二重の暗号設計」を解明
@@ -285,14 +291,12 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-10｜産総研｜海水中でのプラスチックの生分解性を実験室で加速評価
 - 2026-12-10｜理研｜不妊治療における卵子の発生能予測に新たな手がかり
 - 2026-12-10｜ローム｜Solist-AI™スタータキットを発売
-- 2026-12-10｜Synopsys｜Synopsys Announces Next-Generation TCAD Platform to Advance Semiconductor R&D and Manufacturing
 - 2026-12-10｜JSR｜KBI Biopharma、米国商用製造施設が医薬品外国製造業者認定を取得
 - 2026-12-10｜Google｜How to choose the right architecture for your AI agents
 - 2026-12-08｜富士フイルム｜ペニシリン系抗菌薬の原薬工場が富山県で竣工
 - 2026-12-08｜三菱電機｜三菱電機と神鋼環境ソリューションが汚泥脱水設備の高度自律運転技術に関する共同開発契約を締結
 - 2026-12-08｜Preferred Networks｜PFN、翻訳特化型大規模言語モデル PLaMo 3 Translateを 低価格・高品質なAI翻訳APIとして提供開始
 - 2026-12-08｜NTTドコモビジネス｜Emerald AIとNTTドコモビジネス、AI時代のデータセンターにおける電力利用の最適化に向けた検討に関する覚書を締結
-- 2026-12-08｜ASE｜ASE BRINGS NEW EFFICIENCY AND PRECISION TO SEMICONDUCTOR FAILURE ANALYSIS
 - 2026-12-08｜AMD｜Creative Strategies’ Research Supports AMD Full-Stack Strategy for Agentic AI
 - 2026-12-07｜理研｜タンパク質合成を担うリボソームに多数の脂質修飾を発見
 - 2026-12-07｜理研｜網膜に眠る再生能力を呼び覚ます
@@ -305,7 +309,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-04｜AMD｜AMD and TSMC: Building the Future of Advanced Computing in America
 - 2026-12-03｜鴻海｜Hon Hai Research Institute Partners With Grainger Engineering To Reinforce Research, Talent Pipeline For Advanced Technologies
 - 2026-12-03｜NTTドコモビジネス｜NTTドコモビジネス、タニウム社の2026年「Global Partner Award」で日本市場の成長への貢献が評価され「Japan Growth Partner of the Year」を受賞
-- 2026-12-03｜MediaTek｜Ayar Labs and MediaTek Collaborate to Tape Out Portfolio of Optical Engines on TSMC’s COUPE Platform
 - 2026-12-03｜JAXA｜JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始
 - 2026-12-03｜Google｜Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less
 - 2026-12-02｜理研｜泳ぐは粒子、導くは渦
@@ -327,7 +330,6 @@ data/signals/summaries.json に次の形で。見出しから読み取れる範�
 - 2026-12-01｜JAXA｜イプシロンロケット7号機（イプシロンSロケット実証機）の打上げ
 - 2026-12-01｜DNP｜（開示事項の経過）オーストリア上場企業「AUSTRIACARD HOLDINGS AG」株式の公開買付けの決済完了に伴う子会社の異動及び追加の公開買付期間の結果に関するお知らせ
 - 2026-12-01｜DNP｜多様な人材の力を活かす組織づくりに向けて経営層向け講演・座談会を開催
-- 2026-12-01｜Arm｜AWS expands Arm-based Graviton5 portfolio with new high-frequency variant
 - 2026-11-30｜産総研｜小笠原諸島下のマグマ発生メカニズムに新たな知見
 - 2026-11-30｜理研｜深海鉱物がアミノ酸からHCNを生成
 - 2026-11-30｜パナソニック コネクト｜公的モバイルID認証サービス「VeriMe」、iPhoneのマイナンバーカードを利用したブラウザでの本人確認に対応

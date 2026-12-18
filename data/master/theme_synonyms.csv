@@ -416,3 +416,77 @@ Solist-AI,T25
 DAC,T15
 Inference,T11
 IDM,T07
+TCAD,T09
+Optical Engine,T20
+Failure Analysis,T05
+Graviton,T10
+HAPS,T22
+Dimensity,T10
+Kompanio,T10
+Genio,T10|T25
+Filogic,T22
+Snapdragon,T10
+Dragonwing,T10|T25
+Exynos,T10
+Neoverse,T10
+Cortex-A,T10
+Cortex-M,T10
+Cortex-X,T10
+Lumex,T10
+Arm CSS,T10|T14
+Zena CSS,T10|T23
+Arm Total Design,T10|T14
+Azure Cobalt,T10
+Cobalt 100,T10
+Cobalt 200,T10
+Google Axion,T10
+C4A,T10
+Telum,T10
+Power11,T10
+Apple silicon,T10
+M3 chip,T10
+M4 chip,T10
+M5 chip,T10
+M3 Ultra,T10
+M4 Pro,T10
+M4 Max,T10
+M5 Pro,T10
+M5 Max,T10
+M5 Ultra,T10
+TPU,T11
+Ironwood,T11
+Azure Maia,T11
+XPU,T11
+RTX Spark,T11|T10
+DGX Spark,T11
+GB300,T11
+NVIDIA Dynamo,T11
+Spyre,T11
+UFS,T13
+microSD,T13
+HBF,T13|T12
+PCB01,T13
+zHBM,T12
+iHBM,T12
+SOCAMM,T12
+GDDR,T12
+CXL,T12
+Tomahawk,T22
+Jericho,T22
+Wi-Fi 7,T22|T16
+Wi-Fi 8,T22|T16
+PON,T22
+Tbps Switch,T22
+DOCSIS,T22
+SAN Switch,T22
+V2X,T22
+Optical DSP,T20|T22
+hollow core fiber,T20|T22
+COUPE,T20|T08
+Retimer,T22|T15
+FOCoS,T08
+FC-BGA,T08
+3.5D F2F,T08
+Multi-Die,T08|T09
+Nanostack,T06
+Multiphysics Fusion,T09

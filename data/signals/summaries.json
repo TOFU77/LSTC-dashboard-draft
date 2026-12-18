@@ -5,7 +5,7 @@
  },
  "generated": "2026-12-18",
  "by": "AI（見出しから作成）",
- "overall": "AI演算の記事が最も多く、NVIDIA（SpaceXとの宇宙向けVera Rubin基盤、Cerebrasとのエージェント向け推論の協業）とAMD（MicrosoftのHelios検証、NPU対応の拡大）が計算基盤を広げる一方、STMicroはAlmaeのレーザー技術の取得とST Lumiereの発表、AWSへのレーザー供給の拡大で、AIデータセンターの光接続に踏み込んだ。メモリでは、マイクロンがニューヨーク州に250億ドルを投じて同社初の米国HBM先端パッケージ拠点を置くと発表し、キオクシアはGPU直結SSDやNVIDIAとのHBM容量拡張の実証でストレージをAIのメモリ階層へ入れようとしている。後工程・材料では、レゾナックの先端パッケージ一体評価と感光性絶縁フィルム、DNPのTGVガラスコア基板の量産ラインと上福岡の新棟、富士フイルムの新竹工場の竣工と先端レジストへの投資が重なった。製造では、TSMCがテキサス州に先端工場を建設・運営する計画を発表し、imecはSamsung・ASMLとHigh NA EUVで18nmピッチの曲線配線を単一露光で示した。フィジカルAIでは富士通のKozuchi Physical OS、AMDのRobotec.ai買収、DNPとアトムのヒューマノイド開発の基本合意など、基盤から機体まで記事が出ている。",
+ "overall": "AI演算の記事が最も多く、NVIDIA（SpaceXとの宇宙向けVera Rubin基盤、Cerebrasとのエージェント向け推論の協業）とAMD（MicrosoftのHelios検証、NPU対応の拡大）が計算基盤を広げる一方、STMicroはAlmaeのレーザー技術の取得とST Lumiereの発表、AWSへのレーザー供給の拡大で、AIデータセンターの光接続に踏み込んだ。メモリとストレージでは、マイクロンがニューヨーク州に250億ドルを投じて同社初の米国HBM先端パッケージ拠点を置くと発表し、キオクシアはGPU直結SSDやNVIDIAとのHBM容量拡張の実証でストレージをAIのメモリ階層へ入れようとしている。後工程・材料では、レゾナックの先端パッケージ一体評価と感光性絶縁フィルム、DNPのTGVガラスコア基板の量産ラインと上福岡の新棟、富士フイルムの新竹工場の竣工と先端レジストへの投資が重なった。製造では、TSMCがテキサス州に先端工場を建設・運営する計画を発表し、imecはSamsung・ASMLとHigh NA EUVで18nmピッチの曲線配線を単一露光で示した。フィジカルAIでは富士通のKozuchi Physical OS、AMDのRobotec.ai買収、DNPとアトムのヒューマノイド開発の基本合意など、基盤から機体まで記事が出ている。",
  "themes": {
   "T11": {
    "summary": "NVIDIAはSpaceXと宇宙向けVera Rubin NVL72基盤を発表し、Cerebrasとはエージェント向け推論の高速化で協業する。AMDはMicrosoftによるHeliosラックの検証、UnslothとのNPU対応の拡大を発表した。STMicroはAlmaeのレーザー技術を取得してST Lumiereを打ち出し、AWSのAIデータセンター向け光接続にレーザーを供給する。国内では富士通のKozuchi PHOTONによるLLMの10倍高速化、キオクシアのGPU直結SSD、PFNとMangoBoostの推論基盤の高速化が並ぶ。",
@@ -29,7 +29,7 @@
    ]
   },
   "T08": {
-   "summary": "マイクロンがニューヨーク州マーシーに250億ドルを投じ、同社初の米国HBM向け先端パッケージ拠点を置くと発表した。国内ではレゾナックが高密度・大型の先端パッケージの一体開発・評価体制とパネルレベルパッケージ向け感光性絶縁フィルムを、DNPがTGVガラスコア基板の量産ラインを、富士フイルムがフィルム型ポリイミドの試作を発表し、レーザーテックはD2W積層向けのオーバーレイ測定装置を出した。",
+   "summary": "マイクロンがニューヨーク州マーシーに250億ドルを投じ、同社初の米国HBM向け先端パッケージ拠点を置くと発表した。国内ではレゾナックが高密度・大型の先端パッケージの一体開発・評価体制とパネルレベルパッケージ向け感光性絶縁フィルムを、DNPがTGVガラスコア基板の量産ラインを、富士フイルムがフィルム型ポリイミドの試作を発表し、レーザーテックはD2W積層向けのオーバーレイ測定装置を出した。MediaTekとAyar Labsは、TSMCのCOUPE基盤で光エンジン群のテープアウトに取り組む。",
    "points": [
     {
      "text": "同社初の米国HBM先端パッケージ拠点に250億ドル（マイクロン）",
@@ -217,8 +217,12 @@
    ]
   },
   "T05": {
-   "summary": "アドバンテストが量産向けダイレベル・プローバ HA1210、AI駆動型テストセル ACS Edge 4.0、次世代高電力デバイス向けバーンイン 6037を発表した。レーザーテックのD2W積層向けオーバーレイ測定と合わせ、積層・高電力デバイスの検査が並ぶ。",
+   "summary": "アドバンテストが量産向けダイレベル・プローバ HA1210、AI駆動型テストセル ACS Edge 4.0、次世代高電力デバイス向けバーンイン 6037を発表した。レーザーテックのD2W積層向けオーバーレイ測定と合わせ、積層・高電力デバイスの検査が並ぶ。ASEは半導体の故障解析の効率と精度を高める取り組みを発表した。",
    "points": [
+    {
+     "text": "半導体の故障解析の効率と精度を向上（ASE）",
+     "url": "https://www.aseglobal.com/press-room/ase-brings-new-efficiency-and-precision-to-semiconductor-failure-analysis"
+    },
     {
      "text": "AI駆動型テストセル ACS Edge 4.0（アドバンテスト）",
      "url": "https://www.advantest.com/ja/news/2026/20261207_02.html"
@@ -243,8 +247,12 @@
    ]
   },
   "T20": {
-   "summary": "STMicroがシリコンフォトニクスのPICadvancedを買収し、AWSのAIデータセンター向け光接続にレーザーを大規模に供給する。ロームはAIサーバ光通信向けの超小型Si-Capを開発した。",
+   "summary": "STMicroがシリコンフォトニクスのPICadvancedを買収し、AWSのAIデータセンター向け光接続にレーザーを大規模に供給する。MediaTekはAyar Labsと、TSMCのCOUPE基盤で光エンジン群のテープアウトに取り組み、ロームはAIサーバ光通信向けの超小型Si-Capを開発した。",
    "points": [
+    {
+     "text": "TSMCのCOUPE基盤で光エンジンをテープアウト（MediaTek・Ayar Labs）",
+     "url": "https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform"
+    },
     {
      "text": "AWSの光接続向けにレーザーを大規模供給（STMicro）",
      "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html"
@@ -256,8 +264,12 @@
    ]
   },
   "T10": {
-   "summary": "AMDの第6世代EPYCがAmazon EC2の新インスタンスに載り、HyperloomはRadeonとRyzen AI Maxへ広がった。STMicroはSTM32の新しい展開を打ち出した。",
+   "summary": "クラウド向けCPUでは、AMDの第6世代EPYCを使うAmazon EC2 C9aのプレビューと、AWSのArmベースGraviton5の高周波数版の追加が出た。AMDのHyperloomは一部のRadeonとRyzen AI Maxへ広がり、STMicroはSTM32の新しい展開を打ち出した。QualcommはaiMotiveの買収を完了し、Snapdragon Rideの運転支援・自動運転の製品群を強化する。",
    "points": [
+    {
+     "text": "ArmベースのGraviton5に高周波数版（Arm・AWS）",
+     "url": "https://newsroom.arm.com/news/aws-expands-arm-based-graviton5-with-new-instances"
+    },
     {
      "text": "第6世代EPYCがAmazon EC2 C9aに（AMD）",
      "url": "https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview/"
@@ -325,8 +337,12 @@
    ]
   },
   "T22": {
-   "summary": "NTTドコモビジネスが国内のプライベート5Gソリューション評価でリーダーに選ばれ、ソフトバンクは5G SA接続時にイベント独自のネットワークロゴを表示する取り組みを始めた。",
+   "summary": "ソフトバンクが、HAPS（成層圏の通信基地局）や衛星通信の電波干渉の検討に使う「クラッター損失モデル」の国際標準化をITU-Rで達成し、5G SA接続時にイベント独自のネットワークロゴを表示する取り組みも始めた。NTTドコモビジネスは国内のプライベート5Gソリューション評価でリーダーに選ばれた。",
    "points": [
+    {
+     "text": "HAPS・衛星通信向けクラッター損失モデルを国際標準化（ソフトバンク）",
+     "url": "https://www.softbank.jp/corp/news/press/sbkk/2026/20261218_01/"
+    },
     {
      "text": "IDC MarketScape でリーダーに選出（NTTドコモビジネス）",
      "url": "https://www.ntt.com/about-us/press-releases/news/article/2026/1201.html"
@@ -356,8 +372,12 @@
    ]
   },
   "T09": {
-   "summary": "RapidusがRapidus COREを、Design Solution・IP・EDA・Cloud・Chiplet Solutionの5カテゴリー、計37社に拡充した。最先端半導体の開発・量産を支える設計環境を整える動き。",
+   "summary": "Synopsysが、半導体の研究開発と製造に向けた次世代のTCAD（プロセス・デバイスのシミュレーション）基盤を発表した。RapidusはRapidus COREを、Design Solution・IP・EDA・Cloud・Chiplet Solutionの5カテゴリー、計37社に拡充した。",
    "points": [
+    {
+     "text": "次世代TCAD基盤（Synopsys）",
+     "url": "https://news.synopsys.com/2026-12-10-Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-R-D-and-Manufacturing"
+    },
     {
      "text": "Rapidus CORE（Design Solution・EDA）",
      "url": "https://www.rapidus.inc/news_topics/news-info/20261208-1/"
@@ -387,7 +407,7 @@
    ]
   },
   "T14": {
-   "level": "期間0件（全期間19件）",
+   "level": "期間0件（全期間23件）",
    "note": "これまでの記事はSynopsysが中心で、ほかの機関からは少ない。設計資産の話題は、Rapidus COREのIPカテゴリーのように製造や設計環境の発表の一部として出ている可能性。FPGA専業の企業の発表は見えていない。",
    "candidates": [
     "Lattice Semiconductor",
@@ -395,8 +415,8 @@
    ]
   },
   "T23": {
-   "level": "期間0件（全期間11件）",
-   "note": "これまでの記事はInfineon・Synopsys・ルネサスなどの数件ずつで、半導体と設計ツールの企業が中心。OS・ミドルウェア専業の発表は見えていない。ソフトバンクのAIクラウドOSのように、ソフトの話題がクラウド基盤側で出ている可能性もある。",
+   "level": "期間0件（全期間12件）",
+   "note": "これまでの記事はInfineon・Synopsys・Armなどの数件ずつで、半導体と設計ツールの企業が中心。OS・ミドルウェア専業の発表は見えていない。ソフトバンクのAIクラウドOSのように、ソフトの話題がクラウド基盤側で出ている可能性もある。",
    "candidates": [
     "イーソル",
     "TRONフォーラム"
