@@ -4,7 +4,7 @@
 
 - 公開ページ：https://tofu77.github.io/semi-tech-dashboard-draft/ （GitHub Pages、`main` の `docs/`）
 - リポジトリ：https://github.com/TOFU77/semi-tech-dashboard-draft （2026-12-12 に LSTC-dashboard-draft から改名。データ中の機関「LSTC」はそのまま）
-- 版：v0.3.0（収集の拡大：国内の材料・装置・応用側の企業、海外勢（初期はOFF）、学会4つの招待講演・Best Paper、プレイヤーの区分別折りたたみ、AI要約の自動化）
+- 版：v1.0.0（正式版：月次の自動収集・ふるい分け・俯瞰と第2階層・今月の動きのAI要約を一通り運用。色分けしきい値の動的化、期間スライダーと俯瞰ダイアログの操作改善、辞書に DAC・Inference・IDM を追加）
 
 ## 画面
 
