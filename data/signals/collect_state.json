@@ -1,83 +1,83 @@
 {
  "産総研": {
-  "latest": "2026-12-10",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "Rapidus": {
   "latest": "2026-12-08",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ミライズ": {
   "latest": "2026-12-02",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ソニーセミコン": {
   "latest": "2026-11-12",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "富士通": {
-  "latest": "2026-12-09",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "富士フイルム": {
-  "latest": "2026-12-11",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "Menlo": {
   "latest": "2026-09-30",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "NIMS": {
   "latest": "2026-12-09",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "理研": {
-  "latest": "2026-12-11",
+  "latest": "2026-12-18",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "NTTドコモビジネス": {
-  "latest": "2026-12-08",
+  "latest": "2026-12-17",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ソフトバンク": {
-  "latest": "2026-12-03",
+  "latest": "2026-12-17",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "LSTC": {
   "latest": "2026-10-26",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "信越化学": {
   "latest": "2026-12-03",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "アドバンテスト": {
   "latest": "2026-12-08",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "マイクロン": {
-  "latest": "2026-12-10",
+  "latest": "2026-12-17",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "キオクシア": {
-  "latest": "2026-12-10",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ルネサス": {
   "latest": "2026-12-11",
@@ -85,138 +85,138 @@
   "last_run": "2026-12-13"
  },
  "ローム": {
-  "latest": "2026-12-10",
+  "latest": "2026-12-15",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "東京エレクトロン": {
   "latest": "2026-12-09",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "DNP": {
-  "latest": "2026-12-11",
+  "latest": "2026-12-18",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "SUMCO": {
   "latest": "2026-12-03",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "東京応化": {
   "latest": "2026-12-01",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "レーザーテック": {
   "latest": "2026-12-04",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "JSR": {
   "latest": "2026-12-10",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ソシオネクスト": {
   "latest": "2026-10-20",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "メガチップス": {
-  "latest": "2026-11-27",
+  "latest": "2026-12-14",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "トヨタ": {
-  "latest": "2026-12-07",
+  "latest": "2026-12-17",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "オリンパス": {
   "latest": "2026-11-10",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "テルモ": {
   "latest": "2026-12-01",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "JAXA": {
-  "latest": "2026-12-03",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "三菱電機": {
-  "latest": "2026-12-11",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ファナック": {
   "latest": "2026-12-02",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "安川電機": {
   "latest": "2026-12-07",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "Preferred Networks": {
-  "latest": "2026-12-11",
+  "latest": "2026-12-14",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "レゾナック": {
-  "latest": "2026-12-07",
+  "latest": "2026-12-15",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "住友電気工業": {
   "latest": "2026-12-10",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "パナソニック コネクト": {
-  "latest": "2026-12-07",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "ASML": {
   "latest": "2026-10-14",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "AMD": {
-  "latest": "2026-12-08",
+  "latest": "2026-12-15",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "NVIDIA": {
   "latest": "2026-12-01",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "STMicro": {
-  "latest": "2026-12-10",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "TSMC": {
-  "latest": "2026-12-10",
+  "latest": "2026-12-17",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "Infineon": {
   "latest": "2026-12-10",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  },
  "imec": {
-  "latest": "2026-11-18",
+  "latest": "2026-12-16",
   "backfilled_to": "2024-01-01",
-  "last_run": "2026-12-13"
+  "last_run": "2026-12-18"
  }
 }
