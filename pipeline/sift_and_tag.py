@@ -1,7 +1,7 @@
 """ふるい落とし（段2）と振り分け（段3）。AIは使わない。
 
 使い方: python pipeline/sift_and_tag.py [--raw data/signals/raw.csv] [--out data/signals/tagged.csv]
-- 機関別の除外語（orgs.toml）→ 共通の除外・採用語（sift.toml）の順に判定。
+- 機関別の除外語・採用語（orgs.toml の exclude_title・include_title）→ 共通の除外・採用語（sift.toml）の順に判定。
 - 小テーマは同義語辞書（data/master/theme_synonyms.csv）の見出し語が見出しに含まれるかで付ける（複数可）。
 - 当たらなかったものは status=未分類 で残す。辞書を育てれば自然に減る。
 """
@@ -50,8 +50,9 @@ def main():
         t_nospace = re.sub(r"(?<=(?<![A-Za-z])[A-Za-z]) (?=[A-Za-z](?![A-Za-z]))", "", t) if re.search(r"[ぁ-んァ-ン一-龥]", t) else t  # 日本語見出し中の「Ｓ ｏ Ｃ」の字間空白
         t = t_nospace
         org_ex = orgs.get(r["org"], {}).get("exclude_title", [])
+        org_in = orgs.get(r["org"], {}).get("include_title", [])  # 半導体以外の発表が大半の機関（Apple・IBM）：どれにも当たらなければ除外
         is_conf = r.pop("_conf", None)  # 学会の行は除外語を当てず、振り分けだけする
-        if not is_conf and (any(hit(k, t) for k in org_ex) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"]))):
+        if not is_conf and (any(hit(k, t) for k in org_ex) or (org_in and not any(hit(k, t) for k in org_in)) or (any(hit(k, t) for k in sift["exclude"]) and not any(hit(k, t) for k in sift["include"]))):
             r["status"] = "除外"; r["subtags"] = ""; r["themes"] = ""
         else:
             subs, themes = [], []

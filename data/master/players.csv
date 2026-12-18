@@ -50,3 +50,16 @@ TSMC,Taiwan Semiconductor Manufacturing Company,TW,https://pr.tsmc.com/english/l
 Intel,Intel Corporation,US,https://www.intel.com/content/www/us/en/newsroom/home.html,常設,海外,プロセッサ・ファウンドリ（T06・T10）。ニュースルームが自動取得を拒否（403）するため未収集
 NVIDIA,NVIDIA Corporation,US,https://nvidianews.nvidia.com/news?c=21926,常設,海外,AI演算・GPU（T11）・フィジカルAI
 AMD,"Advanced Micro Devices, Inc.",US,https://newsroom.amd.com/news-types/news/,常設,海外,プロセッサ・AI演算・FPGA（T10・T11・T14）。一覧は2024年末以降のみ
+SK hynix,SK hynix Inc.,KR,https://news.skhynix.com/en/category/press/,常設,海外,HBM・DRAM・NAND（T12・T08・T13）。プレスリリースのみ
+Samsung,"Samsung Electronics Co., Ltd.（半導体部門）",KR,https://news.samsungsemiconductor.com/global/latest/,常設,海外,DRAM・HBM・NAND・ファウンドリ（T12・T13・T07・T06）。半導体部門のニュースルーム。技術解説の記事も含む
+Arm,Arm Holdings plc,GB,https://newsroom.arm.com/news,常設,海外,CPU IP・SoC（T10・T14・T11）
+Synopsys,"Synopsys, Inc.",US,https://news.synopsys.com/home,常設,海外,EDA・IP（T09・T14）
+Broadcom,Broadcom Inc.,US,https://www.broadcom.com/company/news/releases?tab=products,常設,海外,スイッチASIC・カスタムAIチップ・光（T22・T11・T20）。VMware などソフト事業の発表は除外語で落とす
+Google,Google LLC,US,https://cloud.google.com/blog/products/compute,常設,海外,TPU・AIインフラ（T11）。Google Cloud 公式ブログの Compute・AI infrastructure のみ。RSS の直近分だけで遡り無し
+Microsoft,Microsoft Corporation,US,https://azure.microsoft.com/en-us/blog/category/compute/,常設,海外,自社チップ Cobalt・Maia・AIインフラ（T11・T10）。Azure 公式ブログの Compute 分類のうち計算基盤の見出しのみ採る
+Apple,Apple Inc.,US,https://www.apple.com/newsroom/archive/,常設,海外,自社SoC Mシリーズ・Aシリーズ（T10・T11）。全社一覧のうち半導体・製造の見出しのみ採る
+Qualcomm,Qualcomm Incorporated,US,https://www.qualcomm.com/news/releases,常設,海外,モバイルSoC・無線・エッジAI（T10・T16・T25）。一覧の続きが読めないため直近分のみ
+ASE,"ASE Technology Holding Co., Ltd.（日月光）",TW,https://www.aseglobal.com/press-room,常設,海外,後工程・先端パッケージ（T08・T05）。ase.aseglobal.com は自動取得を拒否（403）のため、持株会社のプレスルームを読む
+IBM,International Business Machines Corporation,US,https://newsroom.ibm.com/announcements,常設,海外,量子・先端ロジック研究・プロセッサ（T21・T06・T10）。全社一覧のうち半導体・量子・計算機の見出しのみ採る
+鴻海,鴻海精密工業股份有限公司（Hon Hai / Foxconn）,TW,https://www.foxconn.com/en-us/press-center/press-releases/latest-news,常設,海外,電子機器受託製造・AIサーバ・EV（T11・T24）。英語版。年ごとの最新10件だけ読める
+MediaTek,MediaTek Inc.,TW,https://www.mediatek.com/press-room,常設,海外,モバイルSoC・無線（T10・T16）

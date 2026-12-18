@@ -50,7 +50,7 @@
   "last_run": "2026-12-18"
  },
  "ソフトバンク": {
-  "latest": "2026-12-17",
+  "latest": "2026-12-18",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-18"
  },
@@ -75,7 +75,7 @@
   "last_run": "2026-12-18"
  },
  "キオクシア": {
-  "latest": "2026-12-16",
+  "latest": "2026-12-18",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-18"
  },
@@ -90,7 +90,7 @@
   "last_run": "2026-12-18"
  },
  "東京エレクトロン": {
-  "latest": "2026-12-09",
+  "latest": "2026-12-18",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-18"
  },
@@ -130,7 +130,7 @@
   "last_run": "2026-12-18"
  },
  "トヨタ": {
-  "latest": "2026-12-17",
+  "latest": "2026-12-18",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-18"
  },
@@ -160,7 +160,7 @@
   "last_run": "2026-12-18"
  },
  "安川電機": {
-  "latest": "2026-12-07",
+  "latest": "2026-12-17",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-18"
  },
@@ -216,6 +216,71 @@
  },
  "imec": {
   "latest": "2026-12-16",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "SK hynix": {
+  "latest": "2026-12-13",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Samsung": {
+  "latest": "2026-12-15",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Arm": {
+  "latest": "2026-12-16",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Synopsys": {
+  "latest": "2026-12-15",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Broadcom": {
+  "latest": "2026-12-16",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Google": {
+  "latest": "2026-12-17",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Microsoft": {
+  "latest": "2026-12-16",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Apple": {
+  "latest": "2026-12-17",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "Qualcomm": {
+  "latest": "2026-12-15",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "ASE": {
+  "latest": "2026-12-08",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "IBM": {
+  "latest": "2026-12-10",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "鴻海": {
+  "latest": "2026-12-18",
+  "backfilled_to": "2024-01-01",
+  "last_run": "2026-12-18"
+ },
+ "MediaTek": {
+  "latest": "2026-12-03",
   "backfilled_to": "2024-01-01",
   "last_run": "2026-12-18"
  }

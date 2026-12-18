@@ -7,7 +7,7 @@
 - 続きのページ（page_url / year_url / more_button）も読む。初回は backfill_since まで遡り、
   2回目以降は前回取れた最新の日付に届いたところで打ち切る（機関ごとの状態は data/signals/collect_state.json）。
 """
-import argparse, csv, json, os, re, sys, time, tomllib
+import argparse, csv, html as htmllib, json, os, re, sys, time, tomllib
 from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import urljoin
@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (research dashboard collector; monthly)"
 MONTHS = {m: i+1 for i, m in enumerate(["january","february","march","april","may","june","july","august","september","october","november","december"])}
 EN_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s*(20\d{2})", re.I)
-EN_DATE_DMY = re.compile(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b", re.I)  # 10 December 2026（住友電工）
+EN_DATE_DMY = re.compile(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\b\.?\s*,?\s*(20\d{2})\b", re.I)  # 10 December 2026（住友電工）、02 Apr 2025（MediaTek）、13 Oct , 2026（ASE）
 LEAD_JUNK = [
     re.compile(r"^\s*UPDATE:\s*", re.I),
     re.compile(r"^\s*(20\d{2})[./年-]\d{1,2}[./月-]\d{1,2}(?!\d)日?(?!日)(?!\s*(から|まで|より|に|の|〜|～|-))\s*"),  # 「…日からの大雪」のような見出し本体の日付は残す
@@ -33,15 +33,23 @@ DATE_RES = [
 class LinkParser(HTMLParser):
     """<a href> と、そのリンク文字列、直前のテキスト（日付拾い用）を集める。"""
     HEADS = {"h1", "h2", "h3", "h4", "h5"}
-    def __init__(self):
+    def __init__(self, title_class=None):
+        self.title_class = title_class; self._tc = None  # 見出しが h1〜h5 でなく <p class="title"> などの一覧用（Samsung・鴻海）
         super().__init__(); self.links = []; self._a = None; self._buf = []; self._head = []; self._inhead = 0; self._recent = []
+        self.heads = []; self._h = None  # リンクの外にある見出し要素（title_after 用）：[位置, 文字列]
     def handle_starttag(self, tag, attrs):
         if tag == "a":
-            self._a = dict(attrs).get("href"); self._buf = []; self._head = []; self._inhead = 0
-        elif tag in self.HEADS and self._a is not None:
-            self._inhead += 1
+            self._a = dict(attrs).get("href"); self._buf = []; self._head = []; self._inhead = 0; self._tc = None
+        elif tag in self.HEADS:
+            if self._a is not None: self._inhead += 1
+            else: self._h = []
+        elif self.title_class and self._a is not None and self._tc is None and self.title_class in (dict(attrs).get("class") or "").split():
+            self._tc = tag; self._inhead += 1
     def handle_endtag(self, tag):
+        if self._tc == tag: self._tc = None; self._inhead -= 1
         if tag in self.HEADS and self._inhead: self._inhead -= 1
+        elif tag in self.HEADS and self._h is not None:
+            self.heads.append([len(self._recent), re.sub(r"\s+", " ", " ".join(self._h)).strip()]); self._h = None
         if tag == "a" and self._a is not None:
             norm = lambda b: re.sub(r"\s+", " ", " ".join(b)).strip()
             text, head = norm(self._buf), norm(self._head)
@@ -52,6 +60,7 @@ class LinkParser(HTMLParser):
         if self._a is not None:
             self._buf.append(data)
             if self._inhead: self._head.append(data)
+        elif self._h is not None: self._h.append(data)
         d = data.strip()
         if d: self._recent.append(d)
 
@@ -61,7 +70,7 @@ def find_date(*texts):
         m = EN_DATE_DMY.search(t or "")
         if m:
             try:
-                d = date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)))
+                d = date(int(m.group(3)), next(v for k, v in MONTHS.items() if k.startswith(m.group(2).lower()[:3])), int(m.group(1)))
                 if d <= date.today(): return d.isoformat()
             except ValueError: pass
         m = EN_DATE.search(t or "")
@@ -91,8 +100,9 @@ def find_date_last(text):
     return find_date(best.group(0)) if best else ""
 
 
-def fetch(url, render=None, more=None):
+def fetch(url, render=None, more=None, wait_for=None):
     """一覧ページの HTML を返す。render="js" はブラウザ描画。
+    wait_for: 通信が止まらないページ用。この CSS セレクタの要素が出るまで待つ（Qualcomm）。
     more: JavaScript の「もっとみる」ボタン用。more(html) が True を返す間、最大 max_clicks 回押す。"""
     if render == "js":
         try:
@@ -100,7 +110,10 @@ def fetch(url, render=None, more=None):
         except ImportError:
             print(f"  [skip] {url}: Playwright が無いため JavaScript 描画のページを取れません", file=sys.stderr); return ""
         with sync_playwright() as p:
-            b = p.chromium.launch(); pg = b.new_page(user_agent=UA); pg.goto(url, wait_until="networkidle")
+            b = p.chromium.launch(); pg = b.new_page(user_agent=UA)
+            if wait_for:
+                pg.goto(url, wait_until="domcontentloaded", timeout=60000); pg.wait_for_selector(wait_for, state="attached", timeout=60000)
+            else: pg.goto(url, wait_until="networkidle")
             if more:
                 more["capped"] = True; size = -1
                 for _ in range(more["max_clicks"]):
@@ -134,14 +147,19 @@ def parse_page(org, lu, html, seen):
     pat = re.compile(org["link_pattern"]); skips = [re.compile(s) for s in org.get("skip_url", [])]
     strips = [re.compile(s) for s in org.get("strip_title", [])]; minlen = org.get("min_title_len", 8)
     rows = []
-    p = LinkParser(); p.feed(html)
+    p = LinkParser(org.get("title_class")); p.feed(html)
     for href, text, full, before, pos in p.links:
         if org.get("date_after"): before = " ".join(p._recent[pos:pos + 3])  # 日付がリンクの後ろに書かれる一覧（住友電工）
+        if org.get("title_after") and not text:  # 文字の無いリンクの後ろに、見出しと「13 Oct , 2026」の形の日付が続く一覧（ASE）
+            head = next((h for h in p.heads if h[0] > pos), None)
+            if not href or not head: continue
+            text = head[1]; before = full = " ".join(p._recent[head[0]:head[0] + 3])
         if not href or not text: continue
         url = urljoin(lu, href)
         if not pat.search(url) or any(s.search(url) for s in skips) or url in seen: continue
         title = clean_title(text, strips)
         if len(title) < minlen: continue
+        if org.get("title_class"): full = full.replace(text, " ", 1) if full.startswith(text) else full.split(text)[0]  # 見出しの後ろの抜粋文にある別の日付を拾わない
         seen.add(url)
         rows.append({"org": org["id"], "date": find_date(full, url) or (find_date(before) if org.get("date_after") else find_date_last(before)), "title": title[:300], "url": url})
     return rows
@@ -163,17 +181,47 @@ def page_urls(org, floor):
             y, m = (y, m - 1) if m > 1 else (y - 1, 12)
 
 
+def json_items(node, kt, ku):
+    """JSON の入れ子のどこにあっても、見出しと URL のキーを持つ項目を拾う（Broadcom は年ごとの入れ子）。"""
+    if isinstance(node, list):
+        for x in node: yield from json_items(x, kt, ku)
+    elif isinstance(node, dict):
+        if kt.split(".")[0] in node and ku in node: yield node
+        else:
+            for x in node.values(): yield from json_items(x, kt, ku)
+
+
+def feed_items(text):
+    """RSS の <item> を {title, link, pubDate} にする。"""
+    import xml.etree.ElementTree as ET
+    for it in ET.fromstring(text).iter("item"):
+        d = {k: (it.findtext(k) or "").strip() for k in ("title", "link", "pubDate")}
+        yield d
+
+
 def collect_json(org):
-    """一覧が JSON で返る機関（Infineon）。json_fields = [見出し, URL, 日付] のキー名。全件が1回で返る前提。"""
+    """一覧が JSON で返る機関（Infineon・Broadcom・Arm・Microsoft）と RSS の機関（feed = true、Google）。
+    json_fields = [見出し, URL, 日付] のキー名（WordPress の title.rendered のように . で入れ子を書ける）。
+    全件が1回で返る前提（RSS は直近分だけ）。"""
     import requests
-    kt, ku, kd = org["json_fields"]; pat = re.compile(org["link_pattern"]); rows, seen = [], set()
-    strips = [re.compile(s) for s in org.get("strip_title", [])]
+    kt, ku, kd = org.get("json_fields") or ["title", "link", "pubDate"]; pat = re.compile(org["link_pattern"]); rows, seen = [], set()
+    strips = [re.compile(s) for s in org.get("strip_title", [])]; skips = [re.compile(s) for s in org.get("skip_url", [])]
     for lu in org["list_urls"]:
         print(f"  {org['id']}: {lu}")
-        items = requests.get(lu, headers={"User-Agent": UA}, timeout=30).json()
+        for wait in (10, 30, 0):  # 一時的な 5xx・時間切れ（Azure ブログで時々起きる）は、間を空けて2回まで読み直す
+            try:
+                r = requests.get(lu, headers={"User-Agent": UA}, timeout=60)
+                if r.status_code < 500 or not wait: break
+            except requests.exceptions.Timeout:
+                if not wait: raise
+            time.sleep(wait)
+        r.raise_for_status()
+        items = feed_items(r.content) if org.get("feed") else json_items(r.json(), kt, ku)
         for it in items:
-            url = urljoin(lu, it.get(ku) or ""); title = clean_title(re.sub(r"\s+", " ", it.get(kt) or ""), strips)
-            if not pat.search(url) or url in seen or len(title) < org.get("min_title_len", 8): continue
+            t = it
+            for k in kt.split("."): t = (t or {}).get(k)
+            url = urljoin(lu, it.get(ku) or ""); title = clean_title(re.sub(r"\s+", " ", htmllib.unescape(t or "")).strip(), strips)
+            if not pat.search(url) or any(s.search(url) for s in skips) or url in seen or len(title) < org.get("min_title_len", 8): continue
             seen.add(url); rows.append({"org": org["id"], "date": find_date(it.get(kd) or "", url), "title": title[:300], "url": url})
         time.sleep(1.5)
     return [r for r in rows if not r["date"] or r["date"] >= BACKFILL_SINCE], True
@@ -181,7 +229,7 @@ def collect_json(org):
 
 def collect_org(org, floor):
     """一覧の先頭ページ → 続きのページ の順に読み、floor（この日付より古い記事）に届いたら打ち切る。"""
-    if org.get("json_fields"): return collect_json(org)
+    if org.get("json_fields") or org.get("feed"): return collect_json(org)
     seen, rows = set(), []
     more = None
     if org.get("more_button"):
@@ -195,7 +243,7 @@ def collect_org(org, floor):
     for lu in org["list_urls"]:
         lu = lu.format(year=date.today().year) if "{year}" in lu else lu  # 年ごとの一覧は今年のページから
         print(f"  {org['id']}: {lu}")
-        rows += parse_page(org, lu, fetch(lu, org.get("render"), more), seen)
+        rows += parse_page(org, lu, fetch(lu, org.get("render"), more, org.get("wait_for")), seen)
         time.sleep(1.5)  # 相手サイトへの負荷を抑える
     oldest = lambda: min((r["date"] for r in rows if r["date"]), default="9999")
     # reached：floor まで届いた／最後のページまで読んだ（＝遡りは済み）。上限回数で止まったときは False で、次回また遡る
@@ -205,7 +253,7 @@ def collect_org(org, floor):
     for lu in page_urls(org, floor):
         if oldest() < floor: reached = True; break  # 前回の続きまで届いた
         try:
-            got = parse_page(org, lu, fetch(lu, org.get("render")), seen)
+            got = parse_page(org, lu, fetch(lu, org.get("render"), wait_for=org.get("wait_for")), seen)
         except Exception as e:
             print(f"  {org['id']}: {lu} … 読めないため打ち切り（{e}）"); break
         time.sleep(1.5)

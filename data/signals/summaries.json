@@ -5,10 +5,10 @@
  },
  "generated": "2026-12-18",
  "by": "AI（見出しから作成）",
- "overall": "AI演算の記事が最も多く、NVIDIA（SpaceXとの宇宙向けVera Rubin基盤）とAMD（MicrosoftのHelios検証、NPU対応の拡大）が計算基盤を広げる一方、STMicroはAlmaeのレーザー技術の取得とST Lumiereの発表、AWSへのレーザー供給の拡大で、AIデータセンターの光接続に踏み込んだ。メモリでは、マイクロンがニューヨーク州に250億ドルを投じて米国初のHBM先端パッケージ拠点を置くと発表し、キオクシアはGPU直結SSDやNVIDIAとのHBM容量拡張の実証でストレージをAIのメモリ階層へ入れようとしている。後工程・材料では、レゾナックの先端パッケージ一体評価と感光性絶縁フィルム、DNPのTGVガラスコア基板の量産ラインと上福岡の新棟、富士フイルムの新竹工場の竣工と先端レジストへの投資が重なった。製造では、TSMCがテキサス州に先端工場を建設・運営する計画を発表し、imecはSamsung・ASMLとHigh NA EUVで18nmピッチの曲線配線を単一露光で示した。フィジカルAIでは富士通のKozuchi Physical OS、AMDのRobotec.ai買収、DNPとアトムのヒューマノイド開発の基本合意など、基盤から機体まで記事が出ている。",
+ "overall": "AI演算の記事が最も多く、NVIDIA（SpaceXとの宇宙向けVera Rubin基盤、Cerebrasとのエージェント向け推論の協業）とAMD（MicrosoftのHelios検証、NPU対応の拡大）が計算基盤を広げる一方、STMicroはAlmaeのレーザー技術の取得とST Lumiereの発表、AWSへのレーザー供給の拡大で、AIデータセンターの光接続に踏み込んだ。メモリでは、マイクロンがニューヨーク州に250億ドルを投じて同社初の米国HBM先端パッケージ拠点を置くと発表し、キオクシアはGPU直結SSDやNVIDIAとのHBM容量拡張の実証でストレージをAIのメモリ階層へ入れようとしている。後工程・材料では、レゾナックの先端パッケージ一体評価と感光性絶縁フィルム、DNPのTGVガラスコア基板の量産ラインと上福岡の新棟、富士フイルムの新竹工場の竣工と先端レジストへの投資が重なった。製造では、TSMCがテキサス州に先端工場を建設・運営する計画を発表し、imecはSamsung・ASMLとHigh NA EUVで18nmピッチの曲線配線を単一露光で示した。フィジカルAIでは富士通のKozuchi Physical OS、AMDのRobotec.ai買収、DNPとアトムのヒューマノイド開発の基本合意など、基盤から機体まで記事が出ている。",
  "themes": {
   "T11": {
-   "summary": "NVIDIAはSpaceXと宇宙向けVera Rubin NVL72基盤を発表し、イスラエルのAI基盤整備にも関わる。AMDはMicrosoftによるHeliosラックの検証、UnslothとのNPU対応の拡大を発表した。STMicroはAlmaeのレーザー技術を取得してST Lumiereを打ち出し、AWSのAIデータセンター向け光接続にレーザーを供給する。国内では富士通のKozuchi PHOTONによるLLMの10倍高速化、キオクシアのGPU直結SSD、PFNとMangoBoostの推論基盤の高速化が並ぶ。",
+   "summary": "NVIDIAはSpaceXと宇宙向けVera Rubin NVL72基盤を発表し、Cerebrasとはエージェント向け推論の高速化で協業する。AMDはMicrosoftによるHeliosラックの検証、UnslothとのNPU対応の拡大を発表した。STMicroはAlmaeのレーザー技術を取得してST Lumiereを打ち出し、AWSのAIデータセンター向け光接続にレーザーを供給する。国内では富士通のKozuchi PHOTONによるLLMの10倍高速化、キオクシアのGPU直結SSD、PFNとMangoBoostの推論基盤の高速化が並ぶ。",
    "points": [
     {
      "text": "Almaeのレーザー技術を取得し ST Lumiere を発表（STMicro）",
@@ -19,16 +19,20 @@
      "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
     },
     {
+     "text": "エージェント向け推論の高速化で協業（NVIDIA・Cerebras）",
+     "url": "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference"
+    },
+    {
      "text": "Kozuchi PHOTON でLLMを10倍高速化（富士通）",
      "url": "https://global.fujitsu/ja-jp/pr/news/2026/12/04-02"
     }
    ]
   },
   "T08": {
-   "summary": "マイクロンがニューヨーク州マーシーに250億ドルを投じ、米国初のHBM向け先端パッケージ拠点を置くと発表した。国内ではレゾナックが高密度・大型の先端パッケージの一体開発・評価体制とパネルレベルパッケージ向け感光性絶縁フィルムを、DNPがTGVガラスコア基板の量産ラインを、富士フイルムがフィルム型ポリイミドの試作を発表し、レーザーテックはD2W積層向けのオーバーレイ測定装置を出した。",
+   "summary": "マイクロンがニューヨーク州マーシーに250億ドルを投じ、同社初の米国HBM向け先端パッケージ拠点を置くと発表した。国内ではレゾナックが高密度・大型の先端パッケージの一体開発・評価体制とパネルレベルパッケージ向け感光性絶縁フィルムを、DNPがTGVガラスコア基板の量産ラインを、富士フイルムがフィルム型ポリイミドの試作を発表し、レーザーテックはD2W積層向けのオーバーレイ測定装置を出した。",
    "points": [
     {
-     "text": "米国初のHBM先端パッケージ拠点に250億ドル（マイクロン）",
+     "text": "同社初の米国HBM先端パッケージ拠点に250億ドル（マイクロン）",
      "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx"
     },
     {
@@ -59,11 +63,15 @@
    ]
   },
   "T25": {
-   "summary": "端末内で処理するAIの記事が並ぶ。パナソニック コネクトがローカル環境で動く議事録作成AIを、ソフトバンクが端末内で文字起こしするスマートグラスを導入した。キオクシアは説明可能性の高い視野特化型の視覚AIモデルを、産総研は3D認識AIの検証方法を開発し、三菱電機は確率制御理論を使う遠隔自動運転を実証した。",
+   "summary": "端末内で処理するAIの記事が並ぶ。パナソニック コネクトはローカル環境で動く議事録作成AIの提供を始め、ソフトバンクは端末内で文字起こしするスマートグラスを従業員向けに導入した。認識技術ではキオクシアが視野特化型の視覚AIモデルを、産総研が3D認識AIの検証方法を開発し、車両側では三菱電機が遠隔自動運転を実証、QualcommがaiMotiveの買収を完了した。",
    "points": [
     {
      "text": "ローカル環境で動く議事録作成AI（パナソニック コネクト）",
      "url": "https://news.panasonic.com/jp/press/jn261124-2"
+    },
+    {
+     "text": "aiMotiveの買収を完了（Qualcomm）",
+     "url": "https://www.qualcomm.com/news/releases/2026/12/-qualcomm-completes-aimotive-acquisition--building-on-snapdragon"
     },
     {
      "text": "視野特化型視覚AIモデル技術（キオクシア）",
@@ -119,11 +127,15 @@
    ]
   },
   "T27": {
-   "summary": "テルモが超音波と近赤外光の2種類の画像を1本のカテーテルで取る血管内画像診断システムと、呼吸数も測れるパルスオキシメータを発売した。産総研のスマートELISAが企業向け供給へ進み、InfineonはEUの研究で医療向けの音響センサの小型化を進めている。",
+   "summary": "テルモが超音波と近赤外光の2種類の画像を1本のカテーテルで取る血管内画像診断システムと、呼吸数も測れるパルスオキシメータを発売した。鴻海は楽天メディカルと、頭頸部がんの光免疫療法向けのAI治療計画ソフトで提携した。産総研のスマートELISAは企業向け供給へ進み、InfineonはEUの研究で医療向けの音響センサの小型化を進めている。",
    "points": [
     {
      "text": "Dual Sensor Systemの血管内画像診断システム（テルモ）",
      "url": "https://www.terumo.co.jp/newsrelease/detail/20261201/11711"
+    },
+    {
+     "text": "光免疫療法向けのAI治療計画ソフトで提携（鴻海・楽天メディカル）",
+     "url": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2180"
     },
     {
      "text": "スマートELISA、企業向け供給を開始へ（産総研）",
@@ -132,8 +144,12 @@
    ]
   },
   "T15": {
-   "summary": "ロームがAIサーバ光通信向けの超小型Si-Cap、最大12Aの降圧DC-DCコンバータIC、二輪車の燃料噴射ECU向けドライバICを続けて発表した。アドバンテストはT2000のアナログICテストの対応領域を広げるモジュールを出した。",
+   "summary": "ロームがAIサーバ光通信向けの超小型Si-Cap、最大12Aの降圧DC-DCコンバータIC、二輪車の燃料噴射ECU向けドライバIC、ポータブルオーディオ向けの小型32bit DACを続けて発表した。アドバンテストはT2000のアナログICテストの対応領域を広げるモジュールを出した。",
    "points": [
+    {
+     "text": "ポータブルオーディオ向け小型32bit DAC（ローム）",
+     "url": "https://www.rohm.co.jp/news-detail?news-title=2026-12-15_news_dac&defaultGroupId=false"
+    },
     {
      "text": "AIサーバー光通信向け超小型Si-Cap（ローム）",
      "url": "https://www.rohm.co.jp/news-detail?news-title=2026-12-08_news_silicon-capacitor&defaultGroupId=false"
@@ -145,11 +161,15 @@
    ]
   },
   "T29": {
-   "summary": "NVIDIAが国家安全保障・輸出管理の順守体制の拡充を発表した。国内ではNTTドコモビジネスが関わるAI SOCの導入、富士通とOpenAIの攻撃者視点の脆弱性特定サービスなど、AIでサイバー攻撃に対処する記事が続く。",
+   "summary": "NVIDIAが国家安全保障・輸出管理の順守体制の拡充を発表し、IBMは企業・政府の耐量子暗号への移行支援を加速する。国内ではYCC情報システムのAI SOC導入（NTTドコモビジネスの発表）、富士通とOpenAIの攻撃者視点の脆弱性特定サービスなど、AIでサイバー攻撃に対処する記事が続く。",
    "points": [
     {
      "text": "輸出管理の順守体制を拡充（NVIDIA）",
      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+    },
+    {
+     "text": "耐量子暗号への移行支援を加速（IBM）",
+     "url": "https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography"
     },
     {
      "text": "攻撃者視点で悪用できる脆弱性を特定するサービス（富士通）",
@@ -210,10 +230,10 @@
    ]
   },
   "T19": {
-   "summary": "STMicroが最小のToF測距センサを発表し、InfineonはEUの研究で音響センサの小型化を進めている。テルモのカテーテルとパルスオキシメータなど、センシングの医療応用も製品段階で出ている。",
+   "summary": "STMicroが同社最小のToF測距センサを発表し、InfineonはEUの研究で音響センサの小型化を進めている。テルモのカテーテルとパルスオキシメータなど、センシングの医療応用も製品段階で出ている。",
    "points": [
     {
-     "text": "最小のToF測距センサ VL53LB（STMicro）",
+     "text": "同社最小のToF測距センサ VL53LB（STMicro）",
      "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-introduces-vl53lb-its-smallest-time-of-flight-ranging-sensor-p4806.html"
     },
     {
@@ -262,8 +282,16 @@
    ]
   },
   "T21": {
-   "summary": "三菱電機が中性原子型量子コンピュータ向けに低遅延な測定制御システムを開発した。NVIDIAは米国の量子研究を含む基盤整備を発表し、富士通は量子コンピューティング市場の評価でPace Settersに挙げられた。",
+   "summary": "IBMが量子事業の規模を示し、10年以内に年間300億ドルの売上の可能性があるとの見通しを出した。三菱電機は中性原子型量子コンピュータ向けに低遅延な測定制御システムを開発し、理研は開放量子系の定常状態を分類する新理論を発表した。IBMとAWSの新組織は、企業の量子リスクへの備えの支援も掲げる。",
    "points": [
+    {
+     "text": "量子事業の規模と10年以内の売上見通し（IBM）",
+     "url": "https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade"
+    },
+    {
+     "text": "開放量子系の定常状態を分類する新理論（理研）",
+     "url": "https://www.riken.jp/press/2026/20261218_2/index.html"
+    },
     {
      "text": "中性原子型量子コンピューター向けの量子測定制御システム（三菱電機）",
      "url": "https://www.mitsubishielectric.co.jp/ja/pr/2026/1130_rd/"
@@ -315,8 +343,12 @@
    ]
   },
   "T07": {
-   "summary": "TSMCがテキサス州に先端半導体工場を建設・運営する計画を発表した。",
+   "summary": "TSMCがテキサス州に先端半導体工場を建設・運営する計画を発表した。IEDM 2026では、IDM（設計から製造までを自社で行う事業形態）の技術動向が講演題に挙がった。",
    "points": [
+    {
+     "text": "IDM半導体事業の技術動向（IEDM 2026）",
+     "url": "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e"
+    },
     {
      "text": "テキサス州に先端工場を建設・運営する計画（TSMC）",
      "url": "https://pr.tsmc.com/english/news/3364"
@@ -324,7 +356,7 @@
    ]
   },
   "T09": {
-   "summary": "Rapidus COREにDesign Solution・EDAのカテゴリーがあり、2nmに向けた設計環境の整備が並行して進む。",
+   "summary": "RapidusがRapidus COREを、Design Solution・IP・EDA・Cloud・Chiplet Solutionの5カテゴリー、計37社に拡充した。最先端半導体の開発・量産を支える設計環境を整える動き。",
    "points": [
     {
      "text": "Rapidus CORE（Design Solution・EDA）",
@@ -333,10 +365,10 @@
    ]
   },
   "T18": {
-   "summary": "STMicroの最小ToF測距センサ VL53LB が、薄型・低消費電力の機器に長距離の深度センシングを持ち込む。",
+   "summary": "STMicroの同社最小のToF測距センサ VL53LB が、薄型・低消費電力の機器に長距離の深度センシングを持ち込む。",
    "points": [
     {
-     "text": "最小のToF測距センサ VL53LB（STMicro）",
+     "text": "同社最小のToF測距センサ VL53LB（STMicro）",
      "url": "https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-introduces-vl53lb-its-smallest-time-of-flight-ranging-sensor-p4806.html"
     }
    ]
@@ -346,25 +378,25 @@
  "quiet": {
   "T01": {
    "level": "全期間0件",
-   "note": "結晶・ウェハ・基板の記事は、まだ1件も出ていない。ウェハメーカーの発表は決算・IR開示が中心で、技術記事が少ない分野の可能性。住友電気工業の窒素極性GaNやDNPのTGVガラスコア基板のように、結晶・基板の記事がデバイスやパッケージ側に入っている例もあり、辞書の不足の可能性もある。",
+   "note": "ウェハメーカーの発表は決算・IR開示が中心で、技術記事が少ない分野の可能性。住友電気工業の窒素極性GaNやDNPのTGVガラスコア基板のように、結晶・基板の話題がデバイスやパッケージの記事として出ている可能性もある。",
    "candidates": [
-    "SUMCO",
     "ノベルクリスタルテクノロジー（Ga2O3）",
     "Soitec（SOI）",
-    "GlobalWafers"
+    "GlobalWafers",
+    "Siltronic"
    ]
   },
   "T14": {
-   "level": "期間0件（全期間6件）",
-   "note": "Rapidus COREの参画企業などで時々出るだけ。設計資産・FPGAを事業の中心にする企業の発表が少ない分野。",
+   "level": "期間0件（全期間19件）",
+   "note": "これまでの記事はSynopsysが中心で、ほかの機関からは少ない。設計資産の話題は、Rapidus COREのIPカテゴリーのように製造や設計環境の発表の一部として出ている可能性。FPGA専業の企業の発表は見えていない。",
    "candidates": [
-    "Arm",
-    "AMD（Xilinx系FPGA）"
+    "Lattice Semiconductor",
+    "Altera"
    ]
   },
   "T23": {
-   "level": "期間0件（全期間6件）",
-   "note": "組込み・システムソフトの記事はInfineon・ルネサス・STMicroの数件だけ。半導体メーカーの開発環境の発表が中心で、OS・ミドルウェア専業の発表は見えていない。ソフトバンクのAIクラウドOSのように、クラウド側のソフトの記事は別の分野に入っている可能性。",
+   "level": "期間0件（全期間11件）",
+   "note": "これまでの記事はInfineon・Synopsys・ルネサスなどの数件ずつで、半導体と設計ツールの企業が中心。OS・ミドルウェア専業の発表は見えていない。ソフトバンクのAIクラウドOSのように、ソフトの話題がクラウド基盤側で出ている可能性もある。",
    "candidates": [
     "イーソル",
     "TRONフォーラム"
@@ -376,11 +408,15 @@
   "自動車": [
    {
     "pair": "T12 DRAM（車載LPDDR6）× T25 自動運転・車載ECU",
-    "reason": "マイクロンの車載LPDDR6はデバイス単体の発表で、応用側の記事はまだ無い。一方、三菱電機の遠隔自動運転の実証やロームの二輪車ECU向けドライバICなど、車両側の発表も出ている。車載のAI処理の増加に合わせ、メモリと車載システムの組み合わせで採用事例が出る可能性。",
+    "reason": "マイクロンの車載LPDDR6はデバイス単体の発表で、採用した車両側の記事は見えていない。一方、QualcommのaiMotive買収完了や三菱電機の遠隔自動運転の実証など、自動運転側の発表も出ている。車載のAI処理の増加に合わせ、メモリと車載システムの組み合わせで採用事例が出る可能性。",
     "evidence": [
      {
       "text": "車載グレードLPDDR6を出荷（マイクロン）",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx"
+     },
+     {
+      "text": "aiMotiveの買収を完了（Qualcomm）",
+      "url": "https://www.qualcomm.com/news/releases/2026/12/-qualcomm-completes-aimotive-acquisition--building-on-snapdragon"
      },
      {
       "text": "確率制御理論を用いた遠隔自動運転の実証（三菱電機）",
@@ -402,7 +438,7 @@
    },
    {
     "pair": "T19 音響・ToFセンサ（Infineon・STMicro）× T27 医療・見守り",
-    "reason": "InfineonのEU研究が医療向けの音響センサの小型化を掲げ、STMicroは最小のToFセンサを出した。住友電気工業の生成AI対話ロボットによる高齢者見守りの実証のように、見守り・在宅医療の機器側で小型センサがつながる可能性。",
+    "reason": "InfineonのEU研究が医療向けの音響センサの小型化を掲げ、STMicroは同社最小のToFセンサを出した。住友電気工業の生成AI対話ロボットによる高齢者見守りの実証のように、見守り・在宅医療の機器側で小型センサがつながる可能性。",
     "evidence": [
      {
       "text": "音響センサを小型化するEU研究 Listen2Future（Infineon）",
@@ -466,10 +502,10 @@
    },
    {
     "pair": "T12 HBM（米国の先端パッケージ拠点）× T08 パッケージ材料・基板（国内）",
-    "reason": "マイクロンが米国初のHBM向け先端パッケージ拠点に250億ドルを投じると発表した。同じ期間にレゾナックの先端パッケージ一体評価と感光性絶縁フィルム、DNPのTGVガラスコア基板、富士フイルムのフィルム型ポリイミドが出ており、HBMの後工程の拡大と国内の材料・基板がつながる可能性。",
+    "reason": "マイクロンが同社初の米国HBM向け先端パッケージ拠点に250億ドルを投じると発表した。同じ期間にレゾナックの先端パッケージ一体評価と感光性絶縁フィルム、DNPのTGVガラスコア基板、富士フイルムのフィルム型ポリイミドが出ており、HBMの後工程の拡大と国内の材料・基板がつながる可能性。",
     "evidence": [
      {
-      "text": "米国初のHBM先端パッケージ拠点に250億ドル（マイクロン）",
+      "text": "同社初の米国HBM先端パッケージ拠点に250億ドル（マイクロン）",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx"
      },
      {

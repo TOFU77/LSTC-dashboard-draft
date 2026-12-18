@@ -18,3 +18,8 @@ Solist-AI,T25,マイコン上で学習・推論するエッジAIの記事が未�
 DAC,T15,小型32bit DACの記事が未分類（D/Aコンバータの語が辞書に無い）,ポータブルオーディオ向け小型32bit DACを開発（ローム）,辞書に追加済み（2026-12-18 toru承認）
 Inference,T11,英語の Inference 単体が無く、エージェント向け推論の協業が未分類（AI inference はある）,Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference（NVIDIA）,辞書に追加済み（2026-12-18 toru承認）
 IDM,T07,学会の講演題でIDMの事業動向が未分類。ファウンドリと並ぶ製造の事業形態として拾うか要判断,Technology Trends in the IDM Semiconductor Business（IEDM 2026）,辞書に追加済み（2026-12-18 toru承認）
+TCAD,T09,プロセス・デバイスのシミュレーション基盤の記事が未分類,Synopsys Announces Next-Generation TCAD Platform to Advance Semiconductor R&D and Manufacturing（Synopsys）,候補（2026-12-18）
+Optical Engine,T20,光電融合の光エンジンの記事が未分類,Ayar Labs and MediaTek Collaborate to Tape Out Portfolio of Optical Engines on TSMC’s COUPE Platform（MediaTek）,候補（2026-12-18）
+Failure Analysis,T05,半導体の故障解析の記事が未分類,ASE BRINGS NEW EFFICIENCY AND PRECISION TO SEMICONDUCTOR FAILURE ANALYSIS（ASE）,候補（2026-12-18）
+Graviton,T10,ArmベースのサーバCPUの記事が未分類,AWS expands Arm-based Graviton5 portfolio with new high-frequency variant（Arm）,候補（2026-12-18）
+HAPS,T22,成層圏通信・衛星通信の電波干渉の記事が未分類,ITU-RでHAPSや衛星通信の電波干渉検討に用いる「クラッター損失モデル」の国際標準化を達成（ソフトバンク）,候補（2026-12-18）

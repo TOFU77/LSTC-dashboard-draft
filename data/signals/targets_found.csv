@@ -1,4 +1,7 @@
 ﻿url,org,date,target_year,snippet,checked,status
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2180,鴻海,2026-12-18,,,2026-12-18,なし
+https://www.riken.jp/press/2026/20261218_2/index.html,理研,2026-12-18,,,2026-12-18,なし
+https://www.kioxia.com/ja-jp/about/news/2026/20261218-1.html,キオクシア,2026-12-18,,,2026-12-18,なし
 https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx,マイクロン,2026-12-17,,,2026-12-18,なし
 https://pr.tsmc.com/english/news/3364,TSMC,2026-12-17,,,2026-12-18,なし
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261216/pr20261216.html,産総研,2026-12-16,,,2026-12-18,なし
@@ -12,17 +15,22 @@ https://www.softbank.jp/corp/news/press/sbkk/2026/20261215_01/,ソフトバン�
 https://www.imec-int.com/en/press/imecs-rf-gan-silicon-hemts-demonstrate-record-power-density-6g-infrastructure-applications,imec,2026-12-15,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/1215.html,NTTドコモビジネス,2026-12-15,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-hyperloom-expands-to-select-radeon-gpus-and-ryzen-ai-max/,AMD,2026-12-15,,,2026-12-18,なし
+https://www.rohm.co.jp/news-detail?news-title=2026-12-15_news_dac&defaultGroupId=false,ローム,2026-12-15,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/12/-qualcomm-completes-aimotive-acquisition--building-on-snapdragon,Qualcomm,2026-12-15,,,2026-12-18,なし
 https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts,imec,2026-12-14,,,2026-12-18,なし
 https://www.dnp.co.jp/news/detail/20178875_1587.html,DNP,2026-12-14,,,2026-12-18,なし
 https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#121f07dc91,IEDM,2026-12-12,,,2026-12-13,PDFのため読まない
 https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#4e2d8de8c5,IEDM,2026-12-12,,,2026-12-18,PDFのため読まない
+https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#2823e3c53e,IEDM,2026-12-12,,,2026-12-18,PDFのため読まない
 https://www.renesas.com/ja/about/newsroom/renesas-files-counterclaims-against-navitas-protect-foundational-innovations-gan-and-advanced-power,ルネサス,2026-12-11,,,2026-12-12,なし
 https://investors.micron.com/news/press-release/2026/Micron-First-to-Ship-Automotive-Grade-LPDDR6-Accelerating-AI-at-the-Intelligent-Edge/default.aspx,マイクロン,2026-12-10,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2026/12/prs146,住友電気工業,2026-12-10,,,2026-12-18,読めない（HTTPError）
 https://newsroom.st.com/media-center/press-item.html/stm32-pioneering-the-convergence-era-2026.html,STMicro,2026-12-10,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-12-10-ibm-showcases-scale-of-its-quantum-business-projects-annual-revenue-potential-of-30-billion-within-a-decade,IBM,2026-12-10,2028,um computer to its challenges by 2028.,2026-12-18,あり
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261209/pr20261209.html,産総研,2026-12-09,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/12/09-01,富士通,2026-12-09,,,2026-12-12,なし
 https://www.nims.go.jp/press/2026/12/202612090.html,NIMS,2026-12-09,,,2026-12-12,なし
+https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks,IBM,2026-12-09,,,2026-12-18,なし
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261208/pr20261208.html,産総研,2026-12-08,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/12/08-01,富士通,2026-12-08,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/20261208-1/,Rapidus,2026-12-08,,,2026-12-12,なし
@@ -35,6 +43,7 @@ https://www.advantest.com/ja/news/2026/20261207.html,アドバンテスト,2026-
 https://www.advantest.com/ja/news/2026/20261207_02.html,アドバンテスト,2026-12-07,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2026/12/07/4133.html,レゾナック,2026-12-07,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/,AMD,2026-12-07,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-12-07-ibm-accelerates-efforts-to-help-businesses-and-governments-transition-to-post-quantum-cryptography,IBM,2026-12-07,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/12/04-02,富士通,2026-12-04,,,2026-12-12,なし
 https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/,三菱電機,2026-12-04,,,2026-12-13,なし
 https://www.kioxia.com/ja-jp/about/news/2026/20261204-1.html,キオクシア,2026-12-04,,,2026-12-18,なし
@@ -46,6 +55,8 @@ https://www.dnp.co.jp/news/detail/20178844_1587.html,DNP,2026-12-03,2030,2030年
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html,STMicro,2026-12-03,,,2026-12-18,なし
 https://www.nims.go.jp/press/2026/12/202612030.html,NIMS,2026-12-03,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/12/02-01,富士通,2026-12-02,,,2026-12-12,なし
+https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/,Microsoft,2026-12-02,,,2026-12-18,読めない（ReadTimeout）
+https://cloud.google.com/blog/topics/ai-infrastructure/how-google-cloud-uses-ai-to-diagnose-and-repair-hardware-faster/,Google,2026-12-02,,,2026-12-18,なし
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261201_2/pr20261201_2.html,産総研,2026-12-01,,,2026-12-12,なし
 https://www.advantest.com/ja/news/2026/20261201.html,アドバンテスト,2026-12-01,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/1201.html,NTTドコモビジネス,2026-12-01,,,2026-12-12,なし
@@ -55,6 +66,7 @@ https://www.tok.co.jp/news/2026/261201,東京応化,2026-12-01,,,2026-12-18,な�
 https://www.terumo.co.jp/newsrelease/detail/20261201/11711,テルモ,2026-12-01,,,2026-12-18,読めない（HTTPError）
 https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex,NVIDIA,2026-12-01,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research,NVIDIA,2026-12-01,,,2026-12-18,なし
+https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference,NVIDIA,2026-12-01,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/14247,富士フイルム,2026-11-30,2027,製造、コンジュゲーション、無菌充填・凍結乾燥による製剤化は、2027年後半の稼働開始を予定している富士フイルム富山化学の工場が担います。,2026-12-13,あり
 https://www.mitsubishielectric.co.jp/ja/pr/2026/1130_rd/,三菱電機,2026-11-30,,,2026-12-13,なし
 https://sumitomoelectric.com/jp/press/2026/11/prs140,住友電気工業,2026-11-30,,,2026-12-18,読めない（HTTPError）
@@ -63,6 +75,7 @@ https://www.preferred.jp/ja/news/pr20261130,Preferred Networks,2026-11-30,,,2026
 https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout,NVIDIA,2026-11-30,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs,NVIDIA,2026-11-30,,,2026-12-18,なし
 https://newsroom.amd.com/news/6th-gen-epyc-power-amazon-ec2-c9a-instance-preview/,AMD,2026-11-30,,,2026-12-18,なし
+https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/,Google,2026-11-30,,,2026-12-18,なし
 https://www.nims.go.jp/press/2026/11/202611280.html,NIMS,2026-11-28,,,2026-12-12,なし
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261127/pr20261127.html,産総研,2026-11-27,,,2026-12-12,なし
 https://www.lasertec.co.jp/news/2026/20261127_3941.html,レーザーテック,2026-11-27,,,2026-12-13,なし
@@ -89,12 +102,17 @@ https://www.advantest.com/ja/news/2026/20261117.html,アドバンテスト,2026-
 https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout,NVIDIA,2026-11-17,,,2026-12-18,なし
 https://newsroom.amd.com/news/neysa-scales-ai-infrastructure-india/,AMD,2026-11-17,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation/,AMD,2026-11-17,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/11/qualcomm-and-cirrascale-collaborate-to-advance-next-generation--,Qualcomm,2026-11-17,,,2026-12-18,なし
+https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/,Microsoft,2026-11-17,,,2026-12-18,なし
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261116/pr20261116.html,産総研,2026-11-16,,,2026-12-12,なし
 https://www.nims.go.jp/press/2026/11/202611160.html,NIMS,2026-11-16,,,2026-12-12,なし
 https://www.preferred.jp/ja/news/pr20261116,Preferred Networks,2026-11-16,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing,NVIDIA,2026-11-16,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-expands-vera-cpu-platform-to-accelerate-scientific-discovery,NVIDIA,2026-11-16,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-powered-lux-supercomputer-opens-scientific-users/,AMD,2026-11-16,,,2026-12-18,なし
+https://news.synopsys.com/2026-11-16-Synopsys-at-Supercomputing-2026,Synopsys,2026-11-16,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-11-16-ibm,-fermilab,-and-nvidia-announce-plans-for-new-co-design-platform-to-accelerate-the-development-of-next-generation,-modular-quantum-computers",IBM,2026-11-16,,,2026-12-18,なし
+https://cloud.google.com/blog/products/storage-data-transfer/maximizing-ai-accelerator-roi-with-purpose-built-storage/,Google,2026-11-16,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20261114_2/index.html,理研,2026-11-14,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20261112_1/index.html,理研,2026-11-12,,,2026-12-12,なし
 https://www.imec-int.com/en/press/asra-and-imec-release-joint-architectural-requirements-interoperable-automotive-chiplets,imec,2026-11-12,,,2026-12-18,なし
@@ -102,19 +120,28 @@ https://newsroom.amd.com/news/amd-advances-built-in-protection-physical-attacks-
 https://newsroom.amd.com/news/amd-advances-instinct-mi400-series-ai-scientific-computing/,AMD,2026-11-12,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20261111_02/,ソフトバンク,2026-11-11,,,2026-12-12,なし
 https://www.preferred.jp/ja/news/pr20261111,Preferred Networks,2026-11-11,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027",IBM,2026-11-11,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/xplore-developer-hub-accelerates-path-discovery-design-application-oriented-software-building-blocks,ルネサス,2026-11-10,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-advances-europes-silicon-interposer-technology-capabilities-through-nanoic-pilot-line,imec,2026-11-10,,,2026-12-18,なし
 https://newsroom.amd.com/news/6th-gen-epyc-lead-ai-enterprise-computing/,AMD,2026-11-10,,,2026-12-18,なし
 https://newsroom.amd.com/news/2026-in-depth-embedded-epyc-venice/,AMD,2026-11-10,,,2026-12-18,なし
+https://news.synopsys.com/2026-11-10-Synopsys-Advances-Virtual-Development-of-Next-Generation-Automotive-and-Physical-AI-Applications-with-Infineon-AURIX-TM-RC1-Microcontroller-Family,Synopsys,2026-11-10,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-11-10-ibm-impact-accelerator-brings-ai-and-quantum-to-the-future-of-learning-and-work,IBM,2026-11-10,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-cortex-m42-accelerate-edge-ai-innovation,Arm,2026-11-10,,,2026-12-18,なし
 https://www.aist.go.jp/aist_j/press_release/pr2026/pr20261109/pr20261109.html,産総研,2026-11-09,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/11/09-01,富士通,2026-11-09,2027,その一環として、2027年3月より、防衛省とスタートアップ企業との共創を通じた新たな価値の創出に向け、課題やニーズに,2026-12-12,あり
 https://www.mitsubishielectric.co.jp/ja/pr/2026/1109_rd/,三菱電機,2026-11-09,,,2026-12-13,なし
 https://www.infineon.com/press-release/2026/infpr202611-028,Infineon,2026-11-09,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-epyc-expands-leadership-foundation-ai/,AMD,2026-11-09,,,2026-12-18,なし
+https://cloud.google.com/blog/topics/ai-infrastructure/introducing-tpu-sync-fast-kv-cache-and-weight-transfer-on-tpu/,Google,2026-11-09,,,2026-12-18,なし
+https://cloud.google.com/blog/topics/ai-infrastructure/cloud-pathways-a-distributed-ml-runtime-is-ga/,Google,2026-11-09,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-rebellions-and-sk-telecom-announce-collaboration-to-advance-sovereign-ai-infrastructure-with-nvidia-nvlink-fusion,NVIDIA,2026-11-08,2028,ed to be ready for deployment in 2028.,2026-12-18,あり
+"https://newsroom.ibm.com/2026-11-06-ibm-unveils-its-most-advanced-quantum-computer-in-chicago,-marking-a-milestone-for-illinoiss-quantum-future",IBM,2026-11-06,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/11/05-01,富士通,2026-11-05,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/new-rzt2n-mpu-integrates-motor-control-industrial-ethernet-and-application-processing-robots-and,ルネサス,2026-11-05,,,2026-12-12,なし
 https://newsroom.amd.com/news/amd-builds-classical-foundation-quantum-future/,AMD,2026-11-05,,,2026-12-18,なし
+https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/,Microsoft,2026-11-05,,,2026-12-18,読めない（ReadTimeout）
+"https://newsroom.ibm.com/2026-11-05-oak-ridge-national-lab,-ibm,-and-amd-launch-new-co-design-platform-for-quantum-error-correction",IBM,2026-11-05,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20261104_1/index.html,理研,2026-11-04,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-sharpens-agentic-ai-coding-with-new-stm32-tools-n4799.html,STMicro,2026-11-04,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-stm32h7p-mcus-embed-digital-signal-processing-edge-ai-and-real-time-control-for-demanding-industrial-applications-n4798.html,STMicro,2026-11-04,,,2026-12-18,なし
@@ -122,6 +149,8 @@ https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-streamli
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-reveals-advanced-microcontrollers-for-real-time-power-control-in-ai-datacenters-and-robotics-p4797.html,STMicro,2026-11-04,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-announces-its-unified-mcu-platform-addressing-technology-convergence-across-industrial-automotive-and-physical-ai-applications-t4802.html,STMicro,2026-11-04,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infpr202611-026,Infineon,2026-11-04,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/11/spacex-selects-qualcomm-to-accelerate-starlink-mobile-s-nationwi,Qualcomm,2026-11-04,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-and-ericsson-achieve-worlds-first-successful-multi-vendor-pre-6g-joint-field-trial-with-t-mobile-us,MediaTek,2026-11-03,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/1102.html,NTTドコモビジネス,2026-11-02,,,2026-12-12,なし
 https://www.infineon.com/press-release/2026/infpr202611-023,Infineon,2026-11-02,,,2026-12-18,なし
 https://ieeexplore.ieee.org/document/11692873,ミライズ,2026-11-01,,,2026-12-12,なし
@@ -132,6 +161,9 @@ https://www.riken.jp/press/2026/20261028_1/index.html,理研,2026-10-28,,,2026-1
 https://www.softbank.jp/corp/news/press/sbkk/2026/20261028_01/,ソフトバンク,2026-10-28,,,2026-12-12,なし
 https://www.yaskawa.co.jp/newsrelease/news/1682029,安川電機,2026-10-28,,,2026-12-13,なし
 https://sumitomoelectric.com/jp/press/2026/10/prs123,住友電気工業,2026-10-28,,,2026-12-18,読めない（HTTPError）
+https://news.samsungsemiconductor.com/global/part-1-the-evolution-of-ai-and-ai-chips-and-the-hbm-that-powers-them/,Samsung,2026-10-28,,,2026-12-18,なし
+https://cloud.google.com/blog/products/networking/gke-networking-dataplane-for-large-agentic-ai-workloads/,Google,2026-10-28,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-agi-cpu-oracle-cloud-infrastructure,Arm,2026-10-28,,,2026-12-18,なし
 https://www.rohm.co.jp/news-detail?news-title=2026-10-27_news_pfc-controller&defaultGroupId=false,ローム,2026-10-27,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20261027_2/index.html,理研,2026-10-27,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/10/27-02,富士通,2026-10-27,,,2026-12-12,なし
@@ -153,6 +185,7 @@ https://nvidianews.nvidia.com/news/nvidia-nokia-and-leading-telecom-operators-tu
 https://nvidianews.nvidia.com/news/european-ecosystem-builds-worlds-most-efficient-ai-factories-with-nvidia-dsx,NVIDIA,2026-10-21,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-introduces-dsx-pod-ai-factories-to-accelerate-europes-infrastructure-deployment,NVIDIA,2026-10-21,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infpr202610-012,Infineon,2026-10-21,,,2026-12-18,なし
+https://cloud.google.com/blog/topics/ai-infrastructure/confidential-g4-gpus-are-ga/,Google,2026-10-21,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/14136,富士フイルム,2026-10-20,,,2026-12-12,なし
 https://www.socionext.com/jp/pr/Agentic_AI/,ソシオネクスト,2026-10-20,,,2026-12-13,読めない（SSLError）
 https://www.preferred.jp/ja/news/pr20261020,Preferred Networks,2026-10-20,,,2026-12-18,なし
@@ -168,14 +201,19 @@ https://www.fujifilm.com/jp/ja/news/list/14044,富士フイルム,2026-10-14,202
 https://nvidianews.nvidia.com/news/nvidia-and-semiconductor-leaders-advance-ai-across-chip-design-and-manufacturing-for-ai-defined-labs,NVIDIA,2026-10-14,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20261013-1.html,キオクシア,2026-10-13,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-commits-250-million-to-advance-uk-agentic-safety-and-security-research-over-the-next-five-years,NVIDIA,2026-10-13,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/10/qualcomm-unveils-ai-native-broadband-innovations-across-fiber--w,Qualcomm,2026-10-13,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-agi-cpu-agentic-benchmarks,Arm,2026-10-13,,,2026-12-18,なし
 https://www.imec-int.com/en/press/polar-collaborates-ic-link-imec-manufacture-8-inch-gan-technology,imec,2026-10-12,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-and-cisco-introduce-new-pluggable-optics-form-factor-to-scale-ai-factories,NVIDIA,2026-10-12,,,2026-12-18,なし
 https://newsroom.amd.com/news/open-rack-blueprint-scale-agentic-ai/,AMD,2026-10-12,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/10/09-01,富士通,2026-10-09,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20261009-1.html,キオクシア,2026-10-09,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/1008.html,NTTドコモビジネス,2026-10-08,,,2026-12-12,なし
+https://www.broadcom.com/company/news/product-releases/64756,Broadcom,2026-10-08,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20261007_1/index.html,理研,2026-10-07,,,2026-12-12,なし
 https://www.infineon.com/press-release/2026/infpr202610-004,Infineon,2026-10-07,,,2026-12-18,なし
+https://azure.microsoft.com/en-us/blog/ai-transformation-across-the-infrastructure-lifecycle-from-supply-chain-to-fleet-operations/,Microsoft,2026-10-07,,,2026-12-18,読めない（ReadTimeout）
+https://newsroom.ibm.com/2026-10-07-ibm-advances-to-stage-c-of-darpa-quantum-benchmarking-initiative,IBM,2026-10-07,2033,quantum computer can be built by 2033.,2026-12-18,あり
 https://www.renesas.com/ja/about/newsroom/renesas-expands-gan-portfolio-first-low-voltage-gan-fets-ai-data-centers-and-robotics,ルネサス,2026-10-06,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/14032,富士フイルム,2026-10-06,2027,製造、コンジュゲーション、無菌充填・凍結乾燥による製剤化は、2027年の稼働開始を予定している富士フイルム富山化学の工場が担います。,2026-12-13,あり
 https://www.preferred.jp/ja/news/pr20261006,Preferred Networks,2026-10-06,,,2026-12-18,なし
@@ -183,11 +221,13 @@ https://www.ntt.com/about-us/press-releases/news/article/2026/1005.html,NTTド�
 https://www.infineon.com/press-release/2026/infpr202610-002,Infineon,2026-10-05,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-helios-designing-building-future-ai-infrastructure/,AMD,2026-10-05,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2026/10/02/4066.html,レゾナック,2026-10-02,,,2026-12-18,なし
+https://cloud.google.com/blog/products/containers-kubernetes/gke-cpu-startup-boost-faster-pod-starts-lower-costs/,Google,2026-10-02,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-sampling-versal-ai-core-adaptive-soc/,AMD,2026-10-01,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/14001,富士フイルム,2026-09-30,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-unveils-industrys-first-650v-gan-dual-side-cooled-8x8mm-package-megawatt-scale-ai-data,ルネサス,2026-09-30,2027,MおよびODM向けに新製品をサンプル出荷しており、量産開始は2027年半ばを予定しています。,2026-12-12,あり
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260930.html,ファナック,2026-09-30,2027,した共同実証を通じて、フィジカルAIをさらに学習・進化させ、2027年度から両社のグローバルな顧客基盤を活用して、共同展開へ,2026-12-13,あり
 https://www.terumo.co.jp/newsrelease/detail/20260930/11561,テルモ,2026-09-30,,,2026-12-18,読めない（HTTPError）
+"https://news.synopsys.com/2026-09-30-Synopsys-and-Amazon-Announce-Strategic,-Multi-year-IP-Agreement-for-Custom-Silicon-Collaboration-Also-Extends-to-Cloud-and-AI-Powered-Engineering",Synopsys,2026-09-30,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260929_01/,ソフトバンク,2026-09-29,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infpr202609-146,Infineon,2026-09-29,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0928.html,NTTドコモビジネス,2026-09-28,,,2026-12-12,なし
@@ -197,6 +237,9 @@ https://global.fujitsu/ja-jp/pr/news/2026/09/25-01,富士通,2026-09-25,,,2026-1
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-smallest-configurable-greenpak-ic-multi-time-programmability-ultra-compact-wlcsp,ルネサス,2026-09-24,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0924.html,NTTドコモビジネス,2026-09-24,,,2026-12-12,なし
 https://newsroom.amd.com/news/amd-perplexity-agentic-pcs/,AMD,2026-09-24,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-p9-and-p7-portable-ssds-first-unveiled-at-gamescom-to-launch-in-september/,Samsung,2026-09-23,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/09/qualcomm-to-acquire-picknik-to-advance-the-future-of-open-roboti,Qualcomm,2026-09-23,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast,Qualcomm,2026-09-23,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-delivers-advanced-context-aware-sensors-in-st-sustainable-technology-framework-n4791.html,STMicro,2026-09-22,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20260918,Preferred Networks,2026-09-18,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/13953,富士フイルム,2026-09-17,,,2026-12-12,なし
@@ -207,6 +250,8 @@ https://www.ntt.com/about-us/press-releases/news/article/2026/0916.html,NTTド�
 https://global.fujitsu/ja-jp/pr/news/2026/09/15-01,富士通,2026-09-15,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0915_2.html,NTTドコモビジネス,2026-09-15,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2026/09/15/4015.html,レゾナック,2026-09-15,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/video-the-world-of-nano-v-nand-bonding-v-nand-redefining-storage-architecture/,Samsung,2026-09-15,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/video-the-world-of-nano-from-hbm-to-zhbm-rethinking-architecture-innovation/,Samsung,2026-09-15,,,2026-12-18,なし
 https://www.nims.go.jp/press/2026/09/202609140.html,NIMS,2026-09-14,,,2026-12-12,なし
 https://www.ssdm.jp/2026/invitedspeakers.html#86352f1c95,SSDM,2026-09-14,,,2026-12-13,なし
 https://www.ssdm.jp/2026/invitedspeakers.html#2d814c6950,SSDM,2026-09-14,,,2026-12-13,なし
@@ -254,6 +299,7 @@ https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260911.html,ファ�
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260911-03.html,ファナック,2026-09-11,,,2026-12-13,なし
 https://www.renesas.com/ja/about/newsroom/renesas-launches-64-bit-rzg3l-and-rzg3se-mpus-advanced-hmi-and-iot-edge-systems,ルネサス,2026-09-10,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-and-palantir-bring-sovereign-intelligence-to-critical-supply-chains,NVIDIA,2026-09-10,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-09-10-ibm,-lockheed-martin-announce-swiss-quantum-innovation-hub-at-eth-zurich,-anchored-by-switzerlands-first-ibm-quantum-computer",IBM,2026-09-10,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/09/09-01,富士通,2026-09-09,2027,2027年度を目処に、量子エラー訂正機能を備えた数百量子ビットを超える規模の実機開発を目指しています,2026-12-12,あり
 https://news.panasonic.com/jp/press/jn260909-1,パナソニック コネクト,2026-09-09,2028,6年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
 https://www.preferred.jp/ja/news/pr20260909,Preferred Networks,2026-09-09,2028,今後、本事業の成果は、PFR製品に2028年度（2028年4月～2029年3月）中に先行実装される予定です。,2026-12-18,あり
@@ -265,47 +311,67 @@ https://www.imec-int.com/en/press/imec-demonstrates-extension-chemically-amplifi
 https://pr.tsmc.com/english/news/3338,TSMC,2026-09-08,2031,"ing a 12-inch mask pilot line by 2031, supporting full lithography system readin",2026-12-18,あり
 https://investor.asml.com/news-releases/news-release-details/intel-foundry-and-asml-collaborate-accelerate-industry-readiness-high-na-euv,ASML,2026-09-08,,,2026-12-18,読めない（HTTPError）
 https://investor.asml.com/news-releases/news-release-details/asml-and-tsmc-announce-initiative-pioneer-industry-transition-large-format-photomasks-high-na-euv,ASML,2026-09-08,,,2026-12-18,読めない（HTTPError）
+https://www.qualcomm.com/news/releases/2026/09/qualcomm-announces-multi-generational-product-collaboration-with,Qualcomm,2026-09-08,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-agi-cpu-neoverse-css-n4-agentic-ai,Arm,2026-09-08,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-total-design-and-robotics-capability-framework-for-physical-ai,Arm,2026-09-08,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0907.html,NTTドコモビジネス,2026-09-07,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-advances-scalable-superconducting-technology-world-first-nbtin-circuits-and-30nm,imec,2026-09-07,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/13909,富士フイルム,2026-09-04,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/memory-innovation-powering-a-new-ai-infrastructure-cycle-part-2/,Samsung,2026-09-02,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20260901,Preferred Networks,2026-09-01,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/memory-innovation-powering-a-new-ai-infrastructure-cycle-part-1/,Samsung,2026-09-01,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/09/-qualcomm-introduces-dragonwing-q-2390-and-iq-2390-processors--e,Qualcomm,2026-09-01,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-cisco-humain-expand-saudi-arabia-ai-infrastructure/,AMD,2026-08-31,2027,ase of the buildout beginning in 2027.,2026-12-18,あり
 https://newsroom.amd.com/news/amd-instinct-gpus-epyc-cpus-power-lumi-ai-supercomputer/,AMD,2026-08-31,,,2026-12-18,なし
+https://news.skhynix.com/en/groundbreaking-ceremony-in-indiana/,SK hynix,2026-08-28,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-establishes-physical-ai-robotics-lab-beijing-accelerate-next-generation-robotics-innovation,ルネサス,2026-08-27,,,2026-12-12,なし
 https://menlo.ai/blog/zero-shot-sim2real-asimov,Menlo,2026-08-27,,,2026-12-12,なし
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260827.html,ファナック,2026-08-27,,,2026-12-13,なし
 https://global.fujitsu/ja-jp/pr/news/2026/08/26-01,富士通,2026-08-26,,,2026-12-12,なし
 https://www.jaxa.jp/press/2026/08/20260826-1_j.html,JAXA,2026-08-26,,,2026-12-13,なし
 https://nvidianews.nvidia.com/news/aws-and-nvidia-to-deliver-2-million-additional-gpus-and-next-generation-infrastructure-for-agentic-and-physical-ai,NVIDIA,2026-08-26,2027,s AWS’s global infrastructure in 2027-2028,2026-12-18,あり
+https://news.samsungsemiconductor.com/global/samsung-showcases-p9-and-p7-ssds-featuring-usb4-at-gamescom-2026/,Samsung,2026-08-26,,,2026-12-18,なし
+https://www.qualcomm.com/news/releases/2026/08/qualcomm-launches-comprehensive-robotics-investment-initiative-i,Qualcomm,2026-08-26,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-08-26-ibm-completes-acquisition-of-hrl-laboratories-to-accelerate-the-future-of-quantum,IBM,2026-08-26,,,2026-12-18,なし
+https://cloud.google.com/blog/topics/ai-infrastructure/best-practices-for-dynamic-capacity-management/,Google,2026-08-26,,,2026-12-18,なし
 https://www.mtg.acoustics.jp/2026a/poster.html#1-R-31,ミライズ,2026-08-25,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20260825_1/index.html,理研,2026-08-25,,,2026-12-12,なし
 https://news.panasonic.com/jp/press/jn260825-1,パナソニック コネクト,2026-08-25,2028,6年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
 https://nvidianews.nvidia.com/news/nvidia-announces-jetson-orin-nano-2-robotics-computer-to-redefine-entry-level-edge-ai,NVIDIA,2026-08-25,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-brings-ucie-connectivity-versal-adaptive-socs/,AMD,2026-08-25,,,2026-12-18,なし
+https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/,Apple,2026-08-25,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-and-nus-launch-corporate-lab-to-power-the-future-of-edge-ai-in-singapore-c3409.html,STMicro,2026-08-24,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/the-next-decade-of-edge-ai-will-be-won-inside-memory.html,STMicro,2026-08-24,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/spacexai-adopts-nvidia-vera-cpu-to-accelerate-agentic-ai-at-massive-scale,NVIDIA,2026-08-24,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infpr202608-129,Infineon,2026-08-24,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-08-24-ibm-unveils-next-generation-dual-architecture-processor-for-ibm-z-and-linuxone,IBM,2026-08-24,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260821_2/index.html,理研,2026-08-21,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/13860,富士フイルム,2026-08-21,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2026/08/prs094,住友電気工業,2026-08-20,,,2026-12-18,読めない（HTTPError）
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260820_02/,ソフトバンク,2026-08-20,,,2026-12-18,なし
 https://newsroom.amd.com/news/secihti-amd-develop-ai-supercomputing-talent-mexico/,AMD,2026-08-19,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-08-19-ibm-connects-its-first-modular-cryogenic-systems-in-milestone-toward-fault-tolerant-quantum-computing,IBM,2026-08-19,,,2026-12-18,なし
 https://www.socionext.com/jp/pr/Intel_18A-P_Process/,ソシオネクスト,2026-08-18,,,2026-12-13,読めない（SSLError）
 https://newsroom.amd.com/news/amd-tracks-ahead-of-rack-scale-ai-energy-efficiency-goal/,AMD,2026-08-18,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute,NVIDIA,2026-08-17,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2026/20260812-1.html,キオクシア,2026-08-12,,,2026-12-12,なし
 https://www.sony-semicon.com/en/news/2026/2026081101.html,ソニーセミコン,2026-08-11,,,2026-12-12,なし
+https://newsroom.ibm.com/2026-08-11-IBM-and-Together-AI-Sign-Multi-Year-Agreement-to-Scale-Open-Source-AI-Inference-with-NVIDIA-AI-Infrastructure-on-IBM-Cloud,IBM,2026-08-11,,,2026-12-18,なし
+https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap/,Google,2026-08-11,2028,ompletion of these milestones by 2028.,2026-12-18,あり
 https://nvidianews.nvidia.com/news/nvidia-partners-with-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr-to-establish-ai-compute-infrastructure-financing-platforms-to-mobilize-over-500-billion-of-third-party-capital,NVIDIA,2026-08-10,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/13809,富士フイルム,2026-08-07,,,2026-12-12,なし
+https://news.skhynix.com/en/fab-facility-investment-2026/,SK hynix,2026-08-07,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-acquires-taalas-ai-inference/,AMD,2026-08-06,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260805-1.html,キオクシア,2026-08-05,,,2026-12-12,なし
 https://menlo.ai/blog/from-walking-to-flipping,Menlo,2026-08-05,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/inside-fms-2026-samsung-electronics-showcases-the-future-of-ai-memory/,Samsung,2026-08-05,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-unveils-next-gen-3d-memory-vision-at-fms-2026-charting-the-future-of-ai-infrastructure/,Samsung,2026-08-05,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/08/04-01,富士通,2026-08-04,,,2026-12-12,なし
 https://www.rohm.co.jp/news-detail?news-title=2026-08-04_news_terahertz&defaultGroupId=false,ローム,2026-08-04,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/about/news/2026/20260804-2.html,キオクシア,2026-08-04,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260804-1.html,キオクシア,2026-08-04,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2026/08/04/3971.html,レゾナック,2026-08-04,,,2026-12-18,なし
+https://news.skhynix.com/en/hbf-at-fms-2026/,SK hynix,2026-08-04,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260803_1/index.html,理研,2026-08-03,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/13804,富士フイルム,2026-08-03,,,2026-12-13,なし
 https://www.socionext.com/jp/pr/imec_AECP/,ソシオネクスト,2026-08-03,,,2026-12-13,読めない（SSLError）
@@ -314,11 +380,19 @@ https://www.kioxia.com/ja-jp/about/news/2026/20260730-1.html,キオクシア,202
 https://www.kioxia.com/ja-jp/business/news/2026/20260730-1.html,キオクシア,2026-07-30,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-gen-3-mrdimm-chipset-solutions-advance-ddr5-memory-performance-16000-mts-next-gen-ai-and-hpc,ルネサス,2026-07-30,2027,量産開始は2027年下期を予定しています。,2026-12-12,あり
 https://sumitomoelectric.com/jp/press/2026/07/prs085,住友電気工業,2026-07-30,,,2026-12-18,読めない（HTTPError）
+"https://newsroom.ibm.com/2026-07-30-ibm-and-algorithmiq-demonstrate-quantum-advantage,-establishing-a-framework-for-trusted-quantum-computation-beyond-classical-verification",IBM,2026-07-30,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-07-30-ibm-and-qedma-demonstrate-quantum-advantage,-modeling-physics-beyond-classical-capabilities-through-trusted-quantum-computation",IBM,2026-07-30,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits",IBM,2026-07-30,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260729-2.html,キオクシア,2026-07-29,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260729-1.html,キオクシア,2026-07-29,,,2026-12-12,なし
 https://www.preferred.jp/ja/news/pr20260729,Preferred Networks,2026-07-29,,,2026-12-18,なし
 https://news.panasonic.com/jp/press/jn260728-3,パナソニック コネクト,2026-07-28,2028,6年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260727_01/,ソフトバンク,2026-07-27,,,2026-12-12,なし
+https://news.synopsys.com/2026-07-27-Synopsys-Demonstrates-Leadership-in-AI-Powered-Engineering-at-2026-DAC-Chips-to-Systems-Conference,Synopsys,2026-07-27,,,2026-12-18,なし
+https://news.synopsys.com/2026-07-27-Synopsys-and-Intel-Foundry-Fast-Track-Customer-Readiness-from-Silicon-to-Systems-on-Intel-14A,Synopsys,2026-07-27,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-electronics-and-broadcom-expand-strategic-collaboration-across-memory-and-foundry-technologies/,Samsung,2026-07-25,,,2026-12-18,なし
+https://news.skhynix.com/en/skhynix-nvidia-partnership-2026/,SK hynix,2026-07-25,2027,actory planned to come online in 2027.,2026-12-18,あり
+https://www.broadcom.com/company/news/releases/samsung-electronics-and-broadcom-expand-strategic-collaboration-across-memory-and-foundry-technologies,Broadcom,2026-07-25,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory,NVIDIA,2026-07-24,2027,actory planned to come online in 2027.,2026-12-18,あり
 https://nvidianews.nvidia.com/news/naver-nvidia-and-brookfield-to-expand-koreas-national-ai-factory-infrastructure-buildout,NVIDIA,2026-07-24,,,2026-12-18,なし
 https://newsroom.amd.com/news/aai-2026-cerebras-inference/,AMD,2026-07-23,,,2026-12-18,なし
@@ -329,6 +403,8 @@ https://newsroom.amd.com/news/aai-2026-6th-gen-epyc/,AMD,2026-07-23,,,2026-12-18
 https://newsroom.amd.com/news/aai-2026-client-computing-update/,AMD,2026-07-23,,,2026-12-18,なし
 https://newsroom.amd.com/news/aai-2026-ryzen-ai-embedded-x100/,AMD,2026-07-23,,,2026-12-18,なし
 https://newsroom.amd.com/news/aai-2026-kria-robotics-dev-platform/,AMD,2026-07-23,,,2026-12-18,なし
+https://news.synopsys.com/2026-07-23-Synopsys-Enables-AMD-Instinct-TM-MI455X-GPU-Design-with-Comprehensive-Multi-Die-Solution,Synopsys,2026-07-23,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-07-23-ibm-to-acquire-hrl-laboratories-to-power-the-future-of-quantum,IBM,2026-07-23,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2026/2026072201.html,ソニーセミコン,2026-07-22,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/07/22-01,富士通,2026-07-22,,,2026-12-12,なし
 https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/,AMD,2026-07-22,,,2026-12-18,なし
@@ -354,12 +430,16 @@ https://www.rohm.co.jp/news-detail?news-title=2026-07-09_news_tsc3pak&defaultGro
 https://investors.micron.com/news/press-release/2026/Micron-Accelerates-U-S--Investments-Pours-First-Concrete-at-New-York-Fab/default.aspx,マイクロン,2026-07-09,,,2026-12-18,なし
 https://www.terumo.co.jp/newsrelease/detail/20260708/11466,テルモ,2026-07-08,,,2026-12-13,読めない（HTTPError）
 https://sumitomoelectric.com/jp/press/2026/07/prs078,住友電気工業,2026-07-08,,,2026-12-18,読めない（HTTPError）
+https://news.samsungsemiconductor.com/global/infographic-samsung-pm1763-ssd-a-core-storage-solution-for-next-generation-ai-platforms/,Samsung,2026-07-08,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-begins-mass-production-of-pm1763-ssd-optimized-for-next-generation-ai-infrastructure/,Samsung,2026-07-08,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0707.html,NTTドコモビジネス,2026-07-07,,,2026-12-12,なし
 https://www.infineon.com/press-release/2026/ifxpr202607-118,Infineon,2026-07-07,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0706.html,NTTドコモビジネス,2026-07-06,,,2026-12-12,なし
+"https://newsroom.ibm.com/2026-07-06-oak-ridge-national-lab,-cleveland-clinic,-and-ibm-achieve-first-known-computations-of-fusion-materials-on-a-quantum-computer",IBM,2026-07-06,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2026/20260703-1.html,キオクシア,2026-07-03,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/13729,富士フイルム,2026-07-03,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/about/news/2026/20260703-2.html,キオクシア,2026-07-03,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/infographic-teamwork-behind-cutting-edge-chip-manufacturing-how-samsung-foundrys-safe-ecosystem-powers-next-generation-semiconductor-innovation/,Samsung,2026-07-03,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/ifxpr202607-117,Infineon,2026-07-02,,,2026-12-18,なし
 https://www.socionext.com/jp/pr/TSMC_A14_chiplet/,ソシオネクスト,2026-07-01,,,2026-12-13,読めない（SSLError）
 https://www.yaskawa.co.jp/newsrelease/news/1645296,安川電機,2026-07-01,,,2026-12-18,なし
@@ -374,6 +454,7 @@ https://www.resonac.com/jp/news/2026/06/25/3876.html,レゾナック,2026-06-25,
 https://www.resonac.com/jp/news/2026/06/25/3869.html,レゾナック,2026-06-25,2030,受け、2025年より「日本モジュール」の本格開発を進めており2030 年以降のポストISS 時代の宇宙利用における持続可能なエコシステム形成を目指しています。,2026-12-18,あり
 https://www.sony-semicon.com/en/news/2026/2026062401.html,ソニーセミコン,2026-06-24,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4784.html,STMicro,2026-06-24,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/64506,Broadcom,2026-06-24,,,2026-12-18,なし
 https://www.advantest.com/ja/news/2026/20260623.html,アドバンテスト,2026-06-23,,,2026-12-12,なし
 https://investors.micron.com/news/press-release/2026/Micron-and-Anthropic-Announce-Strategic-Agreement-to-Scale-Next-Generation-AI-Infrastructure/default.aspx,マイクロン,2026-06-22,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4783.html,STMicro,2026-06-22,,,2026-12-18,なし
@@ -382,6 +463,7 @@ https://nvidianews.nvidia.com/news/europe-unveils-a-record-35-new-nvidia-ai-supe
 https://nvidianews.nvidia.com/news/nvidia-vera-rubin-delivers-world-class-supercomputers-for-science,NVIDIA,2026-06-22,,,2026-12-18,なし
 https://www.jaxa.jp/press/2026/06/20260618-1_j.html,JAXA,2026-06-18,,,2026-12-13,なし
 https://www.rohm.co.jp/news-detail?news-title=2026-06-18_news_igbt&defaultGroupId=false,ローム,2026-06-18,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/,SK hynix,2026-06-18,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2026/06/17/3863.html,レゾナック,2026-06-17,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-achieves-breakthroughs-ferroelectric-memory-research-next-generation-memory-solutions,imec,2026-06-17,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260616_02/,ソフトバンク,2026-06-16,,,2026-12-12,なし
@@ -405,13 +487,17 @@ https://nvidianews.nvidia.com/news/sk-hynix-ai-factory,NVIDIA,2026-06-07,,,2026-
 https://nvidianews.nvidia.com/news/sk-telecom-ai-infrastructure,NVIDIA,2026-06-07,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/naver-ai-infrastructure,NVIDIA,2026-06-07,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/sk-telecom-and-nvidia-build-ai-infrastructure-to-power-koreas-ai-innovation,NVIDIA,2026-06-07,,,2026-12-18,なし
+https://news.skhynix.com/en/multi-year-tech-partnership-with-nvidia/,SK hynix,2026-06-07,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260604_2/index.html,理研,2026-06-04,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/06/04-01,富士通,2026-06-04,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4778.html,STMicro,2026-06-03,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infxx202606-104,Infineon,2026-06-03,,,2026-12-18,なし
 https://newsroom.amd.com/news/oqc-jpmorganchase-and-amd-commence-research-collaborata/,AMD,2026-06-03,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-and-samsung-achieve-3tx-5-layer-uplink-breakthrough-setting-new-benchmark-for-5g-uplink-speed,MediaTek,2026-06-03,,,2026-12-18,なし
 https://www.kioxia-holdings.com/ja-jp/news/2026/20260602-1.html,キオクシア,2026-06-02,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/c3396.html,STMicro,2026-06-02,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-06-02-ibm-commits-more-than-10-billion-to-quantum-computing,-funding-its-roadmap-from-todays-leading-systems-to-the-worlds-first-fault-tolerant-quantum-computers",IBM,2026-06-02,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-agi-cpu-oracle-cloud-infrastructure-agentic-ai,Arm,2026-06-02,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0601_2.html,NTTドコモビジネス,2026-06-01,,,2026-12-12,なし
 https://www.preferred.jp/ja/news/pr20260601,Preferred Networks,2026-06-01,2027,2027年のMN-Core Lシリーズの出荷後には、ロボットを実環境で動かして検証し、研究結果を20,2026-12-18,あり
 https://nvidianews.nvidia.com/news/nvidia-and-tsmc-bring-ai-into-fabs-to-advance-semiconductor-design-and-manufacturing,NVIDIA,2026-05-31,,,2026-12-18,なし
@@ -427,13 +513,19 @@ https://nvidianews.nvidia.com/news/nvidia-vera-bluefield-4-stx-brings-agentic-ai
 https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory,NVIDIA,2026-05-31,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/dsx-infrastructure-ai-factory,NVIDIA,2026-05-31,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infxx202605-092,Infineon,2026-05-29,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-electronics-begins-shipment-of-industry-first-hbm4e-samples/,Samsung,2026-05-29,,,2026-12-18,なし
 https://www.rohm.co.jp/news-detail?news-title=2026-05-28_news_mosfet&defaultGroupId=false,ローム,2026-05-28,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-and-ev-group-demonstrate-wafer-wafer-hybrid-bonding-200nm-interconnect-pitch-and-record,imec,2026-05-28,,,2026-12-18,なし
+https://news.synopsys.com/2026-05-28-Synopsys-Advances-Power-and-Performance-for-AI-and-Multi-Die-Designs-on-Latest-Samsung-Foundry-Processes-at-SAFE-Forum-2026,Synopsys,2026-05-28,,,2026-12-18,なし
 https://www.jsr.co.jp/news/2026/20260527.html,JSR,2026-05-27,,,2026-12-13,なし
 https://news.panasonic.com/jp/press/jn260527-2,パナソニック コネクト,2026-05-27,2028,6年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
+https://www.broadcom.com/company/news/product-releases/64351,Broadcom,2026-05-27,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/64346,Broadcom,2026-05-27,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2026/05/26/3830.html,レゾナック,2026-05-26,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/n4776.html,STMicro,2026-05-26,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/f0019.html,STMicro,2026-05-26,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/64341,Broadcom,2026-05-26,,,2026-12-18,なし
+https://www.aseglobal.com/press-room/310x310,ASE,2026-05-26,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260525_01/,ソフトバンク,2026-05-25,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2026/05/prs058,住友電気工業,2026-05-25,,,2026-12-18,読めない（HTTPError）
 https://www.fujifilm.com/jp/ja/news/list/13603,富士フイルム,2026-05-21,,,2026-12-12,なし
@@ -460,13 +552,20 @@ https://www.ntt.com/about-us/press-releases/news/article/2026/0512.html,NTTド�
 https://www.imec-int.com/en/press/imec-demonstrates-first-3d-implementation-charge-coupled-device-ai-memory-applications,imec,2026-05-12,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2026/2026050801.html,ソニーセミコン,2026-05-08,,,2026-12-12,なし
 https://www.jaxa.jp/press/2026/05/20260508-1_j.html,JAXA,2026-05-08,,,2026-12-13,なし
+https://www.aseglobal.com/press-room/ase-and-wus-announce-strategic-expansion,ASE,2026-05-08,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/05/07-01,富士通,2026-05-07,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2026/05/07/3787.html,レゾナック,2026-05-07,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-and-iren-announce-strategic-partnership-to-accelerate-deployment-of-up-to-5-gigawatts-of-ai-infrastructure,NVIDIA,2026-05-07,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-and-corning-announce-long-term-partnership-to-strengthen-us-manufacturing-for-ai-infrastructure,NVIDIA,2026-05-06,,,2026-12-18,なし
 https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx,マイクロン,2026-05-05,,,2026-12-12,なし
+"https://newsroom.ibm.com/2026-05-05-cleveland-clinic,-riken,-and-ibm-model-a-12,635-atom-protein-the-largest-known-to-be-simulated-with-quantum-computers",IBM,2026-05-05,,,2026-12-18,なし
+https://www.apple.com/newsroom/2026/05/apple-manufacturing-academy-accelerates-ai-use-in-us-supply-chains/,Apple,2026-05-05,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-05-04-ibm-a-decade-of-quantum-on-the-cloud,IBM,2026-05-04,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260501_2/index.html,理研,2026-05-01,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20260430_2/index.html,理研,2026-04-30,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-foundry-4nm-finfet-the-best-of-both-worlds-for-performance-and-reliability/,Samsung,2026-04-30,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-04-30-ibm-and-dallara-to-advance-ai-and-quantum-powered-design-for-high-performance-vehicles,IBM,2026-04-30,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-04-29-the-mit-ibm-computing-research-lab-launches-to-shape-the-future-of-ai-and-quantum-computing,IBM,2026-04-29,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4772.html,STMicro,2026-04-28,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0427_2.html,NTTドコモビジネス,2026-04-27,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/04/23-01,富士通,2026-04-23,,,2026-12-12,なし
@@ -476,6 +575,7 @@ https://news.panasonic.com/jp/press/jn260422-2,パナソニック コネクト,2
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260422_01/,ソフトバンク,2026-04-22,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infpss202604-080,Infineon,2026-04-22,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-launches-ryzen-9-9950x3d2-dual-edition-processor/,AMD,2026-04-22,,,2026-12-18,なし
+https://news.synopsys.com/2026-04-22-Synopsys-Partners-with-TSMC-to-Power-Next-Generation-AI-Systems-with-Silicon-Proven-IP-and-Certified-EDA-Flows,Synopsys,2026-04-22,,,2026-12-18,なし
 https://www.rohm.co.jp/news-detail?news-title=2026-04-21_news_sic-mosfet&defaultGroupId=false,ローム,2026-04-21,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260421-1.html,キオクシア,2026-04-21,,,2026-12-12,なし
 https://www.tok.co.jp/news/2026/260421,東京応化,2026-04-21,,,2026-12-13,なし
@@ -487,6 +587,8 @@ https://www.softbank.jp/corp/news/press/sbkk/2026/20260416_02/,ソフトバン�
 https://www.ntt.com/about-us/press-releases/news/article/2026/0416.html,NTTドコモビジネス,2026-04-16,,,2026-12-12,なし
 https://www.nims.go.jp/press/2026/04/202604160.html,NIMS,2026-04-16,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20260416_3/index.html,理研,2026-04-16,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-04-16-how-ibm-quantum-is-enabling-healthcare-and-biology-research,IBM,2026-04-16,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-04-16-ibm-and-the-university-of-illinois-urbana-champaign-expand-discovery-accelerator-institute-to-advance-ai-and-quantum-computing,IBM,2026-04-16,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-launches-ising-the-worlds-first-open-ai-models-to-accelerate-the-path-to-useful-quantum-computers,NVIDIA,2026-04-14,,,2026-12-18,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-opens-analysis-center-and-rapidus-chiplet-solutions/,Rapidus,2026-04-11,2027,dus、解析センターとRCSを開所～開発環境をさらに充実し、2027年の最先端半導体量産へ着実につなげる～ | Rapidus株式会社,2026-12-12,あり
 https://www.rapidus.inc/news_topics/news-info/nedo-approves-rapidus-fy2026-plan-and-budget-for-2nm-semiconductor-projects/,Rapidus,2026-04-11,2027,"xD, 3Dパッケージ製造技術開発をさらに進め、2027年を目標としている量産開始に着実につなげていきたいと思います。",2026-12-12,あり
@@ -499,16 +601,19 @@ https://www.terumo.co.jp/newsrelease/detail/20260402/11256,テルモ,2026-04-02,
 https://www.lasertec.co.jp/news/2026/20260401_3932.html,レーザーテック,2026-04-01,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/03/31-01,富士通,2026-03-31,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-ai-ecosystem-expands-as-marvell-joins-forces-through-nvlink-fusion,NVIDIA,2026-03-31,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-03-31-IBM-and-ETH-Zurich-join-forces-to-shape-the-future-of-algorithms-for-the-AI-and-quantum-era,IBM,2026-03-31,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260330_02/,ソフトバンク,2026-03-30,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/03/27-01,富士通,2026-03-27,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20260326_1/index.html,理研,2026-03-26,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0326.html,NTTドコモビジネス,2026-03-26,,,2026-12-18,なし
+"https://newsroom.ibm.com/2026-03-26-ibm-quantum-computer-accurately-simulates-real-magnetic-materials,-reproducing-national-laboratory-data",IBM,2026-03-26,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2026/03/25-01,富士通,2026-03-25,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260325_01/,ソフトバンク,2026-03-25,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0325_3.html,NTTドコモビジネス,2026-03-25,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0325_2.html,NTTドコモビジネス,2026-03-25,,,2026-12-12,なし
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2026/news20260324.html,ファナック,2026-03-24,2027,本投資プロジェクトは 2027年末の完成を予定しており、北米で高まるフィジカルAI、バーチャルコミッショニングやデジタルツ,2026-12-13,あり
 https://www.infineon.com/press-release/2026/infgip202603-075,Infineon,2026-03-24,,,2026-12-18,なし
+https://news.synopsys.com/2026-03-24-Synopsys-Supports-New-Arm-AGI-CPU-with-Full-Stack-Design-Solutions,Synopsys,2026-03-24,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260323_4/index.html,理研,2026-03-23,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20260323_2/index.html,理研,2026-03-23,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-unveils-first-bidirectional-650v-class-gan-switch-solar-power-inverters-ai-data-centers-and,ルネサス,2026-03-23,,,2026-12-12,なし
@@ -520,11 +625,14 @@ https://www.imec-int.com/en/press/imec-receives-worlds-most-advanced-high-na-euv
 https://newsroom.amd.com/news/samsung-and-amd-expand-strategic-collaboratio/,AMD,2026-03-18,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-and-naver-cloud-announce-strategic-collab/,AMD,2026-03-18,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-and-upstage-expand-strategic-collaboratio/,AMD,2026-03-18,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-and-amd-expand-strategic-collaboration-on-next-generation-ai-memory-solutions/,Samsung,2026-03-18,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2026/2026031701.html,ソニーセミコン,2026-03-17,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260317-2.html,キオクシア,2026-03-17,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2026/20260317-1.html,キオクシア,2026-03-17,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260317_01/,ソフトバンク,2026-03-17,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/t4766.html,STMicro,2026-03-17,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-unveils-hbm4e-showcasing-comprehensive-ai-solutions-nvidia-partnership-and-vision-at-nvidia-gtc-2026/,Samsung,2026-03-17,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-develops-active-optical-cable-technology-with-microsoft-research-to-deliver-significant-improvements-in-data-center-efficiency,MediaTek,2026-03-17,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260316_2/index.html,理研,2026-03-16,,,2026-12-12,なし
 https://www.riken.jp/press/2026/20260316_1/index.html,理研,2026-03-16,,,2026-12-12,なし
 https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx,マイクロン,2026-03-16,,,2026-12-12,なし
@@ -542,17 +650,26 @@ https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-ag
 https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform,NVIDIA,2026-03-16,,,2026-12-18,なし
 https://www.infineon.com/press-release/2026/infxx202603-073,Infineon,2026-03-16,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-and-celestica-announce-collaboration-to-a/,AMD,2026-03-16,,,2026-12-18,なし
+https://news.skhynix.com/en/skhynix-at-gtc2026/,SK hynix,2026-03-16,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/video-the-hbm4-infographic-key-specs-and-performance-leap/,Samsung,2026-03-13,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260312_1/index.html,理研,2026-03-12,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/13425,富士フイルム,2026-03-12,2027,ルム富山化学は、国内で初めてとなるADCの一貫製造サービスを2027年から提供する予定であり、将来的にADC製造受託のグローバル展開における中核拠点としての役割,2026-12-13,あり
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260312_02/,ソフトバンク,2026-03-12,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-03-12-ibm-releases-a-new-blueprint-for-quantum-centric-supercomputing,IBM,2026-03-12,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/64036,Broadcom,2026-03-12,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/optical-scale-up-consortium-established-to-create-an-open-specification-for-ai-infrastructure,Broadcom,2026-03-12,,,2026-12-18,なし
 https://opg.optica.org/ol/fulltext.cfm?uri=ol-51-6-1606,ミライズ,2026-03-11,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/03/10-01,富士通,2026-03-10,,,2026-12-12,なし
 https://www.infineon.com/press-release/2026/infxx202603-066,Infineon,2026-03-10,,,2026-12-18,なし
+https://news.synopsys.com/2026-03-10-Synopsys-Launches-Electronics-Digital-Twin-Platform-to-Accelerate-Physical-AI-System-Development,Synopsys,2026-03-10,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-launches-sokatoa-to-enhance-gpu-performance-analysis-on-android/,Samsung,2026-03-10,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-adds-new-genio-platforms-to-bring-ai-processing-to-robotics-drones-and-industrial-iot,MediaTek,2026-03-10,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260309_1/index.html,理研,2026-03-09,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/t4761.html,STMicro,2026-03-09,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20260306,Preferred Networks,2026-03-06,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260305_1/index.html,理研,2026-03-05,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4754.html,STMicro,2026-03-05,,,2026-12-18,なし
+https://newsroom.ibm.com/2026-03-05-ibm-and-university-researchers-create-a-never-before-seen-molecule-and-prove-its-exotic-nature-with-quantum-computing,IBM,2026-03-05,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-expands-auto-mcu-portfolio-28nm-rh850u2c-vehicle-control-and-automotive-safety-applications,ルネサス,2026-03-04,,,2026-12-12,なし
 https://www.advantest.com/ja/news/2026/20260304.html,アドバンテスト,2026-03-04,,,2026-12-12,なし
 https://www.infineon.com/press-release/2026/infxx202603-062,Infineon,2026-03-04,2029,o have a science-based target by 2029.,2026-12-18,あり
@@ -567,6 +684,7 @@ https://nvidianews.nvidia.com/news/nvidia-announces-strategic-partnership-with-l
 https://nvidianews.nvidia.com/news/nvidia-and-coherent-announce-strategic-partnership-to-develop-optics-technology-to-scale-next-generation-data-center-architecture,NVIDIA,2026-03-02,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0302_2.html,NTTドコモビジネス,2026-03-02,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-gives-consumers-and-businesses-more-ai-pc-opti/,AMD,2026-03-02,,,2026-12-18,なし
+https://news.synopsys.com/2026-03-02-Innatera-Selects-Synopsys-Simulation-to-Scale-Brain-Inspired-Processors-for-Edge-Devices,Synopsys,2026-03-02,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-and-global-telecom-leaders-commit-to-build-6g-on-open-and-secure-ai-native-platforms,NVIDIA,2026-02-28,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260227_01/,ソフトバンク,2026-02-27,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/13377,富士フイルム,2026-02-27,,,2026-12-12,なし
@@ -574,6 +692,7 @@ https://www.rapidus.inc/news_topics/news-info/rapidus-secures-267-6-billion-yen-
 https://www.rapidus.inc/news_topics/news-info/rapidus-secures-267-6-billion-yen-in-funding-from-japan-government-and-private-sector-companies-jp/,Rapidus,2026-02-27,2027,n of 2nm logic semiconductors by 2027 | Rapidus株式会社,2026-12-12,あり
 https://newsroom.st.com/media-center/press-item.html/n4755.html,STMicro,2026-02-27,,,2026-12-18,なし
 https://www.riken.jp/press/2026/20260226_1/index.html,理研,2026-02-26,,,2026-12-12,なし
+https://www.broadcom.com/company/news/product-releases/63946,Broadcom,2026-02-26,,,2026-12-18,なし
 https://www.yaskawa.co.jp/newsrelease/news/1531709,安川電機,2026-02-25,,,2026-12-13,なし
 https://sumitomoelectric.com/jp/press/2026/02/prs018,住友電気工業,2026-02-25,,,2026-12-18,読めない（HTTPError）
 https://www.imec-int.com/en/press/imec-unlocks-lever-euv-dose-reduction-oxygen-injection-during-metal-oxide-resist-post,imec,2026-02-25,,,2026-12-18,なし
@@ -588,6 +707,7 @@ https://www.riken.jp/press/2026/20260220_1/index.html,理研,2026-02-20,,,2026-1
 https://www.advantest.com/ja/news/2026/20260219.html,アドバンテスト,2026-02-19,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0219.html,NTTドコモビジネス,2026-02-19,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/13368,富士フイルム,2026-02-19,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63941,Broadcom,2026-02-19,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-develops-3nm-tcam-technology-combining-high-memory-density-and-low-power-suitable-automotive,ルネサス,2026-02-18,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-develops-soc-technologies-automotive-multi-domain-ecus-essential-sdv-era,ルネサス,2026-02-18,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/globalfoundries-and-renesas-expand-partnership-accelerate-us-semiconductor-manufacturing,ルネサス,2026-02-17,,,2026-12-12,なし
@@ -602,6 +722,7 @@ https://newsroom.amd.com/news/amd-and-tcs-to-bring-state-of-the-art-helios-rac/,
 https://www.rohm.co.jp/news-detail?news-title=2026-02-12_news_sic-power-module&defaultGroupId=false,ローム,2026-02-12,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0212.html,NTTドコモビジネス,2026-02-12,,,2026-12-12,なし
 https://menlo.ai/blog/noise-is-all-you-need,Menlo,2026-02-12,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing/,Samsung,2026-02-12,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2026/02/prs015,住友電気工業,2026-02-10,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4749.html,STMicro,2026-02-10,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/c3385.html,STMicro,2026-02-09,,,2026-12-18,なし
@@ -630,9 +751,11 @@ https://www.terumo.co.jp/newsrelease/detail/20260122/11106,テルモ,2026-01-22,
 https://www.softbank.jp/corp/news/press/sbkk/2026/20260121_01/,ソフトバンク,2026-01-21,,,2026-12-12,なし
 https://www.nims.go.jp/press/2026/01/202601210.html,NIMS,2026-01-21,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0116.html,NTTドコモビジネス,2026-01-16,2027,活用は、将来の商用自動運転サービスに不可欠な技術要素であり、2027年度までに想定される全国展開フェーズに向けた重要な検証ステップと位置づけています。,2026-12-12,あり
+https://www.aseglobal.com/press-room/usi-subsidiary-acquires-eugenlight-technologies,ASE,2026-01-16,,,2026-12-18,なし
 https://ieeexplore.ieee.org/abstract/document/11353233,ミライズ,2026-01-14,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2026/01/14-01,富士通,2026-01-14,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2026/0114.html,NTTドコモビジネス,2026-01-14,2027,実現するための不可欠な技術要素であり、NTTドコモビジネスは2027年度までに全国規模での展開を見据えています。,2026-12-12,あり
+https://news.synopsys.com/2026-01-14-Synopsys-Enters-Definitive-Agreement-with-GlobalFoundries-For-Sale-of-Processor-IP-Solutions-Business,Synopsys,2026-01-14,,,2026-12-18,なし
 https://www.tel.co.jp/news/event/2026/20260113_001.html,東京エレクトロン,2026-01-13,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-and-lilly-announce-co-innovation-lab-to-reinvent-drug-discovery-in-the-age-of-ai,NVIDIA,2026-01-12,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-bionemo-platform-adopted-by-life-sciences-leaders-to-accelerate-ai-driven-drug-discovery,NVIDIA,2026-01-12,,,2026-12-18,なし
@@ -641,29 +764,37 @@ https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer,NVIDIA,2026-0
 https://nvidianews.nvidia.com/news/nvidia-releases-new-physical-ai-models-as-global-partners-unveil-next-generation-robots,NVIDIA,2026-01-05,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-introduces-ryzen-ai-embedded-processor-portfol/,AMD,2026-01-05,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-expands-ai-leadership-across-client-graphics/,AMD,2026-01-05,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-showcases-next-generation-ai-memory-innovations-at-ces-2026/,SK hynix,2026-01-05,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2025/12/prs164,住友電気工業,2025-12-26,,,2026-12-18,読めない（HTTPError）
+https://www.mediatek.com/press-room/mediatek-and-denso-collaborate-on-automotive-socs-for-advanced-driver-assistance-systems,MediaTek,2025-12-26,,,2026-12-18,なし
 https://www.rsj.or.jp/pub/jrsj/advpub/251225-07.html,ミライズ,2025-12-25,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251225_01/,ソフトバンク,2025-12-25,,,2026-12-12,なし
 https://www.nims.go.jp/press/2025/12/202512240.html,NIMS,2025-12-24,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2025/12/24-02,富士通,2025-12-24,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251223_01/,ソフトバンク,2025-12-23,,,2026-12-18,なし
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1943,鴻海,2025-12-23,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20251218-1.html,キオクシア,2025-12-18,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2025/12/18-01,富士通,2025-12-18,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251218_01/,ソフトバンク,2025-12-18,,,2026-12-18,なし
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1941,鴻海,2025-12-18,,,2026-12-18,なし
 https://www.nature.com/articles/s41467-025-67282-7,ミライズ,2025-12-17,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2025/12/17-01,富士通,2025-12-17,,,2026-12-12,なし
 https://news.panasonic.com/jp/press/jn251217-1,パナソニック コネクト,2025-12-17,2026,【ポイント解説】2026年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
+https://news.skhynix.com/en/sk-hynix-first-to-complete-intel-data-center-certificationfor-32gb-die-based-256gb-server-ddr5-rdimm/,SK hynix,2025-12-17,,,2026-12-18,なし
+https://www.aseglobal.com/press-room/expansion-plan-for-second-plant-in-vietnam,ASE,2025-12-17,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-fast-tracks-sdv-innovation-r-car-gen-5-soc-based-end-end-multi-domain-solution-platform,ルネサス,2025-12-16,,,2026-12-12,なし
 https://www.advantest.com/ja/news/2025/20251216.html,アドバンテスト,2025-12-16,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251216_01/,ソフトバンク,2025-12-16,2028,また、2028年度には、2台の自動運転車両が連なって走行する隊列走行技術を用いた路線バスの実用化を目指しま,2026-12-12,あり
 https://www.resonac.com/jp/news/2025/12/16/3677.html,レゾナック,2025-12-16,,,2026-12-18,なし
 https://www.imec-int.com/en/press/strategic-alignment-between-imec-and-japans-asra-aims-harmonize-standardization-automotive,imec,2025-12-16,,,2026-12-18,なし
 https://www.infineon.com/press-release/2025/infxx202512-037,Infineon,2025-12-16,,,2026-12-18,なし
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1937,鴻海,2025-12-16,,,2026-12-18,なし
 https://www.tel.co.jp/news/product/2025/20251215_002.html,東京エレクトロン,2025-12-15,,,2026-12-12,なし
 https://www.tel.co.jp/news/product/2025/20251215_001.html,東京エレクトロン,2025-12-15,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/about/news/2025/20251212-1.html,キオクシア,2025-12-12,,,2026-12-12,なし
 https://www.advantest.com/ja/news/2025/20251211.html,アドバンテスト,2025-12-11,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-successfully-integrates-colloidal-quantum-dot-photodiodes-qdpds-metasurfaces-developed,imec,2025-12-11,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-rivian-autonomy-platform,Arm,2025-12-11,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-releases-its-first-wi-fi-6-and-wi-fibluetooth-le-combo-mcus-iot-and-connected-home,ルネサス,2025-12-10,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251209_03/,ソフトバンク,2025-12-09,,,2026-12-12,なし
 https://www.rohm.co.jp/news-detail?news-title=2025-12-09_news_mosfet&defaultGroupId=false,ローム,2025-12-09,2026,3mm）パッケージ品の量産を2026年2月頃に開始する予定です。,2026-12-12,あり
@@ -707,35 +838,46 @@ https://www.resonac.com/jp/news/2025/12/01/3665.html,レゾナック,2025-12-01,
 https://global.fujitsu/ja-jp/pr/news/2025/11/27-01,富士通,2025-11-27,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/1127.html,NTTドコモビジネス,2025-11-27,2027,の高度化や事業化に不可欠な要素であり、本コンソーシアム各社は2027年までにこれらの技術を自動運転サービスに商用適用することを目指します。,2026-12-12,あり
 https://news.panasonic.com/jp/topics/206512.html,パナソニック コネクト,2025-11-27,2027,の高度化や事業化に不可欠な要素であり、本コンソーシアム各社は2027年までにこれらの技術を自動運転サービスに商用適用することを目指します。,2026-12-18,あり
+https://news.samsungsemiconductor.com/global/samsung-researchers-publish-ultra-low-power-nand-flash-innovation-in-nature/,Samsung,2025-11-27,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2025/11/26-01,富士通,2025-11-26,2027,動に取り組む企業や自治体・団体とのパートナーシップを構築し、2027年までに環境保全と経済成長を両立するビジネスの実現を目指します。,2026-12-12,あり
 https://www.resonac.com/jp/news/2025/11/26/3664.html,レゾナック,2025-11-26,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/13134,富士フイルム,2025-11-25,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251125_02/,ソフトバンク,2025-11-25,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4737.html,STMicro,2025-11-24,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/f0013.html,STMicro,2025-11-21,,,2026-12-18,なし
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1910,鴻海,2025-11-21,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/c3372.html,STMicro,2025-11-20,,,2026-12-18,なし
 https://www.nims.go.jp/press/2025/11/202511200.html,NIMS,2025-11-20,,,2026-12-18,なし
+https://news.synopsys.com/2025-11-20-Synopsys-Convenes-Industry-Leaders-to-Discuss-Future-of-Automotive-Engineering-for-Software-Defined-Vehicles,Synopsys,2025-11-20,,,2026-12-18,なし
+"https://newsroom.ibm.com/2025-11-20-ibm-and-cisco-announce-plans-to-build-a-network-of-large-scale,-fault-tolerant-quantum-computers",IBM,2025-11-20,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251119_01/,ソフトバンク,2025-11-19,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-cisco-and-humain-to-form-joint-venture/,AMD,2025-11-19,2026," expected to begin operations in 2026, with a phase 1 deployment of 100 MW plann",2026-12-18,あり
+https://www.broadcom.com/company/news/product-releases/63686,Broadcom,2025-11-19,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/n4735.html,STMicro,2025-11-18,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4734.html,STMicro,2025-11-18,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4733.html,STMicro,2025-11-18,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-and-eviden-to-power-europe-s-new-exascale-supe/,AMD,2025-11-18,,,2026-12-18,なし
+https://news.synopsys.com/2025-11-18-Synopsys-Demonstrates-Framework-for-Optimizing-Manufacturing-Processes-with-Digital-Twins-at-Microsoft-Ignite,Synopsys,2025-11-18,,,2026-12-18,なし
+https://azure.microsoft.com/en-us/blog/announcing-azure-copilot-agents-and-ai-infrastructure-innovations/,Microsoft,2025-11-18,,,2026-12-18,読めない（HTTPError）
 https://www.imec-int.com/en/press/imec-unveils-imeckelis-breakthrough-tool-ai-datacenter-design-and-optimization,imec,2025-11-17,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-and-riken-advance-japans-scientific-frontiers-with-new-supercomputers-for-ai-and-quantum-computing,NVIDIA,2025-11-17,2030,kuNEXT is aimed for operation by 2030.,2026-12-18,あり
 https://nvidianews.nvidia.com/news/scientific-supercomputing-centers-nvqlink-grace-blackwell-quantum-processors,NVIDIA,2025-11-17,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-neoverse-nvidia-nvlink,Arm,2025-11-17,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251112_01/,ソフトバンク,2025-11-12,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/1112.html,NTTドコモビジネス,2025-11-12,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-industry-first-gen6-ddr5-registered-clock-driver-sets-performance-benchmark-delivering-9600,ルネサス,2025-11-12,2027,量産開始は2027年上半期を予定しています。,2026-12-12,あり
 https://www.infineon.com/press-release/2025/infxx202511-022,Infineon,2025-11-12,,,2026-12-18,なし
+"https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",IBM,2025-11-12,,,2026-12-18,なし
 https://www.rohm.co.jp/news-detail?news-title=2025-11-11_news_resistor&defaultGroupId=false,ローム,2025-11-11,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2025/11/prs153,住友電気工業,2025-11-11,,,2026-12-18,読めない（HTTPError）
 https://www.sony-semicon.com/en/news/2025/2025110701.html,ソニーセミコン,2025-11-07,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4730.html,STMicro,2025-11-06,,,2026-12-18,なし
 https://www.infineon.com/press-release/2025/infxx202511-020,Infineon,2025-11-06,,,2026-12-18,なし
+https://newsroom.ibm.com/2025-11-06-ibm-advances-to-next-phase-of-darpa-quantum-benchmarking-initiative,IBM,2025-11-06,,,2026-12-18,なし
 https://www.rohm.co.jp/news-detail?news-title=2025-11-05_news_motor&defaultGroupId=false,ローム,2025-11-05,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251105_01/,ソフトバンク,2025-11-05,,,2026-12-12,なし
 https://www.jsr.co.jp/news/2025/20251104.html,JSR,2025-11-04,,,2026-12-13,なし
+https://www.mediatek.com/press-room/esa-mediatek-eutelsat-airbus-sharp-itri-and-rs-announce-worlds-first-rel-19-5g-advanced-nr-ntn-connection-over-oneweb-leo-satellites,MediaTek,2025-11-03,,,2026-12-18,なし
 https://www.lasertec.co.jp/news/2025/20251031_3913.html,レーザーテック,2025-10-31,,,2026-12-13,なし
 https://www.advantest.com/ja/news/2025/20251030.html,アドバンテスト,2025-10-30,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20251030_1/index.html,理研,2025-10-30,,,2026-12-12,なし
@@ -759,39 +901,55 @@ https://nvidianews.nvidia.com/news/nvidia-nokia-ai-telecommunications,NVIDIA,202
 https://www.nims.go.jp/press/2025/10/202510270.html,NIMS,2025-10-27,,,2026-12-12,なし
 https://newsroom.amd.com/news/amd-powers-u-s-sovereign-ai-factory-supercomputer/,AMD,2025-10-27,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-completes-divestiture-of-zt-systems-data-cente/,AMD,2025-10-27,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-presents-next-generation-nand-storage-product-strategy-at-ocp-2025/,SK hynix,2025-10-26,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20251024_4/index.html,理研,2025-10-24,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2025/10/24-01,富士通,2025-10-24,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20251024,Preferred Networks,2025-10-24,,,2026-12-18,なし
 https://www.rohm.co.jp/news-detail?news-title=2025-10-23_news_mosfet&defaultGroupId=false,ローム,2025-10-23,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-adds-two-new-mcu-groups-blazing-fast-ra8-series-1ghz-performance-and-embedded-mram,ルネサス,2025-10-22,,,2026-12-12,なし
+https://newsroom.arm.com/news/executorch-1-0-ga-release-edge-ai,Arm,2025-10-22,,,2026-12-18,なし
 https://www.olympus.co.jp/news/2025/nr02918.html,オリンパス,2025-10-21,,,2026-12-13,なし
 https://sumitomoelectric.com/jp/press/2025/10/prs139,住友電気工業,2025-10-21,,,2026-12-18,読めない（HTTPError）
+https://www.aseglobal.com/press-room/ase-and-analog-devices-announce-strategic-collaboration,ASE,2025-10-21,,,2026-12-18,なし
 https://news.panasonic.com/jp/press/jn251020-2,パナソニック コネクト,2025-10-20,2026,【ポイント解説】2026年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
 https://news.panasonic.com/jp/press/jn251020-1,パナソニック コネクト,2025-10-20,2026,正式サービスは2026年度の提供開始を予定しています。,2026-12-18,あり
 https://newsroom.st.com/media-center/press-item.html/p4728.html,STMicro,2025-10-20,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-flexible-access-armv9-edge-ai-platform,Arm,2025-10-20,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20251017_1/index.html,理研,2025-10-17,,,2026-12-12,なし
 https://www.nims.go.jp/press/2025/10/202510140.html,NIMS,2025-10-14,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251014_01/,ソフトバンク,2025-10-14,2026,し、大規模実験により革新的な成果が期待できるものについては、2026年度の早い時期に大規模実験が実施できるよう支援していく予定です。,2026-12-12,あり
 https://www.rohm.co.jp/news-detail?news-title=2025-10-14_news_white-paper&defaultGroupId=false,ローム,2025-10-14,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-showcases-helios-rack-scale-platform-built-o/,AMD,2025-10-14,,,2026-12-18,なし
+https://newsroom.ibm.com/2025-10-14-the-basque-government-and-ibm-inaugurate-europes-first-ibm-quantum-system-two-in-donostia-san-sebastian,IBM,2025-10-14,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63641,Broadcom,2025-10-14,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-sets-the-standard-for-open-converged-ai-data-centers,Arm,2025-10-14,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-powers-800-volt-direct-current-ai-data-center-architecture-next-generation-power,ルネサス,2025-10-13,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/t4727.html,STMicro,2025-10-13,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-spectrum-x-ethernet-switches-speed-up-networks-for-meta-and-oracle,NVIDIA,2025-10-13,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63631,Broadcom,2025-10-13,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20251010-1.html,キオクシア,2025-10-10,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20251009_1/index.html,理研,2025-10-09,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/1009.html,NTTドコモビジネス,2025-10-09,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/1008.html,NTTドコモビジネス,2025-10-08,,,2026-12-12,なし
+https://news.synopsys.com/2025-10-08-Sumitomo-Riko-Leverages-Ansys-AI-Technology-to-Accelerate-Simulation-Over-10x-for-Automotive-Component-Design-and-Manufacturing,Synopsys,2025-10-08,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63626,Broadcom,2025-10-08,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63621,Broadcom,2025-10-08,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2025/10/07/3633.html,レゾナック,2025-10-07,2030,へ設備更新を行い、2030年第1四半期の運転開始を目指します。,2026-12-18,あり
+https://newsroom.ibm.com/2025-10-07-ibm-introduces-the-spyre-accelerator-for-commercial-availability,IBM,2025-10-07,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251006_01/,ソフトバンク,2025-10-06,,,2026-12-12,なし
 https://www.olympus.co.jp/news/2025/nr02911.html,オリンパス,2025-10-06,,,2026-12-13,なし
 https://www.resonac.com/jp/news/2025/10/06/3631.html,レゾナック,2025-10-06,2030,2030年4月からの設備稼働開始を計画しています。,2026-12-18,あり
 https://www.imec-int.com/en/press/imec-launches-300mm-gan-program-to-develop-power-devices,imec,2025-10-06,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-and-openai-announce-strategic-partnership-to-d/,AMD,2025-10-06,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2025/10/03/3630.html,レゾナック,2025-10-03,,,2026-12-18,なし
+https://www.aseglobal.com/press-room/k18b-groundbreaking-ceremony,ASE,2025-10-03,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2025/2025100201.html,ソニーセミコン,2025-10-02,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20251002_02/,ソフトバンク,2025-10-02,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/1001.html,NTTドコモビジネス,2025-10-01,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2025/10/01/3628.html,レゾナック,2025-10-01,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-and-sk-join-openais-stargate-initiative-to-advance-global-ai-infrastructure/,Samsung,2025-10-01,,,2026-12-18,なし
+https://newsroom.ibm.com/2025-10-01-ibm-and-amd-collaborate-with-zyphra-on-next-generation-ai-infrastructure,IBM,2025-10-01,2026,tember with planned expansion in 2026.,2026-12-18,あり
+https://www.broadcom.com/company/news/product-releases/63616,Broadcom,2025-10-01,,,2026-12-18,なし
 https://newsroom.amd.com/news/ibm-and-amd-collaborate-with-zyphra-on-next-generation/,AMD,2025-09-30,2026,tember with planned expansion in 2026.,2026-12-18,あり
 https://global.fujitsu/ja-jp/pr/news/2025/09/29-01,富士通,2025-09-29,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250929_01/,ソフトバンク,2025-09-29,,,2026-12-12,なし
@@ -804,6 +962,7 @@ https://www.renesas.com/ja/about/newsroom/renesas-delivers-new-motor-control-mcu
 https://global.fujitsu/ja-jp/pr/news/2025/09/25-02,富士通,2025-09-25,2026,"究開発法人理化学研究所（注4）との共同研究の成果を活用して、2026年度の稼働開始に向けて1,000量子ビットの超伝導量子コンピュータの開発を行っています。",2026-12-12,あり
 https://www.terumo.co.jp/newsrelease/detail/20250925/10931,テルモ,2025-09-25,,,2026-12-18,読めない（HTTPError）
 https://www.imec-int.com/en/press/imec-technology-lights-path-utility-scale-diraqs-quantum-chips,imec,2025-09-24,,,2026-12-18,なし
+https://newsroom.ibm.com/2025-09-24-screen-and-ibm-sign-agreement-for-next-generation-euv-lithography-cleaning-process-development,IBM,2025-09-24,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/t4720.html,STMicro,2025-09-23,2028,"From now until 2028, STARLight aims to develop application-",2026-12-18,あり
 https://newsroom.st.com/media-center/press-item.html/f0012.html,STMicro,2025-09-23,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-and-cohere-expand-global-ai-collaboration-to-p/,AMD,2025-09-23,,,2026-12-18,なし
@@ -818,6 +977,8 @@ https://www.riken.jp/press/2025/20250916_2/index.html,理研,2025-09-16,,,2026-1
 https://www.jsr.co.jp/news/2025/20250916.html,JSR,2025-09-16,,,2026-12-13,なし
 https://www.resonac.com/jp/news/2025/09/16/3614.html,レゾナック,2025-09-16,2026,なお、稼働開始は2026年を予定しています。,2026-12-18,あり
 https://nvidianews.nvidia.com/news/nvidia-and-united-kingdom-build-nations-ai-infrastructure-and-ecosystem-to-fuel-innovation-economic-growth-and-jobs,NVIDIA,2025-09-16,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/the-unseen-engine-how-modern-processors-handle-trillions-of-operations-every-second/,Samsung,2025-09-16,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-develops-chip-utilizing-tsmcs-2nm-process-achieving-milestones-in-performance-andpower-efficiency,MediaTek,2025-09-16,,,2026-12-18,なし
 https://www.ssdm.jp/2025/invitedspeakers.html#fbbbc17985,SSDM,2025-09-15,,,2026-12-13,なし
 https://www.ssdm.jp/2025/invitedspeakers.html#0bdbdd0234,SSDM,2025-09-15,,,2026-12-13,なし
 https://www.ssdm.jp/2025/invitedspeakers.html#fc802373a7,SSDM,2025-09-15,,,2026-12-13,なし
@@ -853,17 +1014,24 @@ https://www.ssdm.jp/2025/plenarysession.html#2c19ee3734,SSDM,2025-09-15,,,2026-1
 https://www.ssdm.jp/2025/invitedspeakers.html#421caa6661,SSDM,2025-09-15,,,2026-12-18,なし
 https://www.ssdm.jp/2025/invitedspeakers.html#118e3ef6fe,SSDM,2025-09-15,,,2026-12-18,なし
 https://www.ssdm.jp/2025/invitedspeakers.html#e03d7f8870,SSDM,2025-09-15,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-completes-worlds-first-hbm4-development-and-readies-mass-production/,SK hynix,2025-09-12,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2025/09/prs118,住友電気工業,2025-09-11,,,2026-12-18,読めない（HTTPError）
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250910_02/,ソフトバンク,2025-09-10,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-begins-supplying-mobile-nand-solution-zufs-4-1/,SK hynix,2025-09-10,,,2026-12-18,なし
 https://www.advantest.com/ja/news/2025/20250909.html,アドバンテスト,2025-09-09,2027,ューティング技術の進展により曲線パターンの適用が可能になり、2027年頃からはHighNA,2026-12-12,あり
 https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference,NVIDIA,2025-09-09,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250908_01/,ソフトバンク,2025-09-08,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/n4718.html,STMicro,2025-09-08,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/the-invisible-highways-tracing-the-journey-inside-a-semiconductor-fab/,Samsung,2025-09-04,,,2026-12-18,なし
 https://www.tok.co.jp/news/2025/250903,東京応化,2025-09-03,,,2026-12-13,なし
 https://www.resonac.com/jp/news/2025/09/03/3596.html,レゾナック,2025-09-03,2026,nter）』」を開設し、APLIC内に本試作ラインを構築し、2026年に稼働を開始する予定です。,2026-12-18,あり
+https://news.synopsys.com/2025-09-03-Synopsys-Announces-Expanding-AI-Capabilities-for-its-Leading-EDA-Solutions,Synopsys,2025-09-03,,,2026-12-18,なし
 https://investor.asml.com/news-releases/news-release-details/asml-semicon-india-2025,ASML,2025-09-02,,,2026-12-18,読めない（HTTPError）
+https://news.skhynix.com/en/sk-hynix-introduces-industrys-first-commercial-high-na-euv/,SK hynix,2025-09-02,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250828_1/index.html,理研,2025-08-28,,,2026-12-12,なし
+https://news.synopsys.com/2025-08-28-Synopsys-Embraces-NVIDIA-RTX-PRO-Servers-to-Accelerate-Compute-Heavy-Simulation-Workloads,Synopsys,2025-08-28,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-ultra-low-power-rl78l23-mcus-next-generation-smart-home-appliances,ルネサス,2025-08-27,,,2026-12-12,なし
+https://news.skhynix.com/en/sk-hynix-starts-supplying-mobile-dram-with-highly-efficient-heat-dissipation/,SK hynix,2025-08-27,,,2026-12-18,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-announces-strategic-collaboration-with-keysight/,Rapidus,2025-08-26,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/https-www-rapidus-inc-news_topics-news-info-rapidus-announces-strategic-collaboration-with-keysightto-improve-yield-and-achieve-high-precision-pdk-for-2nm-gaa-semiconductors/,Rapidus,2025-08-26,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/industry-leaders-transform-enterprise-data-centers-for-the-ai-era-with-nvidia-rtx-pro-servers,NVIDIA,2025-08-26,,,2026-12-18,なし
@@ -871,21 +1039,26 @@ https://www.sony-semicon.com/en/news/2025/2025082501.html,ソニーセミコン,
 https://global.fujitsu/ja-jp/pr/news/2025/08/25-01,富士通,2025-08-25,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0825.html,NTTドコモビジネス,2025-08-25,2027,～業界初、3次元位置情報でロボット自律移動を可能にし、2027年実用化めざす～,2026-12-12,あり
 https://nvidianews.nvidia.com/news/nvidia-blackwell-powered-jetson-thor-now-available-accelerating-the-age-of-general-robotics,NVIDIA,2025-08-25,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-electronics-presents-vision-for-ai-memory-and-storage-at-fms-2025/,Samsung,2025-08-25,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-begins-mass-production-of-321-layer-qlc-nand-flash/,SK hynix,2025-08-24,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-introduces-spectrum-xgs-ethernet-to-connect-distributed-data-centers-into-giga-scale-ai-super-factories,NVIDIA,2025-08-22,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/new-renesas-ultra-low-power-mcu-advanced-security-and-targeted-peripheral-set-ideal-metering-and,ルネサス,2025-08-21,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2025/08/prs113,住友電気工業,2025-08-21,,,2026-12-18,読めない（HTTPError）
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250821_02/,ソフトバンク,2025-08-21,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/a-scale-beyond-imagination-inside-samsungs-massive-semiconductor-fabs/,Samsung,2025-08-21,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2025/20250820-1.html,キオクシア,2025-08-20,,,2026-12-12,なし
 https://ieeexplore.ieee.org/document/11111637,ミライズ,2025-08-19,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20250819_1/index.html,理研,2025-08-19,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/12665,富士フイルム,2025-08-19,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-blackwell-architecture-comes-to-geforce-now,NVIDIA,2025-08-18,,,2026-12-18,なし
+https://news.synopsys.com/2025-08-12-Ansys-Announces-Agreement-to-Offer-Access-to-NVIDIA-Omniverse-Technology-from-within-Simulation-Solutions,Synopsys,2025-08-12,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-opens-portals-to-world-of-robotics-with-new-omniverse-libraries-cosmos-physical-ai-models-and-ai-computing-infrastructure,NVIDIA,2025-08-11,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-rtx-pro-servers-with-blackwell-coming-to-worlds-most-popular-enterprise-systems,NVIDIA,2025-08-11,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250806_1/index.html,理研,2025-08-06,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20250806-1.html,キオクシア,2025-08-06,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2025/08/06/3575.html,レゾナック,2025-08-06,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2025/08/prs101,住友電気工業,2025-08-05,,,2026-12-18,読めない（HTTPError）
+https://www.broadcom.com/company/news/product-releases/63361,Broadcom,2025-08-04,,,2026-12-18,なし
 https://global.fujitsu/ja-jp/pr/news/2025/08/01-01,富士通,2025-08-01,2026,"6）となる256量子ビットの超伝導量子コンピュータを開発し、2026年度には1,000量子ビットの開発を目指しています。",2026-12-12,あり
 https://www.kioxia.com/ja-jp/business/news/2025/20250731-1.html,キオクシア,2025-07-31,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250731_01/,ソフトバンク,2025-07-31,,,2026-12-12,なし
@@ -905,6 +1078,8 @@ https://global.fujitsu/ja-jp/pr/news/2025/07/16-01,富士通,2025-07-16,,,2026-1
 https://www.resonac.com/jp/news/2025/07/16/3551.html,レゾナック,2025-07-16,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/12568,富士フイルム,2025-07-15,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2025/07/prs093,住友電気工業,2025-07-15,,,2026-12-18,読めない（HTTPError）
+https://www.broadcom.com/company/news/product-releases/63341,Broadcom,2025-07-15,,,2026-12-18,なし
+https://www.apple.com/newsroom/2025/07/apple-expands-us-supply-chain-with-500-million-usd-commitment/,Apple,2025-07-15,,,2026-12-18,なし
 https://www.olympus.co.jp/news/2025/nr02866.html,オリンパス,2025-07-14,,,2026-12-13,なし
 https://www.riken.jp/press/2025/20250711_2/index.html,理研,2025-07-11,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2025/07/prs094,住友電気工業,2025-07-10,,,2026-12-18,読めない（HTTPError）
@@ -931,6 +1106,7 @@ https://www.resonac.com/jp/news/2025/06/27/3537.html,レゾナック,2025-06-27,
 https://www.ntt.com/about-us/press-releases/news/article/2025/0625.html,NTTドコモビジネス,2025-06-25,,,2026-12-12,なし
 https://global.fujitsu/ja-jp/pr/news/2025/06/24-01,富士通,2025-06-24,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-announces-collaboration-with-siemens-for-2nm-semiconductor-design/,Rapidus,2025-06-23,,,2026-12-12,なし
+https://newsroom.ibm.com/2025-06-23-ibm-and-riken-unveil-first-ibm-quantum-system-two-outside-of-the-u-s,IBM,2025-06-23,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20250620-1.html,キオクシア,2025-06-20,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20250619_6/index.html,理研,2025-06-19,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20250619_1/index.html,理研,2025-06-19,,,2026-12-12,なし
@@ -941,16 +1117,20 @@ https://www.ntt.com/about-us/press-releases/news/article/2025/0617_2.html,NTTド
 https://www.terumo.co.jp/newsrelease/detail/20250617/10726,テルモ,2025-06-17,,,2026-12-18,読めない（HTTPError）
 https://www.tel.co.jp/news/topics/2025/20250616_001.html,東京エレクトロン,2025-06-16,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-and-tokyo-electron-extend-partnership-accelerate-development-beyond-2nm-nodes,imec,2025-06-16,,,2026-12-18,なし
+https://news.synopsys.com/2025-06-16-Synopsys-Accelerates-AI-and-Multi-Die-Design-Innovation-on-Advanced-Samsung-Foundry-Processes,Synopsys,2025-06-16,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-achieves-record-breaking-rf-gan-si-transistor-performance-high-efficiency-6g-power,imec,2025-06-12,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250611_2/index.html,理研,2025-06-11,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-partners-with-novo-nordisk-and-dcai-to-advance-drug-discovery,NVIDIA,2025-06-11,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/europe-ai-infrastructure,NVIDIA,2025-06-11,,,2026-12-18,なし
+https://www.imec-int.com/en/press/imec-presents-150-gsas-digital-analog-converter-dac-achieving-300-gbs-data-transmission,imec,2025-06-11,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2025/2025061001.html,ソニーセミコン,2025-06-10,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20250610_1/index.html,理研,2025-06-10,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-brings-usb-c-rev-24-support-new-ultra-low-power-ra2l2-microcontroller-group,ルネサス,2025-06-10,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250610_01/,ソフトバンク,2025-06-10,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-powers-europes-fastest-supercomputer,NVIDIA,2025-06-10,,,2026-12-18,なし
+"https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",IBM,2025-06-10,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-epyc-processors-now-power-nokia-cloud-infrastr/,AMD,2025-06-09,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-presents-future-dram-technology-roadmap-at-ieee-vlsi-2025/,SK hynix,2025-06-09,,,2026-12-18,なし
 https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#03ef8491f6,VLSI,2025-06-08,,,2026-12-13,PDFのため読まない
 https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#4946ae7a3a,VLSI,2025-06-08,,,2026-12-13,PDFのため読まない
 https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogram0611.pdf#3abd2ff406,VLSI,2025-06-08,,,2026-12-13,PDFのため読まない
@@ -965,6 +1145,8 @@ https://archive.vlsisymposium.org/25web/wp-content/uploads/VLSI2025_Advanceprogr
 https://www.ntt.com/about-us/press-releases/news/article/2025/0605.html,NTTドコモビジネス,2025-06-05,2026,ンは2025年9月1日からNTT Comが国内で販売開始し、2026年を目処に、両社でASEAN地域への展開をめざします。,2026-12-12,あり
 https://www.imec-int.com/en/press/imec-and-ghent-university-present-fully-integrated-single-chip-microwave-photonics-system,imec,2025-06-05,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2025/2025060301.html,ソニーセミコン,2025-06-03,,,2026-12-12,なし
+"https://newsroom.ibm.com/2025-06-03-ibm-and-inclusive-brains-bring-together-ai,-quantum-and-neurotechnologies-to-improve-the-understanding-of-brain-machine-interfaces",IBM,2025-06-03,,,2026-12-18,なし
+"https://newsroom.ibm.com/2025-06-02-ibm-unveils-watsonx-ai-labs-the-ultimate-accelerator-for-ai-builders,-startups-and-enterprises-in-new-york-city",IBM,2025-06-02,,,2026-12-18,なし
 https://www.jaxa.jp/press/2025/05/20250530-1_j.html,JAXA,2025-05-30,,,2026-12-13,なし
 https://www.riken.jp/press/2025/20250529_2/index.html,理研,2025-05-29,,,2026-12-12,なし
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2025/news20250528.html,ファナック,2025-05-28,,,2026-12-13,なし
@@ -973,6 +1155,7 @@ https://www.imec-int.com/en/press/imecs-300mm-rf-silicon-interposer-platform-chi
 https://sumitomoelectric.com/jp/press/2025/05/prs068,住友電気工業,2025-05-23,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2025/05/21/3509.html,レゾナック,2025-05-21,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/t4698.html,STMicro,2025-05-21,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-develops-ufs-solution-based-on-321-high-nand/,SK hynix,2025-05-21,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2025/05/20/3510.html,レゾナック,2025-05-20,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-introduces-new-radeon-graphics-cards-and-ryzen/,AMD,2025-05-20,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-extends-rza-mpu-line-rza3m-cost-sensitive-advanced-hmi-solutions,ルネサス,2025-05-19,,,2026-12-12,なし
@@ -987,6 +1170,10 @@ https://nvidianews.nvidia.com/news/foxconn-ai-factory-tsmc-taiwan-nvidia,NVIDIA,
 https://www.kioxia.com/ja-jp/business/news/2025/20250516-1.html,キオクシア,2025-05-16,,,2026-12-12,なし
 https://www.olympus.co.jp/news/2025/nr02846.html,オリンパス,2025-05-15,,,2026-12-13,なし
 https://www.jaxa.jp/press/2025/05/20250515-1_j.html,JAXA,2025-05-15,,,2026-12-13,なし
+https://newsroom.ibm.com/2025-05-15-the-university-of-tokyo-to-equip-ibm-quantum-system-one-with-most-performant-ibm-heron-processor,IBM,2025-05-15,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63126,Broadcom,2025-05-15,,,2026-12-18,なし
+https://newsroom.arm.com/news/new-arm-product-naming-architecture,Arm,2025-05-15,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-t930-enhances-fwa-cellular-broadband-applications-with-r18-5g-advanced-modem-and-ai-technologies,MediaTek,2025-05-14,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250513_2/index.html,理研,2025-05-13,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20250513_1/index.html,理研,2025-05-13,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4693.html,STMicro,2025-05-13,,,2026-12-18,なし
@@ -995,15 +1182,19 @@ https://nvidianews.nvidia.com/news/humain-and-nvidia-announce-strategic-partners
 https://www.fujifilm.com/jp/ja/news/list/12367,富士フイルム,2025-05-07,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-and-tno-launch-holst-centre-photonics-lab,imec,2025-05-07,,,2026-12-18,なし
 https://pcim.mesago.com/nuernberg/en/conference/awards.html,ミライズ,2025-05-06,,,2026-12-12,なし
+"https://newsroom.ibm.com/2025-05-02-ibm,-tata-consultancy-services-and-government-of-andhra-pradesh-unveil-plans-to-deploy-indias-largest-quantum-computer-in-the-countrys-first-quantum-valley-tech-park",IBM,2025-05-02,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250501_1/index.html,理研,2025-05-01,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/c3335.html,STMicro,2025-04-30,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0430.html,NTTドコモビジネス,2025-04-30,,,2026-12-18,なし
+https://news.synopsys.com/2025-04-29-Synopsys-and-Intel-Foundry-Propel-Angstrom-Scale-Chip-Designs-on-Intel-18A-and-Intel-18A-P-Technologies,Synopsys,2025-04-29,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250425_1/index.html,理研,2025-04-25,,,2026-12-12,なし
 https://newsroom.amd.com/news/amd-and-kddi-collaborate-on-advancing-5g/,AMD,2025-04-23,2026, commercial networks in Japan in 2026.,2026-12-18,あり
+https://news.synopsys.com/2025-04-23-Synopsys-and-TSMC-Usher-In-Angstrom-Scale-Designs-with-Certified-EDA-Flows-on-Advanced-TSMC-A16-and-N2P-Processes,Synopsys,2025-04-23,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2025/20250422-1.html,キオクシア,2025-04-22,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0422.html,NTTドコモビジネス,2025-04-22,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2025/04/prs055,住友電気工業,2025-04-22,,,2026-12-18,読めない（HTTPError）
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250422_01/,ソフトバンク,2025-04-22,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-completes-customer-validation-of-cxl-based-ddr5/,SK hynix,2025-04-22,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2025/20250418-1.html,キオクシア,2025-04-18,,,2026-12-12,なし
 https://www.jsr.co.jp/news/2025/20250417.html,JSR,2025-04-17,,,2026-12-13,なし
 https://newsroom.st.com/media-center/press-item.html/t4687.html,STMicro,2025-04-16,,,2026-12-18,なし
@@ -1016,14 +1207,17 @@ https://www.kioxia.com/ja-jp/business/news/2025/20250404-1.html,キオクシア,
 https://www.imec-int.com/en/press/imec-identifies-stable-operating-range-gan-mishemts-rf-power-amplifiers,imec,2025-04-03,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0401_2.html,NTTドコモビジネス,2025-04-01,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/nedo-fy2025-approval/,Rapidus,2025-04-01,2027,認によって、4月1日からパイロットラインの立ち上げを開始し、2027年を目標としている量産開始に着実につなげていきたいと思います。,2026-12-12,あり
+https://www.aseglobal.com/press-room/ase-demonstrates-cpo-for-ai-applications,ASE,2025-04-01,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-pioneers-photonic-code-division-multiplexing-fmcw-144ghz-distributed-radar,imec,2025-03-31,,,2026-12-18,なし
 https://www.imec-int.com/en/press/baden-wurttemberg-attracts-imec-lead-development-chiplet-based-technology-automotive,imec,2025-03-31,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/c3325.html,STMicro,2025-03-31,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/63021,Broadcom,2025-03-31,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20250328-1.html,キオクシア,2025-03-28,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/12205,富士フイルム,2025-03-27,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250326_01/,ソフトバンク,2025-03-26,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-low-power-bluetooth-low-energy-soc-automotive-applications,ルネサス,2025-03-25,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0325.html,NTTドコモビジネス,2025-03-25,,,2026-12-12,なし
+https://www.broadcom.com/company/news/product-releases/62986,Broadcom,2025-03-25,,,2026-12-18,なし
 https://pubs.aip.org/aip/adv/article/15/3/035045/3340457,ミライズ,2025-03-24,,,2026-12-12,読めない（HTTPError）
 https://www.rapidus.inc/news_topics/news-info/rapidus-announces-strategic-partnership/,Rapidus,2025-03-24,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-announces-strategic-partnership-with-quest-global-to-enable-advanced-2nm-solutions-for-the-ai-chip-era/,Rapidus,2025-03-24,,,2026-12-12,なし
@@ -1033,6 +1227,7 @@ https://www.softbank.jp/corp/news/press/sbkk/2025/20250319_01/,ソフトバン�
 https://www.kioxia.com/ja-jp/business/news/2025/20250319-1.html,キオクシア,2025-03-19,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0319.html,NTTドコモビジネス,2025-03-19,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250319_03/,ソフトバンク,2025-03-19,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-ships-world-first-12-layer-hbm4-samples-to-customers/,SK hynix,2025-03-19,,,2026-12-18,なし
 https://www.nims.go.jp/press/2025/03/202503180.html,NIMS,2025-03-18,,,2026-12-12,なし
 https://news.panasonic.com/jp/press/jn250318-1,パナソニック コネクト,2025-03-18,2026,【ポイント解説】2026年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
 https://nvidianews.nvidia.com/news/oracle-and-nvidia-collaborate-to-help-enterprises-accelerate-agentic-ai-inference,NVIDIA,2025-03-18,,,2026-12-18,なし
@@ -1048,8 +1243,11 @@ https://nvidianews.nvidia.com/news/nvidia-blackwell-rtx-pro-workstations-servers
 https://nvidianews.nvidia.com/news/nvidia-spectrum-x-co-packaged-optics-networking-switches-ai-factories,NVIDIA,2025-03-18,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-blackwell-ultra-ai-factory-platform-paves-way-for-age-of-ai-reasoning,NVIDIA,2025-03-18,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-and-telecom-industry-leaders-to-develop-ai-native-wireless-networks-for-6g,NVIDIA,2025-03-18,,,2026-12-18,なし
+https://news.synopsys.com/2025-03-18-Synopsys-Accelerates-Chip-Design-with-NVIDIA-Grace-Blackwell-and-AI-to-Speed-Electronic-Design-Automation,Synopsys,2025-03-18,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20250314-1.html,キオクシア,2025-03-14,,,2026-12-12,なし
+https://newsroom.ibm.com/2025-03-13-IBM-and-Basque-Government-announce-plan-to-install-Europes-first-IBM-Quantum-System-Two-at-the-IBM-Euskadi-Quantum-Computational-Center-in-Spain,IBM,2025-03-13,,,2026-12-18,なし
 https://www.infineon.com/press-release/2025/infpss202503-076,Infineon,2025-03-12,,,2026-12-18,なし
+https://www.mediatek.com/press-room/tsmc-and-mediatek-demonstrate-first-integrated-pmu-and-pa-for-wireless-connectivity-products-on-n6rfprocess-technology,MediaTek,2025-03-12,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-extends-mid-class-ai-processor-line-rzv2n-integrating-drp-ai-accelerator-smart-factories-and,ルネサス,2025-03-11,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0311.html,NTTドコモビジネス,2025-03-11,,,2026-12-12,なし
 https://www.nims.go.jp/press/2025/03/202503110.html,NIMS,2025-03-11,,,2026-12-12,なし
@@ -1060,6 +1258,7 @@ https://newsroom.amd.com/news/amd-unveils-5th-gen-amd-epyc-embedded-processors-d
 https://www.renesas.com/ja/about/newsroom/renesas-releases-certified-profinet-irt-and-profidrive-software-stacks-rzt-and-rzn-series,ルネサス,2025-03-10,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/n4680.html,STMicro,2025-03-10,,,2026-12-18,なし
 https://www.infineon.com/press-release/2025/infxx202503-074,Infineon,2025-03-10,,,2026-12-18,なし
+https://news.synopsys.com/2025-03-10-Vector-Informatik-and-Synopsys-Announce-Strategic-Collaboration-to-Advance-Software-Defined-Vehicle-Development,Synopsys,2025-03-10,,,2026-12-18,なし
 https://www.infineon.com/press-release/2025/infatv202503-067,Infineon,2025-03-06,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250304_1/index.html,理研,2025-03-04,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4679.html,STMicro,2025-03-04,,,2026-12-18,なし
@@ -1067,12 +1266,17 @@ https://newsroom.st.com/media-center/press-item.html/p4678.html,STMicro,2025-03-
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250303_04/,ソフトバンク,2025-03-03,,,2026-12-12,なし
 https://www.nims.go.jp/press/2025/03/202503030.html,NIMS,2025-03-03,,,2026-12-12,なし
 https://newsroom.amd.com/news/jio-platforms-limited-along-with-amd-cisco-and-nokia-unveil/,AMD,2025-03-03,,,2026-12-18,なし
+https://newsroom.ibm.com/2025-03-03-vodafone-and-ibm-work-to-future-proof-smartphone-security-with-quantum-safe-cryptography,IBM,2025-03-03,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0228.html,NTTドコモビジネス,2025-02-28,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-teams-applus-laboratories-achieve-psa-certified-level-1-cra-extension-three-new-mcu-groups,ルネサス,2025-02-27,,,2026-12-12,なし
 https://www.preferred.jp/ja/news/pr20250227,Preferred Networks,2025-02-27,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2025/02/prs025,住友電気工業,2025-02-26,,,2026-12-18,読めない（HTTPError）
 https://www.infineon.com/press-release/2025/infxx202502-066,Infineon,2025-02-26,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-introduces-m90-5g-advanced-modem-with-ai-and-12gbps-peak-speed,MediaTek,2025-02-26,,,2026-12-18,なし
+https://newsroom.arm.com/news/armv9-edge-ai-platform,Arm,2025-02-26,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/62886,Broadcom,2025-02-25,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-demonstrates-electrical-yield-20nm-pitch-metal-lines-obtained-high-na-euv-single,imec,2025-02-24,,,2026-12-18,なし
+https://www.mediatek.com/press-room/eutelsat-mediatek-and-airbus-announce-worlds-first-5g-non-terrestrial-network-connection-leveraging-oneweb-leo-satellites,MediaTek,2025-02-24,,,2026-12-18,なし
 https://ken.ieice.org/ken/paper/202503040cJt/,ミライズ,2025-02-23,,,2026-12-12,なし
 https://www.riken.jp/press/2025/20250222_1/index.html,理研,2025-02-22,,,2026-12-12,なし
 https://www.tel.co.jp/news/event/2025/20250221_001.html,東京エレクトロン,2025-02-21,,,2026-12-18,なし
@@ -1082,6 +1286,7 @@ https://www.fujifilm.com/jp/ja/news/list/12114,富士フイルム,2025-02-20,,,2
 https://newsroom.st.com/media-center/press-item.html/t4672.html,STMicro,2025-02-20,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-debuts-ultra-low-power-ra4l1-mcus-capacitive-touch-segment-lcd-and-robust-security,ルネサス,2025-02-19,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0218.html,NTTドコモビジネス,2025-02-18,,,2026-12-12,なし
+https://www.aseglobal.com/press-room/asem-launch-p5,ASE,2025-02-18,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0217.html,NTTドコモビジネス,2025-02-17,,,2026-12-12,なし
 https://www.isscc.org/s/ISSCC2026-AwardsHandout.pdf#0102d92e1a,ISSCC,2025-02-16,,,2026-12-13,PDFのため読まない
 https://www.isscc.org/s/ISSCC2026-AwardsHandout.pdf#905da635fa,ISSCC,2025-02-16,,,2026-12-13,PDFのため読まない
@@ -1102,9 +1307,11 @@ https://newsroom.st.com/media-center/press-item.html/t4671.html,STMicro,2025-02-
 https://www.ntt.com/about-us/press-releases/news/article/2025/0203.html,NTTドコモビジネス,2025-02-03,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2025/02/03/3407.html,レゾナック,2025-02-03,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250130_2/index.html,理研,2025-01-30,,,2026-12-12,なし
+https://newsroom.ibm.com/2025-01-30-telefonica-tech-and-ibm-sign-a-collaboration-agreement-for-quantum-safe-technology,IBM,2025-01-30,,,2026-12-18,なし
 https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13375/133750V/A-large-field-of-view-singlet-camera-with-curved-image/10.1117/12.3037635.short?tab=ArticleLink,ミライズ,2025-01-29,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250129_01/,ソフトバンク,2025-01-29,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2025/20250128-1.html,キオクシア,2025-01-28,,,2026-12-12,なし
+https://www.broadcom.com/company/news/product-releases/62871,Broadcom,2025-01-28,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250124_2/index.html,理研,2025-01-24,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2025/20250124_01/,ソフトバンク,2025-01-24,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0123.html,NTTドコモビジネス,2025-01-23,,,2026-12-12,なし
@@ -1113,10 +1320,12 @@ https://www.fujifilm.com/jp/ja/news/list/12027,富士フイルム,2025-01-17,,,2
 https://www.infineon.com/press-release/2025/infpss202501-040,Infineon,2025-01-16,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2025/0115.html,NTTドコモビジネス,2025-01-15,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2025/01/prs005,住友電気工業,2025-01-15,,,2026-12-18,なし
+https://newsroom.ibm.com/2025-01-15-coreweave-partners-with-ibm-to-deliver-new-ai-supercomputer-for-ibm-granite-models,IBM,2025-01-15,,,2026-12-18,なし
 https://www.jaxa.jp/press/2025/01/20250114-1_j.html,JAXA,2025-01-14,,,2026-12-13,なし
 https://www.infineon.com/press-release/2025/infxx202501-038,Infineon,2025-01-14,,,2026-12-18,なし
 https://ieeexplore.ieee.org/abstract/document/10839425,ミライズ,2025-01-13,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-partners-with-industry-leaders-to-advance-genomics-drug-discovery-and-healthcare,NVIDIA,2025-01-13,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-partners-with-skt-and-penguin-solutions-to-drive-ai-data-center-business/,SK hynix,2025-01-10,,,2026-12-18,なし
 https://www.riken.jp/press/2025/20250109_1/index.html,理研,2025-01-09,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-new-mosfets-exceptional-performance,ルネサス,2025-01-09,,,2026-12-12,なし
 https://www.nims.go.jp/press/2025/01/202501090.html,NIMS,2025-01-09,,,2026-12-12,なし
@@ -1132,18 +1341,25 @@ https://nvidianews.nvidia.com/news/nvidia-expands-omniverse-with-generative-phys
 https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development,NVIDIA,2025-01-06,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics,NVIDIA,2025-01-06,,,2026-12-18,なし
 https://newsroom.amd.com/news/amd-announces-first-dell-commercial-pcs-powered-by/,AMD,2025-01-06,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-collaborates-with-nvidia-on-the-new-nvidia-gb10-grace-blackwell-superchip-powering-the-nvidia-project-digits-personal-ai-supercomputer,MediaTek,2025-01-06,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-to-unveil-full-stack-ai-memory-provider-vision-at-ces-2025/,SK hynix,2025-01-02,,,2026-12-18,なし
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1499,鴻海,2024-12-24,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241220_01/,ソフトバンク,2024-12-20,2026,な水中ロボットおよび産業ダイバー向けソリューションを開発し、2026年度の商用化を目指します。,2026-12-12,あり
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241219_02/,ソフトバンク,2024-12-19,,,2026-12-13,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-begins-installation-of-japans-first-euv-lithography-machinery-for-semiconductor-mass-production/,Rapidus,2024-12-18,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus%e3%80%81%e6%97%a5%e6%9c%ac%e3%81%a7%e5%88%9d%e3%82%81%e3%81%a6%e9%87%8f%e7%94%a3%e5%af%be%e5%bf%9ceuv%e9%9c%b2%e5%85%89%e8%a3%85%e7%bd%aeiim%e3%81%b8%e3%81%ae%e8%a8%ad%e7%bd%ae%e4%bd%9c/,Rapidus,2024-12-18,2025,2025年４月には、IIM-1においてパイロットラインの稼働が開始されます。,2026-12-12,あり
+https://news.skhynix.com/en/sk-hynix-develops-ps1012-ssd-for-ai-data-centers/,SK hynix,2024-12-18,,,2026-12-18,なし
+https://news.synopsys.com/2024-12-17-Synopsys-and-SiMa-ai-Announce-Strategic-Collaboration-to-Accelerate-Development-of-Automotive-Edge-AI-Solutions,Synopsys,2024-12-17,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-and-partners-unveil-swir-sensor-lead-free-quantum-dot-photodiodes,imec,2024-12-16,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-proposes-3d-charge-coupled-device-igzo-channel-buffer-memory-data-intensive-compute,imec,2024-12-12,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/t4667.html,STMicro,2024-12-12,2031,"k the 1-million-qubit barrier by 2031, targeting applications ranging from pharm",2026-12-18,あり
+https://newsroom.ibm.com/2024-12-12-ibm-and-state-of-illinois-to-build-national-quantum-algorithm-center-in-chicago-with-universities-and-industries,IBM,2024-12-12,,,2026-12-18,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-collaborates-with-cadence-on-leading-edge-2nm/,Rapidus,2024-12-11,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2024/20241211-1.html,キオクシア,2024-12-11,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/under-embargo-until-tuesday-dec-10-2024-at-5-p-m-ptrapidus-collaborates-with-cadence-on-leading-edge-2nm-semiconductor-solutions-for-ai-and-hpc-applicationscollaboration-spans-interface-and-memory/,Rapidus,2024-12-11,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2024/12/prs138,住友電気工業,2024-12-11,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4666.html,STMicro,2024-12-11,,,2026-12-18,なし
+https://news.synopsys.com/2024-12-11-Synopsys-Announces-Industrys-First-Ultra-Ethernet-and-UALink-IP-Solutions-to-Connect-Massive-AI-Accelerator-Clusters,Synopsys,2024-12-11,,,2026-12-18,なし
 https://www.advantest.com/ja/news/2024/20241210.html,アドバンテスト,2024-12-10,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/about/news/2024/20241210-1.html,キオクシア,2024-12-10,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/ibm-research-and-rapidus-co-authored-paper-accepted-at-iedm-2024-ja/,Rapidus,2024-12-10,,,2026-12-12,なし
@@ -1152,6 +1368,7 @@ https://www.resonac.com/jp/news/2024/12/10/3367.html,レゾナック,2024-12-10,
 https://newsroom.st.com/media-center/press-item.html/p4665.html,STMicro,2024-12-10,,,2026-12-18,なし
 https://www.tel.co.jp/news/product/2024/20241209_001.html,東京エレクトロン,2024-12-09,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-achieves-seamless-inp-chiplet-integration-300mm-rf-silicon-interposer-excellent,imec,2024-12-09,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-12-09-ibm-brings-the-speed-of-light-to-the-generative-ai-era-with-optics-breakthrough,IBM,2024-12-09,,,2026-12-18,なし
 https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#5e6e16240c,IEDM,2024-12-07,,,2026-12-13,PDFのため読まない
 https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#50d9083f68,IEDM,2024-12-07,,,2026-12-13,PDFのため読まない
 https://ieee-iedm.org/wp-content/uploads/2026/05/IEDM2024Archive.pdf#6ef22e0391,IEDM,2024-12-07,,,2026-12-13,PDFのため読まない
@@ -1204,17 +1421,22 @@ https://www.riken.jp/press/2024/20241128_1/index.html,理研,2024-11-28,,,2026-1
 https://www.renesas.com/ja/about/newsroom/renesas-extends-line-industrial-ethernet-and-multi-axis-motor-control-solutions-high-performance,ルネサス,2024-11-26,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20241122_2/index.html,理研,2024-11-22,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20241121_1/index.html,理研,2024-11-21,,,2026-12-12,なし
+https://news.skhynix.com/en/sk-hynix-starts-mass-production-of-world-first-321-high-nand/,SK hynix,2024-11-21,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-11-21-ibm-and-pasqal-plan-to-expand-quantum-centric-supercomputing-initiative,IBM,2024-11-21,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-industry-s-first-complete-memory-interface-chipset-solutions-second-generation,ルネサス,2024-11-20,2025,MIC「RRG53220」はサンプル出荷を行っており、量産は2025年上半期を予定しています。,2026-12-12,あり
 https://www.tel.co.jp/news/event/2024/20241119_001.html,東京エレクトロン,2024-11-19,,,2026-12-12,なし
 https://www.sony-semicon.com/en/news/2024/2024111901.html,ソニーセミコン,2024-11-19,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2024/11/prs129,住友電気工業,2024-11-19,,,2026-12-18,読めない（HTTPError）
 https://www.infineon.com/press-release/2024/infxx202411-025,Infineon,2024-11-19,,,2026-12-18,なし
+https://www.foxconn.com/en-us/press-center/press-releases/latest-news/1484,鴻海,2024-11-19,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-11-19-yonsei-deploys-first-ibm-quantum-system-one-in-the-republic-of-korea,IBM,2024-11-19,,,2026-12-18,なし
 https://stats.iop.org/article/10.1088/1361-6641/ad8e7f,ミライズ,2024-11-18,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20241118_1/index.html,理研,2024-11-18,,,2026-12-12,なし
 https://www.advantest.com/ja/news/2024/20241118.html,アドバンテスト,2024-11-18,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/1118.html,NTTドコモビジネス,2024-11-18,2025,お客さまへの提供開始は2025年1月を予定しています。,2026-12-12,あり
 https://nvidianews.nvidia.com/news/nvidia-announces-omniverse-real-time-physics-digital-twins-with-industry-software-leaders,NVIDIA,2024-11-18,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-supercharges-google-quantum-processor-design-with-simulation-of-quantum-device-physics,NVIDIA,2024-11-18,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-11-18-ibm-expands-its-ai-accelerator-offerings-announces-collaboration-with-amd,IBM,2024-11-18,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/1115.html,NTTドコモビジネス,2024-11-15,,,2026-12-12,なし
 https://www.preferred.jp/ja/news/pr20241115,Preferred Networks,2024-11-15,2026,（以下、L1000）の開発を開始し、2026年の提供を目指します。,2026-12-18,あり
 https://www.nims.go.jp/press/2024/11/202411140.html,NIMS,2024-11-14,,,2026-12-12,なし
@@ -1222,17 +1444,21 @@ https://www.resonac.com/jp/news/2024/11/14/3342.html,レゾナック,2024-11-14,
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241113_01/,ソフトバンク,2024-11-13,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-unveils-industry-s-first-automotive-multi-domain-soc-built-3-nm-process-technology,ルネサス,2024-11-13,2027,2025年上期に一部の自動車顧客向けにサンプル出荷を開始し、2027年下期に量産を開始する予定です。,2026-12-12,あり
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241113_03/,ソフトバンク,2024-11-13,,,2026-12-18,なし
+"https://newsroom.ibm.com/2024-11-13-ibm-launches-its-most-advanced-quantum-computers,-fueling-new-scientific-value-and-progress-towards-quantum-advantage",IBM,2024-11-13,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-new-analogpak-programmable-mixed-signal-ics-including-first-low-power-device-14,ルネサス,2024-11-12,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2024/11/prs128,住友電気工業,2024-11-12,,,2026-12-18,読めない（HTTPError）
 https://nvidianews.nvidia.com/news/japan-cloud-leaders-build-nvidia-ai-infrastructure-to-transform-industries,NVIDIA,2024-11-12,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20241108_1/index.html,理研,2024-11-08,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241107_01/,ソフトバンク,2024-11-07,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/n4656.html,STMicro,2024-11-07,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-and-panasonic-partner-to-standardize-sdvs,Arm,2024-11-07,,,2026-12-18,なし
+https://www.aseglobal.com/press-room/ise-new-site-in-mexico,ASE,2024-11-07,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2024/20241106-1.html,キオクシア,2024-11-06,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/f0001.html,STMicro,2024-11-06,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241105_01/,ソフトバンク,2024-11-05,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20241105_1/index.html,理研,2024-11-05,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-brings-high-performance-arm-cortex-m85-processor-cost-sensitive-applications-new-ra8-entry,ルネサス,2024-11-05,,,2026-12-12,なし
+https://www.broadcom.com/company/news/product-releases/62666,Broadcom,2024-11-05,,,2026-12-18,なし
 https://www.jaxa.jp/press/2024/11/20241104-1_j.html,JAXA,2024-11-04,,,2026-12-13,なし
 https://www.riken.jp/press/2024/20241101_1/index.html,理研,2024-11-01,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20241031_03/,ソフトバンク,2024-10-31,,,2026-12-12,なし
@@ -1253,42 +1479,57 @@ https://www.ntt.com/about-us/press-releases/news/article/2024/1023.html,NTTド�
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-new-rx261rx260-group-mcus-outstanding-power-efficiency-advanced-touch-functions,ルネサス,2024-10-22,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/1022.html,NTTドコモビジネス,2024-10-22,,,2026-12-12,なし
 https://www.jaxa.jp/press/2024/10/20241022-2_j.html,JAXA,2024-10-22,,,2026-12-13,なし
+https://newsroom.ibm.com/2024-10-22-ibm-advances-secure-ai-quantum-safe-technology-with-ibm-guardium-data-security-center,IBM,2024-10-22,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2024/20241021-1.html,キオクシア,2024-10-21,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/n4651.html,STMicro,2024-10-21,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20241021,Preferred Networks,2024-10-21,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20241017_2/index.html,理研,2024-10-17,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-develops-industrys-first-24gb-gddr7-dram-fornext-generation-ai-computing/,Samsung,2024-10-17,,,2026-12-18,なし
 https://onlinelibrary.wiley.com/doi/full/10.1002/pssb.202400442,ミライズ,2024-10-16,,,2026-12-12,読めない（HTTPError）
 https://www.terumo.co.jp/newsrelease/detail/20241016/10481,テルモ,2024-10-16,,,2026-12-13,読めない（HTTPError）
 https://www.kioxia.com/ja-jp/business/news/2024/20241015-2.html,キオクシア,2024-10-15,,,2026-12-12,なし
 https://www.kioxia.com/ja-jp/business/news/2024/20241015-1.html,キオクシア,2024-10-15,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/nvidia-contributes-blackwell-platform-design-to-open-hardware-ecosystem-accelerating-ai-infrastructure-innovation,NVIDIA,2024-10-15,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infatv202410-010,Infineon,2024-10-15,,,2026-12-18,なし
+https://newsroom.arm.com/news/arm-total-design-sustainable-ai-datacenter,Arm,2024-10-15,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20241011_2/index.html,理研,2024-10-11,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2024/10/prs103,住友電気工業,2024-10-10,,,2026-12-18,読めない（HTTPError）
 https://www.imec-int.com/en/press/arm-ase-bmw-group-bosch-cadence-siemens-siliconauto-synopsys-tenstorrent-and-valeo-commit,imec,2024-10-10,,,2026-12-18,なし
 https://www.olympus.co.jp/news/2024/nr02755.html,オリンパス,2024-10-09,,,2026-12-13,なし
+https://www.mediatek.com/press-room/mediateks-dimensity-9400-flagship-soc-offers-extreme-performance-and-efficiency-for-the-latest-ai-experiences,MediaTek,2024-10-09,,,2026-12-18,なし
 https://www.jaxa.jp/press/2024/10/20241008-1_j.html,JAXA,2024-10-08,,,2026-12-13,なし
+https://www.broadcom.com/company/news/product-releases/62611,Broadcom,2024-10-08,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2024/2024100401.html,ソニーセミコン,2024-10-04,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/1004.html,NTTドコモビジネス,2024-10-04,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-starts-mass-production-of-industrys-most-powerful-pc-ssd-optimal-for-ai-applications/,Samsung,2024-10-04,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20241003_1/index.html,理研,2024-10-03,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-chiplet-solutions-enjp/,Rapidus,2024-10-03,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-chiplet-solutions/,Rapidus,2024-10-03,2025,2025年4月より製造装置導入を開始し、2026年4月を目標に研究開発活動をスタートする計画です。,2026-12-12,あり
 https://www.ntt.com/about-us/press-releases/news/article/2024/1002.html,NTTドコモビジネス,2024-10-02,,,2026-12-12,なし
+https://azure.microsoft.com/en-us/blog/microsoft-launches-latest-azure-virtual-machines-optimized-for-ai-supercomputing-the-nd-h200-v5-series/,Microsoft,2024-10-02,,,2026-12-18,読めない（HTTPError）
 https://newsroom.st.com/media-center/press-item.html/c3284.html,STMicro,2024-10-01,2028,"ch well over 80 billion units by 2028, the proliferation of high-performance wir",2026-12-18,あり
+https://newsroom.ibm.com/2024-10-01-first-ibm-quantum-data-center-in-europe-opens-will-include-ibms-most-performant-quantum-systems,IBM,2024-10-01,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/0930.html,NTTドコモビジネス,2024-09-30,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/11774,富士フイルム,2024-09-30,2025,なお、静岡拠点の新棟の稼働開始は2025年秋、大分拠点の新棟の稼働開始は2026年春を予定しています。,2026-12-12,あり
 https://www.ntt.com/about-us/press-releases/news/article/2024/0930_2.html,NTTドコモビジネス,2024-09-30,2027,自動運転普及をめざし実証事業のさらなる展開を進めるとともに、2027年までに各技術の自動運転サービスへの商用適用をめざします。,2026-12-12,あり
 https://www.sony-semicon.com/en/news/2024/2024093001.html,ソニーセミコン,2024-09-30,,,2026-12-13,なし
 https://news.panasonic.com/jp/press/jn240930-2,パナソニック コネクト,2024-09-30,2027,自動運転普及をめざし実証事業のさらなる展開を進めるとともに、2027年までに各技術の自動運転サービスへの商用適用をめざします。,2026-12-18,あり
 https://www.jaxa.jp/press/2024/09/20240927-2_j.html,JAXA,2024-09-27,,,2026-12-13,なし
+https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/,SK hynix,2024-09-26,,,2026-12-18,なし
+"https://newsroom.ibm.com/2024-09-26-ibm-expands-quantum-data-center-in-poughkeepsie,-new-york-to-advance-algorithm-discovery-globally",IBM,2024-09-26,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240925_01/,ソフトバンク,2024-09-25,,,2026-12-12,なし
 https://www.resonac.com/jp/news/2024/09/25/3294.html,レゾナック,2024-09-25,,,2026-12-18,なし
+https://news.synopsys.com/2024-09-25-Synopsys-and-TSMC-Pave-the-Path-for-Trillion-Transistor-AI-and-Multi-Die-Chip-Design,Synopsys,2024-09-25,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-launches-990-evo-plus-ssd-with-best-in-class-performance-speeds-supported-by-pcie-4-0/,Samsung,2024-09-25,,,2026-12-18,なし
+https://newsroom.arm.com/news/ai-inference-everywhere-with-new-llama-llms-on-arm,Arm,2024-09-25,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240924_01/,ソフトバンク,2024-09-24,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-leads-adas-innovation-power-efficient-4th-generation-r-car-automotive-socs,ルネサス,2024-09-24,2026,新製品は、現在サンプル出荷を開始しており、量産は2026年以降を予定しています。,2026-12-12,あり
 https://www.lasertec.co.jp/news/2024/20240924_3876.html,レーザーテック,2024-09-24,,,2026-12-13,なし
 https://www.tel.co.jp/news/event/2024/20240924_001.html,東京エレクトロン,2024-09-24,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/09/24/3290.html,レゾナック,2024-09-24,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/c3283.html,STMicro,2024-09-24,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-electronics-develops-industrys-first-automotive-ssd-based-on-8th-generation-v-nand/,Samsung,2024-09-24,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/62491,Broadcom,2024-09-23,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/09/19/3278.html,レゾナック,2024-09-19,,,2026-12-18,なし
 https://www.imec-int.com/en/press/lithium-metal-battery-novel-solid-electrolyte-achieves-1070-whl-through-cost-effective,imec,2024-09-19,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/09/13/3273.html,レゾナック,2024-09-13,,,2026-12-18,なし
@@ -1296,14 +1537,17 @@ https://iopscience.iop.org/article/10.35848/1347-4065/ad7343,ミライズ,2024-0
 https://www.resonac.com/jp/news/2024/09/12/3267.html,レゾナック,2024-09-12,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/0912.html,NTTドコモビジネス,2024-09-12,2025,」を2025年3月に横浜第1データセンターおよびOS7で、2026年3月に新規オープン予定の「京阪奈デー,2026-12-18,あり
 https://www.infineon.com/press-release/2024/infatv202409-139,Infineon,2024-09-12,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-begins-industrys-first-mass-production-of-qlc-9th-gen-v-nand-for-ai-era/,Samsung,2024-09-12,,,2026-12-18,なし
 https://iopscience.iop.org/article/10.35848/1347-4065/ad6f87/meta,ミライズ,2024-09-11,,,2026-12-12,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/0911_2.html,NTTドコモビジネス,2024-09-11,,,2026-12-12,なし
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2024/news20240911.html,ファナック,2024-09-11,,,2026-12-13,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240911_01/,ソフトバンク,2024-09-11,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infxx202409-143,Infineon,2024-09-11,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infxx202409-142,Infineon,2024-09-11,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-develops-peb110-for-data-centers/,SK hynix,2024-09-11,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2024/09/prs091,住友電気工業,2024-09-10,,,2026-12-18,読めない（HTTPError）
 https://www.preferred.jp/ja/news/pr20240910,Preferred Networks,2024-09-10,,,2026-12-18,なし
+https://news.synopsys.com/2024-09-09-Synopsys-Powers-Worlds-Fastest-UCIe-Based-Multi-Die-Designs-with-New-IP-Operating-at-40-Gbps,Synopsys,2024-09-09,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240906_1/index.html,理研,2024-09-06,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20240905_1/index.html,理研,2024-09-05,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/11719,富士フイルム,2024-09-03,,,2026-12-12,なし
@@ -1345,9 +1589,12 @@ https://www.ssdm.jp/2024/invitedspeakers.html#a9436e72fb,SSDM,2024-09-01,,,2026-
 https://www.ssdm.jp/2024/invitedspeakers.html#12f2216a79,SSDM,2024-09-01,,,2026-12-18,なし
 https://www.ssdm.jp/2024/invitedspeakers.html#9a459fda54,SSDM,2024-09-01,,,2026-12-18,なし
 https://www.jsr.co.jp/news/2024/20240830.html,JSR,2024-08-30,,,2026-12-13,なし
+https://news.skhynix.com/en/sk-hynix-develops-industry-first-1c-ddr5/,SK hynix,2024-08-29,2025,this year for volume shipment in 2025,2026-12-18,あり
 https://www.jaxa.jp/press/2024/08/20240827-1_j.html,JAXA,2024-08-27,,,2026-12-13,なし
+https://www.broadcom.com/company/news/product-releases/62421,Broadcom,2024-08-27,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20240823,Preferred Networks,2024-08-23,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240820_2/index.html,理研,2024-08-20,,,2026-12-12,なし
+https://newsroom.ibm.com/2024-08-13-ibm-developed-algorithms-announced-as-worlds-first-post-quantum-cryptography-standards,IBM,2024-08-13,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2024/20240808-1.html,キオクシア,2024-08-08,,,2026-12-12,なし
 https://www.advantest.com/ja/news/2024/20240808.html,アドバンテスト,2024-08-08,,,2026-12-12,なし
 https://www.infineon.com/press-release/2024/infxx202408-133,Infineon,2024-08-08,,,2026-12-18,なし
@@ -1355,6 +1602,8 @@ https://www.kioxia.com/ja-jp/business/news/2024/20240807-1.html,キオクシア,
 https://www.terumo.co.jp/newsrelease/detail/20240807/10386,テルモ,2024-08-07,,,2026-12-18,読めない（HTTPError）
 https://www.imec-int.com/en/press/imec-demonstrates-logic-and-dram-structures-using-high-na-euv-lithography,imec,2024-08-07,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/08/06/3179.html,レゾナック,2024-08-06,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-begins-mass-production-of-industrys-thinnest-lpddr5x-dram-packages-for-on-device-ai/,Samsung,2024-08-06,,,2026-12-18,なし
+https://news.skhynix.com/en/preliminary-mou-terms-signed-with-us-doc-for-advanced-packaging-facility-in-indiana/,SK hynix,2024-08-06,,,2026-12-18,なし
 https://www.imec-int.com/en/press/next-generation-sensor-multi-and-hyperspectral-imaging-space-sets-new-standard-light,imec,2024-08-05,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20240805,Preferred Networks,2024-08-05,,,2026-12-18,なし
 https://www.jsr.co.jp/news/2024/20240802.html,JSR,2024-08-02,,,2026-12-13,なし
@@ -1369,15 +1618,20 @@ https://nvidianews.nvidia.com/news/nvidia-ai-foundry-custom-llama-generative-mod
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-power-management-voltage-monitoring-solution-space-grade-amd-versal-ai-edge,ルネサス,2024-07-18,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240718_03/,ソフトバンク,2024-07-18,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infxx202407-025,Infineon,2024-07-18,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-07-18-IBM-Intends-to-Partner-with-Fermilabs-SQMS-Center-to-Advance-Critical-Quantum-Information-Science-Initiatives,IBM,2024-07-18,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/07/17/3139.html,レゾナック,2024-07-17,,,2026-12-18,なし
+https://news.synopsys.com/2024-07-17-Synopsys-Advances-Automotive-Security-with-Industrys-First-IP-Product-to-Achieve-Third-Party-Certification-for-ISO-SAE-21434-Cybersecurity-Compliance,Synopsys,2024-07-17,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/new-reality-ai-explorer-tier-offers-free-access-comprehensive-evaluation-sandbox-powerful-aiml,ルネサス,2024-07-16,,,2026-12-12,なし
 https://sumitomoelectric.com/jp/press/2024/07/prs076,住友電気工業,2024-07-16,,,2026-12-18,読めない（HTTPError）
+https://news.samsungsemiconductor.com/global/samsung-completes-validation-of-industrys-fastest-lpddr5x-for-use-with-mediateks-flagship-mobile-platform/,Samsung,2024-07-16,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/n4642.html,STMicro,2024-07-15,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240712_1/index.html,理研,2024-07-12,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsungs-key-ai-solutions-presented-at-the-samsung-foundry-forum-2024/,Samsung,2024-07-11,,,2026-12-18,なし
 https://www.olympus.co.jp/news/2024/nr02714.html,オリンパス,2024-07-10,,,2026-12-13,なし
 https://www.tel.co.jp/news/product/2024/20240708_002.html,東京エレクトロン,2024-07-08,,,2026-12-12,なし
 https://www.tel.co.jp/news/product/2024/20240708_001.html,東京エレクトロン,2024-07-08,2026,なお、Episode 2 QMRは2026年の量産採用を想定し、リリースを計画しています。,2026-12-12,あり
 https://www.resonac.com/jp/news/2024/07/08/3118.html,レゾナック,2024-07-08,2025,活動拠点はシリコンバレーに設置予定で、2025年の稼働開始を目標に、2024年からクリーンルームや装置導入等の準備を開始します。,2026-12-18,あり
+https://news.samsungsemiconductor.com/global/samsung-v-nand-a-landmark-of-the-hyperscale-ai-era/,Samsung,2024-07-05,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/about/news/2024/20240703-1.html,キオクシア,2024-07-03,,,2026-12-12,なし
 https://www.jaxa.jp/press/2024/07/20240703-1_j.html,JAXA,2024-07-03,,,2026-12-13,なし
 https://newsroom.st.com/media-center/press-item.html/n4640.html,STMicro,2024-07-03,,,2026-12-18,なし
@@ -1390,6 +1644,8 @@ https://www.riken.jp/press/2024/20240627_1/index.html,理研,2024-06-27,,,2026-1
 https://www.jaxa.jp/press/2024/06/20240627-1_j.html,JAXA,2024-06-27,,,2026-12-13,なし
 https://sumitomoelectric.com/jp/press/2024/06/prs071,住友電気工業,2024-06-27,,,2026-12-18,読めない（HTTPError）
 https://www.imec-int.com/en/press/new-leap-belgian-quantum-communication-infrastructure-imec-ugent-and-belnet-realise-first-qkd,imec,2024-06-27,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-unveils-versatile-image-sensors-for-superior-smartphone-photography/,Samsung,2024-06-27,,,2026-12-18,なし
+https://news.synopsys.com/2024-06-24-Synopsys-Accelerates-Chip-Innovation-with-Production-Ready-Multi-Die-Reference-Flow-for-Intel-Foundry,Synopsys,2024-06-24,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240620_03/,ソフトバンク,2024-06-20,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/p4637.html,STMicro,2024-06-20,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/0619.html,NTTドコモビジネス,2024-06-19,,,2026-12-12,なし
@@ -1412,9 +1668,14 @@ https://archive.vlsisymposium.org/24web/wp-content/uploads/2022/05/AdvanceProgra
 https://archive.vlsisymposium.org/24web/wp-content/uploads/2022/05/AdvanceProgram-6-14-combined.pdf#707e91ed77,VLSI,2024-06-16,,,2026-12-18,PDFのため読まない
 https://archive.vlsisymposium.org/24web/wp-content/uploads/2022/05/AdvanceProgram-6-14-combined.pdf#1f0c2e14e7,VLSI,2024-06-16,,,2026-12-18,PDFのため読まない
 https://www.fujifilm.com/jp/ja/news/list/11463,富士フイルム,2024-06-14,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-showcases-ai-era-vision-and-latest-foundry-technologies-at-sff-2024/,Samsung,2024-06-13,2027, on track for mass production in 2027.,2026-12-18,あり
+https://news.synopsys.com/2024-06-12-Synopsys-Achieves-Certification-of-its-AI-driven-Digital-and-Analog-Flows-and-IP-on-Samsung-Advanced-SF2-GAA-Process,Synopsys,2024-06-12,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infpss202406-115,Infineon,2024-06-11,,,2026-12-18,なし
+https://news.synopsys.com/2024-06-10-Synopsys-Accelerates-Trillion-Parameter-HPC-AI-Supercomputing-Chip-Designs-with-Industrys-First-PCIe-7-0-IP-Solution,Synopsys,2024-06-10,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240607_1/index.html,理研,2024-06-07,,,2026-12-12,なし
+https://newsroom.ibm.com/2024-06-06-IBM-and-Pasqal-Initiate-Collaboration-to-Define-Classical-Quantum-Integration-for-Quantum-Centric-Supercomputers,IBM,2024-06-06,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2024/20240605-1.html,キオクシア,2024-06-05,,,2026-12-12,なし
+https://www.mediatek.com/press-room/mediatek-integrates-nvidia-tao-toolkit-with-neuropilot-sdk-for-accelerated-development-of-edge-ai-applications-in-iot,MediaTek,2024-06-05,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240604_01/,ソフトバンク,2024-06-04,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-and-ibm-expand-collaboration-to-chiplet-packaging/,Rapidus,2024-06-04,,,2026-12-12,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-and-ibm-expand-collaboration-to-chiplet-packaging-enjp/,Rapidus,2024-06-04,,,2026-12-12,なし
@@ -1422,6 +1683,7 @@ https://newsroom.st.com/media-center/press-item.html/t4631.html,STMicro,2024-06-
 https://www.fujifilm.com/jp/ja/news/list/11427,富士フイルム,2024-06-03,,,2026-12-12,なし
 https://www.imec-int.com/en/press/asml-and-imec-open-joint-high-na-euv-lithography-lab-offering-early-development-platform,imec,2024-06-03,,,2026-12-18,なし
 https://investor.asml.com/news-releases/news-release-details/asml-and-imec-open-joint-high-na-euv-lithography-lab-offering-early-development-platform-leading-edge-semiconductor-ecosystem,ASML,2024-06-03,,,2026-12-18,読めない（HTTPError）
+https://newsroom.ibm.com/2024-06-03-Rapidus-and-IBM-Expand-Collaboration-to-Chiplet-Packaging-Technology-for-2nm-Generation-Semiconductors,IBM,2024-06-03,,,2026-12-18,なし
 https://ieeexplore.ieee.org/document/10147591,ミライズ,2024-06-02,,,2026-12-12,なし
 https://ieeexplore.ieee.org/document/10147707,ミライズ,2024-06-02,,,2026-12-12,なし
 https://nvidianews.nvidia.com/news/real-time-healthcare-industrial-scientific-ai-applications-igx-holoscan,NVIDIA,2024-06-02,,,2026-12-18,なし
@@ -1433,6 +1695,7 @@ https://newsroom.st.com/media-center/press-item.html/c3262.html,STMicro,2024-05-
 https://www.jaxa.jp/press/2024/05/20240530-2_j.html,JAXA,2024-05-30,,,2026-12-13,なし
 https://www.infineon.com/press-release/2024/infxx202405-109,Infineon,2024-05-30,,,2026-12-18,なし
 https://www.imec-int.com/en/press/imec-demonstrates-die-wafer-hybrid-bonding-cu-interconnect-pad-pitch-2mm,imec,2024-05-29,,,2026-12-18,なし
+https://www.aseglobal.com/press-room/powersip,ASE,2024-05-29,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/0528.html,NTTドコモビジネス,2024-05-28,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20240527_1/index.html,理研,2024-05-27,,,2026-12-12,なし
 https://www.nims.go.jp/press/2024/05/202405270.html,NIMS,2024-05-27,,,2026-12-12,なし
@@ -1441,29 +1704,40 @@ https://www.riken.jp/press/2024/20240524_2/index.html,理研,2024-05-24,,,2026-1
 https://www.preferred.jp/ja/news/pr20240524,Preferred Networks,2024-05-24,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infpss202405-105,Infineon,2024-05-24,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20240522,Preferred Networks,2024-05-22,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/62216,Broadcom,2024-05-20,,,2026-12-18,なし
 https://www.jsr.co.jp/news/2024/20240516.html,JSR,2024-05-16,,,2026-12-13,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240515_01/,ソフトバンク,2024-05-15,,,2026-12-12,なし
+"https://newsroom.ibm.com/2024-05-15-IBM-Expands-Qiskit,-Worlds-Most-Performant-Quantum-Software",IBM,2024-05-15,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-05-14-Honda-and-IBM-Sign-Memorandum-of-Understanding-to-Explore-Long-term-Joint-Research-and-Development-of-Semiconductor-Chip-and-Software-Technologies-for-Future-Software-Defined-Vehicles,IBM,2024-05-14,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-grace-hopper-ignites-new-era-of-ai-supercomputing,NVIDIA,2024-05-12,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-accelerates-quantum-computing-centers-worldwide-with-cuda-q-platform,NVIDIA,2024-05-12,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240509_02/,ソフトバンク,2024-05-09,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-develops-next-generation-mobile-nand-solution-zufs-4-0/,SK hynix,2024-05-09,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240508_1/index.html,理研,2024-05-08,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240508_04/,ソフトバンク,2024-05-08,2026,2024年度に各種技術検討とトライアルを開始し、2026年度から本格的な協業範囲の拡大を目指します。,2026-12-18,あり
 https://www.ntt.com/about-us/press-releases/news/article/2024/0508.html,NTTドコモビジネス,2024-05-08,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/05/07/3063.html,レゾナック,2024-05-07,2028,および標準仕様の確立、装置開発とパイロットライン検証を行い、2028年に後工程の完全自動化システムの実用化を目指します。,2026-12-18,あり
 https://iopscience.iop.org/article/10.35848/1347-4065/ad3da3/pdf,ミライズ,2024-05-02,,,2026-12-12,PDFのため読まない
+https://news.synopsys.com/2024-05-02-Synopsys-and-Samsung-Electronics-Collaborate-to-Achieve-First-Production-Tapeout-of-Flagship-Mobile-CPU-with-Leading-Performance-on-Samsung-Foundrys-GAA-Process,Synopsys,2024-05-02,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240430_2/index.html,理研,2024-04-30,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20240430_1/index.html,理研,2024-04-30,,,2026-12-12,なし
+https://newsroom.ibm.com/2024-04-30-RIKEN-Selects-IBMs-Next-Generation-Quantum-System-to-be-Integrated-with-the-Supercomputer-Fugaku,IBM,2024-04-30,,,2026-12-18,なし
 https://www.jaxa.jp/press/2024/04/20240426-1_j.html,JAXA,2024-04-26,,,2026-12-13,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240426_01/,ソフトバンク,2024-04-26,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/the-perfect-harmony-created-by-samsung-hbm-powering-the-ai-era/,Samsung,2024-04-26,,,2026-12-18,なし
 https://www.sony-semicon.com/en/news/2024/2024042401.html,ソニーセミコン,2024-04-24,,,2026-12-13,なし
+https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/,SK hynix,2024-04-24,,,2026-12-18,なし
 https://www.kioxia.com/ja-jp/business/news/2024/20240423-1.html,キオクシア,2024-04-23,,,2026-12-12,なし
 https://www.jaxa.jp/press/2024/04/20240423-2_j.html,JAXA,2024-04-23,,,2026-12-13,なし
 https://news.panasonic.com/jp/topics/205698.html,パナソニック コネクト,2024-04-23,2026,【ポイント解説】2026年度2Q決算：2Qの過去最高益更新 年間見通しを上方修正、2028年度目標を2年前倒し達成へ,2026-12-18,あり
+https://news.samsungsemiconductor.com/global/samsung-electronics-begins-industrys-first-mass-production-of-9th-gen-v-nand/,Samsung,2024-04-23,,,2026-12-18,なし
 https://www.olympus.co.jp/news/2024/nr02675.html,オリンパス,2024-04-22,,,2026-12-13,なし
 https://newsroom.st.com/media-center/press-item.html/c3252.html,STMicro,2024-04-22,,,2026-12-18,なし
 https://www.nims.go.jp/press/2024/04/202404190.html,NIMS,2024-04-19,,,2026-12-12,なし
+https://news.skhynix.com/en/sk-hynix-partners-with-tsmc-to-strengthen-hbm-technological-leadership/,SK hynix,2024-04-19,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/n4624.html,STMicro,2024-04-18,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240417_4/index.html,理研,2024-04-17,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-develops-industrys-fastest-10-7gbps-lpddr5x-dram-optimized-for-ai-applications/,Samsung,2024-04-17,,,2026-12-18,なし
 https://www.preferred.jp/ja/news/pr20240416,Preferred Networks,2024-04-16,,,2026-12-18,なし
 https://sumitomoelectric.com/jp/press/2024/04/prs041,住友電気工業,2024-04-12,,,2026-12-18,読めない（HTTPError）
 https://www.riken.jp/press/2024/20240411_2/index.html,理研,2024-04-11,,,2026-12-12,なし
@@ -1472,8 +1746,12 @@ https://www.softbank.jp/corp/news/press/sbkk/2024/20240411_01/,ソフトバン�
 https://www.resonac.com/jp/news/2024/04/10/3022.html,レゾナック,2024-04-10,,,2026-12-18,なし
 https://www.renesas.com/ja/about/newsroom/renesas-introduces-new-entry-level-ra0-mcu-series-best-class-power-consumption,ルネサス,2024-04-09,,,2026-12-12,なし
 https://www.infineon.com/press-release/2024/infatv202404-091,Infineon,2024-04-09,,,2026-12-18,なし
+https://newsroom.arm.com/news/iot-reference-design-platform-2024,Arm,2024-04-09,,,2026-12-18,なし
+https://newsroom.arm.com/news/google-cloud-custom-silicon-on-arm,Arm,2024-04-09,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infxx202404-087,Infineon,2024-04-08,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-04-05-Rensselaer-Polytechnic-Institute-and-IBM-unveil-the-worlds-first-IBM-Quantum-System-One-on-a-university-campus,IBM,2024-04-05,,,2026-12-18,なし
 https://www.resonac.com/jp/news/2024/04/04/3013.html,レゾナック,2024-04-04,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-signs-investment-agreement-of-advanced-chip-packaging-with-indiana/,SK hynix,2024-04-03,,,2026-12-18,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-selected-by-nedo-for-development-of-chiplet-package-design-and-manufacturing-technology-for-2nm-generation-semiconductors-also-gets-approval-of-plan-and-budget-for-research-and-jp/,Rapidus,2024-04-02,2025,さらに今回の計画・予算の承認により、2025年4月からのパイロットライン稼働に向けて、クリーンルームの稼働開始、EUV露光機をはじめとす,2026-12-12,あり
 https://www.riken.jp/press/2024/20240329_2/index.html,理研,2024-03-29,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/10277,富士フイルム,2024-03-29,,,2026-12-12,なし
@@ -1493,8 +1771,14 @@ https://www.softbank.jp/corp/news/press/sbkk/2024/20240321_01/,ソフトバン�
 https://www.fanuc.co.jp/ja/profile/pr/newsrelease/2024/news20240321.html,ファナック,2024-03-21,,,2026-12-13,なし
 https://www.terumo.co.jp/newsrelease/detail/20240321/10256,テルモ,2024-03-21,,,2026-12-18,読めない（HTTPError）
 https://newsroom.st.com/media-center/press-item.html/t4618.html,STMicro,2024-03-20,,,2026-12-18,なし
+"https://news.synopsys.com/2024-03-20-Synopsys-Announces-New-AI-Driven-EDA,-IP-and-Systems-Design-Solutions-At-SNUG-Silicon-Valley",Synopsys,2024-03-20,,,2026-12-18,なし
+https://news.synopsys.com/2024-03-20-Synopsys-Expands-Semiconductor-IP-Portfolio-With-Acquisition-of-Intrinsic-ID,Synopsys,2024-03-20,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-launches-next-generation-asic-design-platform-with-co-packaged-optics-solutions-at-ofc-2024,MediaTek,2024-03-20,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/61981,Broadcom,2024-03-20,,,2026-12-18,なし
+https://www.aseglobal.com/press-room/advanced-interconnect-tech-for-chiplets,ASE,2024-03-20,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/c3244.html,STMicro,2024-03-19,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4616.html,STMicro,2024-03-19,,,2026-12-18,なし
+https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-industry-first-hbm3e/,SK hynix,2024-03-19,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240318_1/index.html,理研,2024-03-18,,,2026-12-12,なし
 https://www.terumo.co.jp/newsrelease/detail/20240318/10236,テルモ,2024-03-18,,,2026-12-13,読めない（HTTPError）
 https://nvidianews.nvidia.com/news/nvidia-unveils-6g-research-cloud-platform-to-advance-wireless-communications-with-ai,NVIDIA,2024-03-18,,,2026-12-18,なし
@@ -1510,6 +1794,8 @@ https://nvidianews.nvidia.com/news/networking-switches-gpu-computing-ai,NVIDIA,2
 https://nvidianews.nvidia.com/news/nvidia-blackwell-dgx-generative-ai-supercomputing,NVIDIA,2024-03-18,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing,NVIDIA,2024-03-18,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/tsmc-synopsys-nvidia-culitho,NVIDIA,2024-03-18,,,2026-12-18,なし
+"https://news.synopsys.com/2024-03-18-Synopsys-Showcases-EDA-Performance-and-Next-Gen-Capabilities-with-NVIDIA-Accelerated-Computing,-Generative-AI-and-Omniverse",Synopsys,2024-03-18,,,2026-12-18,なし
+https://www.broadcom.com/company/news/product-releases/61946,Broadcom,2024-03-14,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240313_02/,ソフトバンク,2024-03-13,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/p4615.html,STMicro,2024-03-12,,,2026-12-18,なし
 https://www.tel.co.jp/news/event/2024/20240311_001.html,東京エレクトロン,2024-03-11,,,2026-12-18,なし
@@ -1524,16 +1810,19 @@ https://www.infineon.com/press-release/2024/infgip202403-073,Infineon,2024-03-05
 https://www.jaxa.jp/press/2024/03/20240304-1_j.html,JAXA,2024-03-04,,,2026-12-13,なし
 https://www.riken.jp/press/2024/20240229_5/index.html,理研,2024-02-29,,,2026-12-12,なし
 https://www.renesas.com/ja/about/newsroom/renesas-unveils-powerful-single-chip-rzv2h-mpu-next-gen-robotics-vision-ai-and-real-time-control,ルネサス,2024-02-29,,,2026-12-12,なし
+https://news.synopsys.com/2024-02-29-Synopsys-Launches-Industrys-First-Complete-1-6T-Ethernet-IP-Solution-to-Meet-High-Bandwidth-Needs-of-AI-and-Hyperscale-Data-Center-Chips,Synopsys,2024-02-29,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/11159,富士フイルム,2024-02-28,,,2026-12-12,なし
 https://newsroom.st.com/media-center/press-item.html/n4609.html,STMicro,2024-02-28,,,2026-12-18,なし
 https://nvidianews.nvidia.com/news/servicenow-hugging-face-nvidia-open-access-llms-generative-ai-enterprise-applications,NVIDIA,2024-02-28,,,2026-12-18,なし
 https://www.rapidus.inc/news_topics/news-info/rapidus-and-tenstorrent-agree-to-joint-ip-development-jp/,Rapidus,2024-02-27,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-presents-levers-reduce-co2-equivalent-footprint-lithography-and-etch-advanced-technology,imec,2024-02-27,,,2026-12-18,なし
 https://newsroom.st.com/media-center/press-item.html/n4607.html,STMicro,2024-02-27,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-develops-industry-first-36gb-hbm3e-12h-dram/,Samsung,2024-02-27,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240226_1/index.html,理研,2024-02-26,,,2026-12-12,なし
 https://www.jaxa.jp/press/2024/02/20240226-1_j.html,JAXA,2024-02-26,,,2026-12-13,なし
 https://www.imec-int.com/en/press/imec-demonstrates-readiness-high-na-euv-patterning-ecosystem,imec,2024-02-26,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infpss202402-067,Infineon,2024-02-26,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-unveils-t300-5g-redcap-platform-for-iot-and-extremely-low-power-devices,MediaTek,2024-02-26,,,2026-12-18,なし
 https://ken.ieice.org/ken/paper/20240301IcCW/,ミライズ,2024-02-22,,,2026-12-12,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240222_02/,ソフトバンク,2024-02-22,,,2026-12-18,なし
 https://www.softbank.jp/corp/news/press/sbkk/2024/20240222_01/,ソフトバンク,2024-02-22,,,2026-12-18,なし
@@ -1541,7 +1830,11 @@ https://newsroom.st.com/media-center/press-item.html/p4608.html,STMicro,2024-02-
 https://www.renesas.com/ja/about/newsroom/renesas-develops-embedded-mram-macro-achieves-over-200mhz-fast-random-read-access-and-104-mbs-fast,ルネサス,2024-02-21,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-unveils-breakthrough-adc-architecture-very-high-speed-wireline-applications-excelling,imec,2024-02-21,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infcss202402-065,Infineon,2024-02-21,,,2026-12-18,なし
+https://news.synopsys.com/2024-02-21-Synopsys-and-Intel-Foundry-Accelerate-Advanced-Chip-Designs-with-Synopsys-IP-and-Certified-EDA-Flows-for-Intel-18A-Process,Synopsys,2024-02-21,,,2026-12-18,なし
+https://www.mediatek.com/press-room/mediatek-to-spotlight-next-gen-satellite-broadband-video-generative-ai-and-6g-ambient-computing-demonstrations-at-mwc-2024,MediaTek,2024-02-21,,,2026-12-18,なし
+https://newsroom.arm.com/news/enabling-ai-infrastructure-on-arm,Arm,2024-02-21,,,2026-12-18,なし
 https://iopscience.iop.org/article/10.35848/1882-0786/ad269d/meta,ミライズ,2024-02-20,,,2026-12-12,なし
+https://news.samsungsemiconductor.com/global/samsung-electronics-collaborates-with-arm-on-optimized-next-gen-cortex-x-cpu-using-samsung-foundrys-latest-gaa-process-technology/,Samsung,2024-02-20,,,2026-12-18,なし
 https://www.riken.jp/press/2024/20240219_2/index.html,理研,2024-02-19,,,2026-12-12,なし
 https://www.imec-int.com/en/press/imec-introduces-compact-wireless-powering-technology-featuring-record-low-energy-consumption,imec,2024-02-19,,,2026-12-18,なし
 https://www.isscc.org/s/ISSCC2025-AwardsHandout.pdf#b1d1df3afa,ISSCC,2024-02-18,,,2026-12-13,PDFのため読まない
@@ -1568,12 +1861,14 @@ https://www.riken.jp/press/2024/20240130_1/index.html,理研,2024-01-30,,,2026-1
 https://www.renesas.com/ja/about/newsroom/renesas-brings-industry-leading-performance-ra8-series-mcus-motor-control-applications,ルネサス,2024-01-30,,,2026-12-12,なし
 https://www.cambridge.org/core/journals/international-journal-of-microwave-and-wireless-technologies/article/thinned-array-distribution-with-grating-lobe-canceller-at-any-scan-angle-for-automotive-radar-applications/9892101783635A3466C0FC2BABBE2365,ミライズ,2024-01-30,,,2026-12-12,なし
 https://www.infineon.com/press-release/2024/infxx202401-054,Infineon,2024-01-30,,,2026-12-18,なし
+https://newsroom.ibm.com/2024-01-29-Korea-Quantum-Computing-and-IBM-Collaborate-to-Bring-IBM-watsonx-and-Quantum-Computing-to-Korea,IBM,2024-01-29,,,2026-12-18,なし
 https://www.nims.go.jp/press/2024/01/202401250.html,NIMS,2024-01-25,,,2026-12-12,なし
 https://www.fujifilm.com/jp/ja/news/list/11044,富士フイルム,2024-01-25,2025,イメージセンサー用カラーフィルター材料を生産する最新鋭設備を2025年春に稼働させ、半導体材料の生産品目を拡充する計画です。,2026-12-12,あり
 https://www.jaxa.jp/press/2024/01/20240125-4_j.html,JAXA,2024-01-25,,,2026-12-13,なし
 https://pubs.aip.org/aip/adv/article/14/1/015040/3039295,ミライズ,2024-01-24,,,2026-12-12,読めない（HTTPError）
 https://www.olympus.co.jp/news/2024/nr02609.html,オリンパス,2024-01-24,,,2026-12-18,なし
 https://www.ntt.com/about-us/press-releases/news/article/2024/0124.html,NTTドコモビジネス,2024-01-24,,,2026-12-18,なし
+https://news.samsungsemiconductor.com/global/samsung-launches-ssd-990-evo-elevating-performance-for-everyday-gaming-business-and-creative-workflows/,Samsung,2024-01-24,,,2026-12-18,なし
 https://www.infineon.com/press-release/2024/infxx202401-049,Infineon,2024-01-23,,,2026-12-18,なし
 https://www.fujifilm.com/jp/ja/news/list/11031,富士フイルム,2024-01-22,,,2026-12-12,なし
 https://www.riken.jp/press/2024/20240122_2/index.html,理研,2024-01-22,,,2026-12-12,なし
@@ -1596,6 +1891,7 @@ https://nvidianews.nvidia.com/news/wave-of-ev-makers-choose-nvidia-drive-for-aut
 https://nvidianews.nvidia.com/news/generative-ai-rtx-pcs-and-workstations,NVIDIA,2024-01-08,,,2026-12-18,なし
 https://www.tel.co.jp/news/event/2024/20240105_001.html,東京エレクトロン,2024-01-05,,,2026-12-12,なし
 https://www.jaxa.jp/press/2024/01/20240105-1_j.html,JAXA,2024-01-05,,,2026-12-13,なし
+https://news.skhynix.com/en/sk-hynix-to-exhibit-ai-memory-leadership-at-ces-2024/,SK hynix,2024-01-03,,,2026-12-18,なし
 https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=226750&item_no=1&page_id=13&block_id=8,ミライズ,2023-10-20,,,2026-12-12,なし
 https://www.jstage.jst.go.jp/article/jsaeronbun/54/6/54_20234535/_article/-char/ja/,ミライズ,2023-10-20,,,2026-12-12,なし
 https://doi.org/10.1007/s10853-023-08596-z,ミライズ,2023-05-31,,,2026-12-12,なし

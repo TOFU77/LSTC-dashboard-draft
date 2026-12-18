@@ -374,3 +374,136 @@ page_url = "https://newsroom.amd.com/news-types/news/?page={n}"
 max_pages = 10
 link_pattern = "newsroom\\.amd\\.com/news/[a-z0-9-]+/?$"
 exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "financial analyst", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "partner quotes", "shareholder", "annual meeting", "notes offering", "share repurchase"]
+
+# ---- 2026-12 追加（4）海外 ----
+# title_after・wait_for・feed・json_fields の入れ子（title.rendered）は manual/データと設定.md の表を参照
+
+[[org]]
+id = "SK hynix"
+# ニュースルームのプレスリリース一覧（/press-center/ は 404 のため /category/press/）。1ページ12件前後
+list_urls = ["https://news.skhynix.com/en/category/press/"]
+page_url = "https://news.skhynix.com/en/category/press/page/{n}/"
+max_pages = 12
+link_pattern = "news\\.skhynix\\.com/en/[a-z0-9-]+/?$"
+skip_url = ["/en/(contact-us|terms-of-use|feed|privacy[a-z-]*|about[a-z-]*)/?$"]
+min_title_len = 15
+title_class = "text-inner"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "business results", "share buyback", "volunteer", "scholarship", "New Year Message", "Most Ethical", "Recycled"]
+
+[[org]]
+id = "Samsung"
+# 半導体部門のニュースルーム（semiconductor.samsung.com/news-events/news/ の転送先）。1ページ7件前後
+list_urls = ["https://news.samsungsemiconductor.com/global/latest/"]
+page_url = "https://news.samsungsemiconductor.com/global/latest/page/{n}/"
+max_pages = 30
+link_pattern = "news\\.samsungsemiconductor\\.com/global/[a-z0-9-]+/?$"
+skip_url = ["/global/(about-us|contact|terms-of-use|privacy|latest)/?$"]
+min_title_len = 15
+title_class = "title"   # リンクの中に抜粋文も入っているため、見出しの要素だけを使う
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "2024 Results", "2025 Results", "2026 Results", "new leadership", "brand campaign", "sustainability", "interview", "Global Brand", "Best Global Brands", "Global Brands", "Economic Impact", "into Central Texas", "Inside the Role", "Persons With Disabilities", "Carbon Neutrality", "Water Conservation", "earnings guidance", "World Water Day", "Zero Waste", "Reclaimed Water", "Consumer Technology Association", "IEEE Fellows", "Communities"]
+
+[[org]]
+id = "Arm"
+# ニュース一覧（newsroom.arm.com/news）はカード型で <a> が無いため、同じ中身の WordPress の JSON を読む（2024年以降で100件未満）
+list_urls = ["https://newsroom.arm.com/wp-json/wp/v2/news?per_page=100&after=2024-01-01T00:00:00&_fields=title,link,date"]
+json_fields = ["title.rendered", "link", "date"]
+link_pattern = "newsroom\\.arm\\.com/news/[a-z0-9-]+/?$"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "litigation", "revenue", "lawsuit"]
+
+[[org]]
+id = "Synopsys"
+# ニュースリリース一覧。l=100 で1ページ100件、o= が開始位置
+list_urls = ["https://news.synopsys.com/home?l=100"]
+page_url = "https://news.synopsys.com/home?l=100&o={m}00"
+max_pages = 5
+link_pattern = "news\\.synopsys\\.com/20\\d{2}-\\d{2}-\\d{2}-[^#]+$"
+min_title_len = 15
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "earnings release date", "Letter to Stakeholders", "Responds to", "Issues Statement", "Channel Chief", "STEM", "Software Integrity", "Application Security", "Supply Chain Security", "Supply Chain Attacks", "Open Source", "VC Connect", "Necessary Approvals", "Regulatory Approval", "Expected Timing"]
+
+[[org]]
+id = "Broadcom"
+# 製品リリースの一覧ページ（/company/news/releases?tab=products）の中身はこの JSON（年ごとの入れ子で全件）から来る。VMware などソフト事業の発表が多いので除外語で絞る
+list_urls = ["https://www.broadcom.com/api/news/productnews?id=bltce3a61fa876974ff&type=news_category&locale=en-us&years=10&microsite=broadcom"]
+json_fields = ["title", "url", "publish_date"]
+link_pattern = "broadcom\\.com/company/news/"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "VMware", "TrueSource", "Tanzu", "Symantec", "Carbon Black", "mainframe", "Arcot", "Spring", "Cloud Foundation", "Private Cloud", "Explore", "Rally", "Clarity", "Automic", "banking", "Walmart", "FedEx", "LSEG", "DISA", "CloudHealth", "Bitnami", "Endpoint Management", "AgentMinder", "Cyber Defense", "Living-Off-The-Land", "Accelerate Program", "Telia", "Deutsche Telekom", "Vodafone", "Singtel", "Cloud Native Computing Foundation", "Agentic AI", "virtualization"]
+
+[[org]]
+id = "Google"
+# Google Cloud 公式ブログの Compute と AI infrastructure の RSS（直近20件ずつ）。一覧ページには日付が無いため RSS を読む。遡りは無し、毎月読めば漏れない
+list_urls = ["https://cloudblog.withgoogle.com/products/compute/rss/", "https://cloudblog.withgoogle.com/topics/ai-infrastructure/rss/"]
+feed = true
+link_pattern = "cloud\\.google\\.com/blog/(products|topics)/[a-z0-9-]+/[^/]+/?$"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "named a leader", "Gartner", "Forrester", "a leader in"]
+
+[[org]]
+id = "Microsoft"
+# Azure 公式ブログの Compute 分類（1467）。一覧ページは日付に年が無いため、同じ中身の WordPress の JSON を読む（2024年以降で100件未満）
+list_urls = ["https://azure.microsoft.com/en-us/blog/wp-json/wp/v2/posts?categories=1467&per_page=100&after=2024-01-01T00:00:00&_fields=title,link,date"]
+json_fields = ["title.rendered", "link", "date"]
+link_pattern = "azure\\.microsoft\\.com/en-us/blog/[a-z0-9-]+/?$"
+include_title = ["silicon", "Cobalt", "Maia", "chip", "NVIDIA", "AMD", "Intel", "GPU", "infrastructure", "IaaS", "datacenter", "hardware", "fiber", "EDA", "supercomputing", "supercomputer", "virtual machine", "VM", "HPC", "high-performance"]   # 計算基盤・半導体の見出しだけを残す（開発・DB・運用の記事が多いため）
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "a leader in", "Gartner", "Forrester", "IDC", "SQL", "PostgreSQL", "reasons to attend", "Linux", "VMware", "named a Leader", "Serverless", "Red Hat"]
+
+[[org]]
+id = "Apple"
+# ニュースルームの全件一覧。1ページ10件。半導体だけの分類は無く、サービス・店舗・番組の発表が大半なので、include_title で半導体・製造の見出しだけを残す
+list_urls = ["https://www.apple.com/newsroom/archive/"]
+page_url = "https://www.apple.com/newsroom/archive/?page={n}"
+max_pages = 70
+link_pattern = "apple\\.com/newsroom/20\\d{2}/\\d{2}/[a-z0-9-]+/?$"
+include_title = ["chip", "silicon", "semiconductor", "processor", "memory", "manufacture", "manufacturing", "supply chain", "modem", "TSMC", "Broadcom", "Micron", "Samsung", "Qualcomm", "Intel", "Corning", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "A17", "A18", "A19", "A20", "A21", "A22", "C1", "C2"]   # どれかに当たる見出しだけを残す
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase"]
+
+[[org]]
+id = "Qualcomm"
+# プレスリリース一覧。JavaScript で描画し通信が止まらないため、記事リンクが出るまで待つ。続きのページは URL で選べないので直近分のみ
+list_urls = ["https://www.qualcomm.com/news/releases"]
+render = "js"
+wait_for = "a[data-index][href*='/news/releases/20']"
+date_after = true   # 日付は見出しの後ろにある
+link_pattern = "qualcomm\\.com/news/releases/20\\d{2}/\\d{2}/[^/]+$"
+min_title_len = 15
+skip_url = ["fiscal-20\\d{2}-results$"]   # 上部メニューの決算リンク（日付が無い）
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "cash dividend", "stock repurchase", "patent", "verdict", "fellowship", "litigation"]
+
+[[org]]
+id = "ASE"
+# ase.aseglobal.com（ASE 本体）は自動取得を拒否（403）。持株会社 ASE Technology Holding のプレスルーム（ASE の発表も載る）を読む
+list_urls = ["https://www.aseglobal.com/press-room"]
+page_url = "https://www.aseglobal.com/press-room?1da8_page_index={n}"
+max_pages = 6
+title_after = true   # リンクに文字が無く、見出しと日付が後ろにある
+link_pattern = "aseglobal\\.com/press-room/[^/]+$"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "CDP", "sustainable", "sustainability", "TCSA", "camp", "supplier day", "ocean", "green network", "carbon", "recycling", "gym", "Social Enterprise", "Net-Zero", "Outstanding Suppliers", "Circular Economy", "environmental", "Youth Startup"]
+
+[[org]]
+id = "IBM"
+# 発表の一覧。l=100 で1ページ100件、o= が開始位置。コンサルティング・業務ソフトの発表が大半なので、include_title で半導体・量子・計算機の見出しだけを残す
+list_urls = ["https://newsroom.ibm.com/announcements?l=100"]
+page_url = "https://newsroom.ibm.com/announcements?l=100&o={m}00"
+max_pages = 9
+link_pattern = "newsroom\\.ibm\\.com/20\\d{2}-\\d{2}-\\d{2}-[^#]+$"
+min_title_len = 15
+include_title = ["quantum", "chip", "semiconductor", "silicon", "processor", "nanometer", "nm", "1nm", "Nanostack", "transistor", "EUV", "packaging", "optics", "accelerator", "hardware", "mainframe", "IBM Z", "z17", "Telum", "Spyre", "Power11", "Power Systems", "storage", "FlashSystem", "supercomputing", "supercomputer", "AI Infrastructure", "Lam Research", "Tokyo Electron", "Rapidus", "Arm", "AMD", "NVIDIA", "Intel", "Cerebras", "Groq", "HRL", "Computing Research Lab"]   # どれかに当たる見出しだけを残す
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase"]
+
+[[org]]
+id = "鴻海"
+# プレスリリース一覧（英語）。ページ送りは URL で選べず、年ごとの最新10件だけが読める。毎月読めば漏れは少ない
+list_urls = ["https://www.foxconn.com/en-us/press-center/press-releases/latest-news?year={year}"]
+year_url = "https://www.foxconn.com/en-us/press-center/press-releases/latest-news?year={year}"
+link_pattern = "foxconn\\.com/en-us/press-center/press-releases/latest-news/\\d+$"
+title_class = "title"
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase", "unaudited", "consolidated revenue", "Moody", "investor relations", "Third-Party Audit", "IR Magazine", "Trophies"]
+
+[[org]]
+id = "MediaTek"
+# プレスルーム一覧（/press-room/newsroom は 404）。1ページ12件前後、/page/n で続き
+list_urls = ["https://www.mediatek.com/press-room"]
+page_url = "https://www.mediatek.com/press-room/page/{n}"
+max_pages = 15
+date_after = true   # 日付は見出しの後ろにある
+link_pattern = "mediatek\\.com/press-room/[a-z0-9-]+$"
+min_title_len = 15
+exclude_title = ["earnings", "financial results", "quarter", "fiscal", "dividend", "investor", "conference call", "webcast", "webinar", "executive", "board", "appoint", "appointed", "appointment", "CEO", "CFO", "retire", "retirement", "sponsorship", "award", "community", "sustainability report", "ESG", "event", "trade show", "to present at", "to participate", "to host", "keynote", "media alert", "shareholder", "annual meeting", "annual report", "notes offering", "share repurchase"]
