@@ -192,6 +192,14 @@ body.inl2 .timebar{display:none}
   #l2lines{z-index:2}
   .l2bar,.legend,main>.note,#l2fut{position:sticky;left:0;width:calc(100vw - 28px);box-sizing:border-box}
   .mainhead{left:-14px;width:100vw;margin-left:-14px}
+  /* 第2階層：「俯瞰に戻る」と見出しを上部に固定（期間レバーの段と同じ高さ） */
+  .l2bar{position:sticky;top:0;left:-14px;z-index:8;width:100vw;margin:0 -14px;padding:0 14px;height:44px;flex-wrap:nowrap;gap:8px;background:var(--surface-2);border-bottom:2px solid var(--line)}
+  .l2bar .note{display:none}
+  .l2bar button{flex:none;white-space:nowrap}
+  .l2bar h2{font-size:13px;line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .l2bar h2 img{width:22px!important;height:22px!important;margin-right:4px!important}
+  body.inl2 .mainhead{top:var(--l2h,0px)}
+  body.inl2 .grid thead th{top:calc(var(--l2h,0px) + var(--mh,40px))}
   header .sub{display:none}
   /* 上部の固定帯を圧縮：タイトル・今月の動き・期間の文字を外し、ボタン1段＋レバー1段に */
   header h1,#sumAll,.tb-label{display:none}
@@ -400,7 +408,7 @@ function sigPass(s, ti){
 function render(){
   if (S.l2t && S.l2t.ids) { renderL2T(); return; }
   if (S.l2) { renderL2(); return; }
-  document.body.classList.remove("inl2"); document.getElementById("dataNote").textContent = document.getElementById("dataNote").textContent.replace("第2階層","第1階層"); document.getElementById("grid").classList.remove("l2"); document.getElementById("legend").style.display="";
+  document.body.classList.remove("inl2"); document.querySelector("main").style.setProperty("--l2h","0px"); document.getElementById("dataNote").textContent = document.getElementById("dataNote").textContent.replace("第2階層","第1階層"); document.getElementById("grid").classList.remove("l2"); document.getElementById("legend").style.display="";
   const ti = timeInfo();
   if (S.view==="dom") S.view="all";  // 旧「領域別」表示は第2階層（分野）に統合
   const cols = D.cols;
@@ -547,6 +555,7 @@ function renderL2(){
   const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
   bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${ICON("dom_"+dom)?`<img alt="" src="${ICON("dom_"+dom)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""}${esc(dom)}：過去・現在・未来</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
   document.getElementById("l2Back").onclick = () => setL2("");
+  document.querySelector("main").style.setProperty("--l2h", bar.offsetHeight+"px");  // スマホ：見出し帯の下に列見出しを固定
   document.getElementById("legend").style.display="none";
   // 発表の年 → 実装の目標年 に線を引く（同じ大テーマの行の中）
   drawTargetLines(g, ids, sg);
@@ -637,8 +646,9 @@ function renderL2T(){
   });
   const g = document.getElementById("grid"); g.classList.add("l2"); g.innerHTML = h + "</tbody>"; g.style.setProperty("--nc", L2COLS.length); shade(g);
   const bar = document.getElementById("l2bar") || (()=>{ const b=document.createElement("div"); b.id="l2bar"; b.className="l2bar"; const mh=document.getElementById("mainHead"); mh.parentElement.insertBefore(b, mh); return b; })();
-  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${(()=>{ const g=(D.groups||[]).find(g=>g.ids.join(",")===ids.join(",")); return g&&ICON("grp_"+g.id)?`<img alt="" src="${ICON("grp_"+g.id)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""; })()}${esc(label)}：どの応用に、いつ届いたか</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜${ids.map(esc).join("・")}｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
+  bar.style.display=""; bar.innerHTML = `<button id="l2Back">← 俯瞰に戻る</button><h2>${(()=>{ const g=(D.groups||[]).find(g=>g.ids.join(",")===ids.join(",")); return g&&ICON("grp_"+g.id)?`<img alt="" src="${ICON("grp_"+g.id)}" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;border-radius:5px">`:""; })()}${esc(label)}：どの応用に、届いたか</h2><span class="note" style="margin:0">記事 ${sg.length}件・資料の事例 ${cs.length}件｜${ids.map(esc).join("・")}｜左ペインのプレイヤー・小テーマで絞り込み</span>`;
   document.getElementById("l2Back").onclick = () => setL2T(null);
+  document.querySelector("main").style.setProperty("--l2h", bar.offsetHeight+"px");  // スマホ：見出し帯の下に列見出しを固定
   document.getElementById("legend").style.display="none";
   drawLinesRows(g, rows.map(dom => ({key: dom, list: sg.filter(s=>domOf(s).includes(dom))})));
   g.querySelectorAll("td[data-l2r]").forEach(td => td.onclick = e => { e.stopPropagation();
