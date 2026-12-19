@@ -193,6 +193,13 @@ body.inl2 .timebar{display:none}
   .l2bar,.legend,main>.note,#l2fut{position:sticky;left:0;width:calc(100vw - 28px);box-sizing:border-box}
   .mainhead{left:-14px;width:100vw;margin-left:-14px}
   header .sub{display:none}
+  /* 上部の固定帯を圧縮：タイトル・今月の動き・期間の文字を外し、ボタン1段＋レバー1段に */
+  header h1,#sumAll,.tb-label{display:none}
+  header{flex-wrap:nowrap;padding:6px 10px;gap:6px}
+  .l2sel{order:1}.viewsw{order:2}
+  #menuBtn{white-space:nowrap;flex:none}
+  .l2sel{min-width:0;flex:0 1 auto;white-space:nowrap}.l2sel select{max-width:96px;min-width:0}
+  .timebar{padding:4px 18px 2px}
   .rowcell .mt{display:none}
   .rowcell .nm.hd{flex-wrap:wrap;font-size:12.5px;row-gap:2px}
   .rowcell .nm.hd a.l2tlink:not(.l2icon){flex-basis:100%}
